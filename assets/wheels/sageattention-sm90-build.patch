@@ -1,0 +1,13 @@
+--- a/setup.py
++++ b/setup.py
+@@ -141,0 +142 @@
++    COMMON_NVCC_FLAGS = NVCC_FLAGS.copy()
+@@ -204,0 +206,5 @@
++        # Vidu S3 build change: compile the Hopper WGMMA extension for SM90a only.
++        hopper_flags = COMMON_NVCC_FLAGS + ["-gencode", "arch=compute_90a,code=sm_90a"]
++        if "9.0+PTX" in compute_capabilities:
++            hopper_flags += ["-gencode", "arch=compute_90a,code=compute_90a"]
++
+@@ -212 +218 @@
+-                extra_compile_args={"cxx": CXX_FLAGS, "nvcc": NVCC_FLAGS},
++                extra_compile_args={"cxx": CXX_FLAGS, "nvcc": hopper_flags},

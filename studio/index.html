@@ -1,0 +1,4213 @@
+<!doctype html>
+<html lang="en" data-client="cinema" data-tool="avatar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vidu S3 Studio</title>
+  <script type="text/javascript">
+    const studioLocale = (() => {
+      const messages = [
+        ["简体中文", "Simplified Chinese"],
+        ["选择文件", "Choose file"],
+        ["选择文件（可多选）", "Choose files"],
+        ["清除图片", "Clear image"],
+        ["正在切换模型…", "Switching models…"],
+        ["LLM + TTS（recap 文本模型 + 流式 TTS）", "LLM + TTS (Recap text model and streaming TTS)"],
+        ["自动检测 (Auto)", "Auto-detect"],
+        ["中文 (Chinese)", "Chinese"],
+        ["英语 (English)", "English"],
+        ["日语 (Japanese)", "Japanese"],
+        ["韩语 (Korean)", "Korean"],
+        ["粤语 (Cantonese)", "Cantonese"],
+        ["德语 (German)", "German"],
+        ["法语 (French)", "French"],
+        ["俄语 (Russian)", "Russian"],
+        ["意大利语 (Italian)", "Italian"],
+        ["西班牙语 (Spanish)", "Spanish"],
+        ["自动翻译发送原文", "Auto-translate sent prompts"],
+        ["Recap 阶段筛选", "Filter Recap stages"],
+        ["初始 / 基线", "Initial / baseline"],
+        ["逐轮草稿", "Drafts by turn"],
+        ["静置更新", "Idle updates"],
+        ["Vidu 实际发送（所有来源）", "Prompts sent to Vidu (all sources)"],
+        ["拒发候选", "Rejected drafts"],
+        ["生成失败", "Generation failed"],
+        ["含草稿与拒发", "Include drafts and rejected prompts"],
+        ["Recap 历史页面", "Recap page history"],
+        ["当前页面（含重连）", "Current page (including reconnects)"],
+        ["下载完整发送记录", "Download full prompt history"],
+        ["下载当前内存记录", "Download in-memory history"],
+        ["展开本页全部", "Expand all on this page"],
+        ["等待 Vidu 发送记录…", "Waiting for sent Vidu prompts…"],
+        ["回到最新", "Jump to latest"],
+        ["更早 20 条", "20 earlier entries"],
+        ["Vidu 输入原文（完整）", "Full prompt sent to Vidu"],
+        ["阶段原文（未作为最终发送）", "Stage text (not sent)"],
+        ["中文（仅展示）", "Chinese translation (display only)"],
+        ["翻译 / 重试", "Translate / retry"],
+        ["下载本条原文", "Download original text"],
+        ["参考图 / 回执 / 完整原始事件", "Reference images / acknowledgement / raw event"],
+        ["正在加载…", "Loading…"],
+        ["工作区", "Workspace"],
+        ["配色", "Color theme"],
+        ["推理模型", "Inference model"],
+        ["切换模型", "Switch model"],
+        ["界面语言", "Interface language"],
+        ["工作台深蓝", "Studio blue"],
+        ["放映厅暖色", "Cinema amber"],
+        ["Vidu 官方服务", "Official Vidu service"],
+        ["中国站", "China"],
+        ["设置", "Settings"],
+        ["关闭设置", "Close settings"],
+        ["开始体验", "Get started"],
+        ["上传首帧图", "Upload a first frame"],
+        ["上传的首帧", "Uploaded first frame"],
+        ["选择首帧图后自动连接。", "Select a first frame to connect automatically."],
+        ["使用默认首帧开始", "Start with the default frame"],
+        ["用当前首帧开始", "Start with the current frame"],
+        ["添加参考图", "Add reference images"],
+        ["待发送参考图", "References to send"],
+        ["参考图准备中", "Preparing reference"],
+        ["准备完成", "Ready to send"],
+        ["准备失败", "Preparation failed"],
+        ["发送中", "Sending"],
+        ["移除此照片", "Remove this image"],
+        ["重试准备", "Retry preparation"],
+        ["待发送列表最多保留六张参考图。", "You can keep up to six references ready to send."],
+        ["可选", "Optional"],
+        ["上传参考图", "Upload reference images"],
+        ["参考图使用要求", "Reference image instructions"],
+        ["想怎么使用这张图？例如：拿起这个杯子（可不填）", "How should this image be used? For example, pick up this cup (optional)."],
+        ["参考图预览", "Reference image preview"],
+        ["取消未提交选择", "Discard selection"],
+        ["可上传物品、服装或场景图片。", "Upload an object, garment or scene image."],
+        ["更多参考图选项", "More reference options"],
+        ["预置参考图", "Preset references"],
+        ["手动上传参考图", "Upload a reference"],
+        ["参考图片选择", "Reference image selection"],
+        ["参考图类别", "Reference kind"],
+        ["自动识别", "Auto-detect"],
+        ["物品提示", "Object hint"],
+        ["服装提示", "Garment hint"],
+        ["场景提示", "Background hint"],
+        ["替换全部", "Replace all"],
+        ["清空全部参考图", "Clear all references"],
+        ["队列仅显示服务端已确认的参考图。撤回/清空后是否完成物体退场，请以视频画面为准；取消未提交选择只清除暂存图。", "The queue shows references confirmed by the server. Check the video to see when an object leaves the scene. Discarding a selection clears staged images."],
+        ["Append 追加参考图，达到上限时替换冲突位置或最早的参考图；Replace all 替换全部参考图。操作按服务端确认更新，部分失败可重试。", "Adding a reference at capacity replaces the conflicting or oldest reference. Replace all changes the entire queue. Updates appear after server confirmation. You can retry failed steps."],
+        ["说话或输入文字", "Speak or type"],
+        ["输入想说的话", "Type a message"],
+        ["说点什么，或让角色做个动作…", "Say something or ask the character to do an action…"],
+        ["开始说话", "Start talking"],
+        ["停止说话", "Stop talking"],
+        ["发送", "Send"],
+        ["上传首帧图并等待解析，即可开始对话。", "Upload a first frame and wait for it to be processed before talking."],
+        ["点击“开始说话”使用麦克风。", "Select Start talking to use your microphone."],
+        ["结束会话", "End session"],
+        ["实时画面", "Live video"],
+        ["上传首帧或使用默认首帧开始。", "Upload a first frame or start with the default."],
+        ["调试信息", "Debug information"],
+        ["实时 Recap", "Live recaps"],
+        ["Vidu / DiT 输入 · 全部 Recap", "Vidu / DiT inputs and recaps"],
+        ["事件日志", "Event log"],
+        ["清空", "Clear"],
+        ["编辑步骤", "Editing steps"],
+        ["视频来源", "Video source"],
+        ["上传视频", "Upload video"],
+        ["打开摄像头", "Open camera"],
+        ["关闭摄像头", "Close camera"],
+        ["画幅", "Aspect ratio"],
+        ["当前浏览器无法解码 Editing 的 H.264 视频。", "This browser cannot decode Editing's H.264 video."],
+        ["当前浏览器不支持 Editing 所需的 H.264 编解码。", "This browser lacks the H.264 encoding or decoding required for Editing."],
+        ["当前浏览器无法编码 Editing 的 H.264 视频。", "This browser cannot encode Editing's H.264 video."],
+        ["Editing 的 H.264 编码未返回完整视频帧。", "Editing's H.264 encoder returned an incomplete set of frames."],
+        ["Editing 服务的媒体协议与当前页面不兼容。", "The Editing media protocol is incompatible with this page."],
+        ["参考图为可选项，最多两张。", "Reference images are optional. Add up to two."],
+        ["输入编辑提示词", "Describe the edit"],
+        ["例如：保留人物动作，把背景换成室外营地。", "For example, replace the background with a campsite and preserve the person's motion."],
+        ["开始编辑", "Start editing"],
+        ["结束编辑", "Stop editing"],
+        ["下载编辑诊断日志", "Download Editing diagnostics"],
+        ["应用参考图", "Apply references"],
+        ["移除所选参考图", "Clear selected references"],
+        ["可填写修改要求、添加参考图，或两者一起使用。", "Describe the edit, add reference images, or use both."],
+        ["编辑结果", "Editing output"],
+        ["正在连接 Editing 服务…", "Connecting to the Editing service…"],
+        ["正在生成编辑提示词并加载参考图…", "Preparing the editing caption and reference images…"],
+        ["已应用初期配置，正在生成画面…", "Settings applied. Generating video…"],
+        ["正在准备新参考图，当前编辑继续。", "Preparing the new references. The current edit continues."],
+        ["参考图已更新。", "References updated."],
+        ["正在编辑…", "Editing…"],
+        ["正在播放已编辑的画面…", "Playing edited video as it is generated…"],
+        ["视频编辑播放进度", "Edited video playback progress"],
+        ["源视频已编辑完成。", "Source video edit complete."],
+        ["编辑已结束。", "Editing stopped."],
+        ["无法连接 Editing 服务。", "Could not connect to the Editing service."],
+        ["当前推理服务未启动 Editing。", "The inference service is not running Editing."],
+        ["Editing 服务正忙或不可用。", "The Editing service is busy or unavailable."],
+        ["编辑服务连接已断开。", "The Editing service disconnected."],
+        ["无法读取源视频，请检查文件格式。", "Could not read the source video. Check its format."],
+        ["无法读取源视频帧。", "Could not read a source video frame."],
+        ["参考图仅支持 JPEG、PNG 或 WebP，单张原图最多 20 MiB。", "Use JPEG, PNG or WebP references up to 20 MiB each."],
+        ["无法编码图片。", "Could not encode the image."],
+        ["参考图上传超过消息大小上限，请压缩后重试。", "The references exceed the upload limit. Compress them and try again."],
+        ["无法读取参考图。", "Could not read the reference image."],
+        ["Editing 服务返回了无效的视频帧。", "The Editing service returned invalid video frames."],
+        ["源视频预览", "Source video preview"],
+        ["上传视频或打开摄像头后在这里预览。", "Upload a video or open the camera to see a preview."],
+        ["请在支持摄像头的浏览器中通过 HTTPS 打开页面。", "Open the page over HTTPS in a browser that supports camera access."],
+        ["等待摄像头权限…", "Waiting for camera permission…"],
+        ["摄像头访问未获授权，请检查浏览器站点权限。", "Camera permission was denied. Check this site's browser permissions."],
+        ["无法打开摄像头，请检查设备。", "Could not open the camera. Check your device."],
+        ["摄像头已断开。", "Camera disconnected."],
+        ["点击预览区的播放按钮查看画面。", "Select Play in the preview to view the camera."],
+        ["最多可以选择两张参考图。", "Select up to two reference images."],
+        ["默认配置即可开始。模型与推理配置修改后，点击下方按钮重新连接。", "You can start with the defaults. Reconnect below after changing model or inference settings."],
+        ["会话模型", "Conversation model"],
+        ["人设", "Persona"],
+        ["音色", "Voice"],
+        ["对话语言", "Conversation language"],
+        ["Auto = 自动检测语种。选定具体语种则强制按该语种识别 + 回复。可随时切换，无需重连。", "Auto detects the spoken language. Choose a language to use it for recognition and replies. This setting can change during a session."],
+        ["预置素材", "Preset assets"],
+        ["首帧预置素材", "First-frame preset"],
+        ["使用服务默认首帧", "Use the server's default frame"],
+        ["使用服务默认首帧。", "Using the server's default frame."],
+        ["首帧图片选择", "First-frame image selection"],
+        ["预置首帧", "Preset first frame"],
+        ["选择预置首帧后，点击“应用并重新连接”。更换首帧请先结束会话。", "Select Apply and reconnect after choosing a preset. End the session before changing the first frame."],
+        ["首帧描述", "First-frame caption"],
+        ["描述（baseline）生成模型", "Caption model"],
+        ["服务默认", "Server default"],
+        ["服务端在每次建立视频会话时根据选中的首帧生成描述。", "The server captions the selected first frame for each video session."],
+        ["视频与动作", "Video and motion"],
+        ["输出模式", "Output mode"],
+        ["视频与语音", "Video and voice"],
+        ["仅语音", "Voice only"],
+        ["推理服务地址", "Inference service URL"],
+        ["视频提示词格式", "Video prompt format"],
+        ["画面检查强度", "Visual verification"],
+        ["Low（默认，关闭 VLM）", "Low (default, VLM off)"],
+        ["Medium（纠偏）", "Medium (correction)"],
+        ["High（高频纠偏）", "High (frequent correction)"],
+        ["Extra-High（Action Ledger）", "Extra High (Action Ledger)"],
+        ["人物与镜头指令", "Character and camera instructions"],
+        ["允许人物位移", "Allow character movement"],
+        ["允许语音／文本运镜", "Allow camera directions by voice or text"],
+        ["连接前设置。测试全身、左右移动与跟拍时开启两项；运镜按本轮指令执行，不代表自动持续跟随。", "Set before connecting. Enable both for full-body movement and tracking shots. Camera movement follows the current turn's instructions."],
+        ["开启 debug（浏览器 console 输出会话事件）", "Enable debug (log session events to the browser console)"],
+        ["连接前设置。", "Set before connecting."],
+        ["最多手持物品数", "Maximum held objects"],
+        ["1（新物体替换旧物体）", "1 (the new object replaces the previous one)"],
+        ["2（左手 + 右手）", "2 (left hand and right hand)"],
+        ["3（左手 + 右手 + 头顶）", "3 (left hand, right hand and head)"],
+        ["高级工具与诊断", "Advanced tools and diagnostics"],
+        ["对话文本、Recap动作指令或直接Vidu Prompt。需先建立会话。", "Send conversation text, Recap directions or a direct Vidu prompt after starting a session."],
+        ["会话产物", "Session artifacts"],
+        ["下载会话日志 JSON", "Download session log JSON"],
+        ["开始页面录像", "Start preview recording"],
+        ["停止页面录像", "Stop preview recording"],
+        ["下载页面录像", "Download preview recording"],
+        ["录像保存直播画布和播放音频；不含麦克风，不是引擎原始媒体。每段上限 5 分钟 / 100 MiB。", "Record the live canvas and playback audio for up to 5 minutes or 100 MiB. Microphone audio is excluded."],
+        ["正在录制页面预览", "Recording page preview"],
+        ["页面录像", "Page recording"],
+        ["已到 5 分钟上限", "Reached the 5-minute limit"],
+        ["已到 100 MiB 上限，末块未保存", "Reached the 100 MiB limit; the last chunk was not saved"],
+        ["会话结束", "Session ended"],
+        ["连接断开", "Disconnected"],
+        ["已停止", "Stopped"],
+        ["编码失败", "Encoding failed"],
+        ["日志包含转写、Recap 草稿、最终 Wire Prompt 与 trace。刷新前请下载；Clear 只清空显示。", "Download transcripts, Recap drafts, final prompts and traces before refreshing. Clear resets the display."],
+        ["刷新前请下载 JSON；Clear 只清空显示。", "Download the JSON before refreshing. Clear resets the display."],
+        ["应用并重新连接", "Apply and reconnect"],
+        ["图片预览", "Image preview"],
+        ["关闭 · Esc", "Close · Esc"],
+        ["放大预览", "Enlarge preview"],
+        ["仅预览；选用图片后，首帧在设置中点击“应用并重新连接”，参考图点击“添加参考图”。", "After selecting a first frame, use Apply and reconnect in Settings. For reference images, use Add reference images."],
+        ["例如：请站起来，向镜头挥一次手。", "For example, stand up and wave once at the camera."],
+        ["例如：角色缓慢站起，面向镜头挥手一次，然后自然放下手臂。", "For example, the character stands up slowly, waves once and lowers their arm."],
+        ["作为用户消息进入Omni，对话回复、Recap动作生成和Vidu视频都会执行。", "Send a message to Omni for dialogue, Recap motion and Vidu video."],
+        ["跳过Omni语音回复，文本直接交给Recap生成新的动作、表情和物品描述。", "Send text directly to Recap to update motion, expression and props."],
+        ["绕过Omni、Recap和VLM，内容按所选格式原样更新到当前Vidu会话。", "Update the active Vidu prompt using the selected format."],
+        ["已连接", "Connected"],
+        ["未连接", "Disconnected"],
+        ["正在连接…", "Connecting…"],
+        ["正在建立会话，请稍候…", "Starting the session…"],
+        ["待开始", "Ready to start"],
+        ["服务未配置", "Service not configured"],
+        ["语音服务未配置", "Voice service not configured"],
+        ["配置加载失败", "Could not load configuration"],
+        ["无法连接服务，请刷新页面重试。", "Could not connect. Refresh to retry."],
+        ["已连接。更换首帧请先结束会话。", "Connected. End the session before changing the first frame."],
+        ["首帧已保留，点击“用当前首帧开始”继续，或上传新图片。", "Use the current first frame to continue, or upload a new image."],
+        ["麦克风需要 localhost 或 HTTPS。局域网 HTTP 页面请通过 SSH 端口转发后访问 localhost。", "Microphone access requires localhost or HTTPS. For a LAN HTTP service, use SSH port forwarding to access it on localhost."],
+        ["正在聆听，再点一次结束说话。", "Listening. Select Stop talking to finish your turn."],
+        ["麦克风已关闭，可以继续说话或输入文字。", "Microphone off. You can speak again or type a message."],
+        ["Enter 发送 · Shift + Enter 换行", "Enter to send · Shift + Enter for a new line"],
+        ["请先开始会话。", "Start a session first."],
+        ["当前 Omni 后端不支持文字对话。", "The current Omni backend does not support text conversations."],
+        ["停止麦克风后可以发送文字。", "Stop the microphone before sending text."],
+        ["正在根据首帧生成描述…", "Captioning the first frame…"],
+        ["等待直播视频…", "Waiting for live video…"],
+        ["正在缓冲音画…", "Buffering audio and video…"],
+        ["连接失败，请检查服务是否可用后重新开始。", "Connection failed. Check the service and try again."],
+        ["直播已中断", "Live video stopped"],
+        ["内容审核异常，直播已中断。", "Live video stopped because content moderation encountered an error."],
+        ["内容审核未通过，直播已中断。", "Live video stopped because it did not pass content moderation."],
+        ["内容审核异常，编辑已中断。", "Editing stopped because content moderation encountered an error."],
+        ["内容审核未通过，编辑已中断。", "Editing stopped because the video did not pass content moderation."],
+        ["正在结束…", "Ending…"],
+        ["会话已结束", "Session ended"],
+        ["请先结束会话再更换首帧。", "End the session before changing the first frame."],
+        ["图片超过 12 MB。", "The image exceeds 12 MB."],
+        ["请上传 JPEG、PNG 或 WebP 图片。", "Upload a JPEG, PNG or WebP image."],
+        ["正在读取首帧…", "Reading the first frame…"],
+        ["首帧已读取，正在建立会话…", "First frame ready. Starting the session…"],
+        ["正在加载预置首帧…", "Loading the preset first frame…"],
+        ["正在加载预置参考图…", "Loading the preset reference…"],
+        ["可上传物品、服装或场景图片，连接后点击“添加参考图”。", "Upload an object, garment or scene image, then select Add reference images after connecting."],
+        ["仅语音模式不支持参考图；可在设置中启用视频。", "Enable video in Settings to use reference images."],
+        ["新会话尚无已确认的参考图。", "This session has no confirmed reference images yet."],
+        ["已选择参考图，点击“添加参考图”后生效。", "Reference selected. Select Add reference images to apply it."],
+        ["已选择参考图，点击“添加参考图”开始准备。", "Reference selected. Select Add reference images to prepare it."],
+        ["撤回此图", "Remove this image"],
+        ["正在清空全部参考图；等待服务端确认…", "Clearing all references. Waiting for server confirmation…"],
+        ["会话已结束，可重新开始后添加参考图。", "Session ended. Start a new session to add references."],
+        ["图片暂不可用；若服务素材已更新，请刷新页面后重试。", "Image unavailable. Refresh the page if the server's presets have changed."],
+        ["未配置预置素材；使用服务默认首帧，也可手动上传 R2V 参考图。", "No presets are configured. Use the default first frame or upload a reference."],
+        ["无法加载会话产物模块；请刷新页面或查看服务日志。", "Could not load the session artifacts module. Refresh the page or check the service logs."],
+        ["语音指令没有改变参考图队列", "The voice command left the reference queue unchanged."],
+        ["文本输入控制台", "Text input console"],
+        ["打开文字输入", "Open text input"],
+        ["摄像头", "Camera"],
+        ["使用 localhost 或 HTTPS。摄像头开启时，每次开始说话会自动发送一帧给 Omni。", "Use localhost or HTTPS. While the camera is running, one frame is sent to Omni when you start speaking."],
+        ["发送画面", "Send frame"],
+        ["摄像头已关闭", "Camera off"],
+        ["选择 Vidu S3 Director 中接收这段文字的模块。", "Choose which Vidu S3 Director module receives this text."],
+        ["发送目标", "Input route"],
+        ["用户对话", "User conversation"],
+        ["生成 Recap", "Generate a recap"],
+        ["直接发送 Vidu 提示词", "Direct Vidu prompt"],
+        ["提示词格式", "Prompt format"],
+        ["发送方式", "Delivery"],
+        ["原样发送", "Send as written"],
+        ["用户文字", "User text"],
+        ["取消", "Cancel"],
+        ["⌘/Ctrl + Enter 发送 · Esc 关闭", "⌘/Ctrl + Enter to send · Esc to close"],
+        ["关闭", "Close"],
+        ["原始 JSON 对象", "Raw JSON object"],
+      ];
+      const english = new Map(messages);
+      const chinese = new Map(messages.map(([zh, en]) => [en, zh]));
+      const dynamic = [
+        [/^(.+?)（(语音层·)?全双工）(?:（(.+)）)?$/, (_, name, voice, note) =>
+          `${name} (${voice ? "voice, " : ""}full duplex)${note ? ` (${note})` : ""}`],
+        [/^已选择 (\d+) 张参考图。$/, (_, count) => `Selected ${count} reference image${count === "1" ? "" : "s"}.`],
+        [/^选用 (.+)$/s, (_, name) => `Select ${name}`],
+        [/^放大预览 (.+)$/s, (_, name) => `Enlarge ${name}`],
+        [/^撤回此图：(.+)$/s, (_, name) => `Remove image: ${name}`],
+        [/^首帧上传失败：(.+)$/s, (_, error) => `First-frame upload failed: ${error}`],
+        [/^参考图加载失败：(.+)$/s, (_, error) => `Could not load reference: ${error}`],
+        [/^(.+)：首帧已加载。点击“应用并重新连接”开始。$/s, (_, name) => `${name}: First frame loaded. Select Apply and reconnect to start.`],
+        [/^已暂存 (.+)；点击“添加参考图”或“替换全部” 后生效。$/s, (_, name) => `${name} is staged. Select Add reference images or Replace all to apply it.`],
+        [/^正在撤回 (.+)；等待服务端确认…$/s, (_, name) => `Removing ${name}. Waiting for server confirmation…`],
+        [/^素材加载失败：(.+)。请重新选择预置素材。$/s, (_, error) => `Could not load the preset: ${error}. Choose a preset again.`],
+        [/^页面 ID：(.+?)(?:\n会话 ID：(.+))?$/s, (_, page, session) => session ? `Page ID: ${page}\nSession ID: ${session}` : `Page ID: ${page}`],
+        [/^录像失败：(.+?)(；可下载已保留部分。)?$/s, (_, error, saved) =>
+          `Recording failed: ${error}${saved ? " You can download the saved portion." : ""}`],
+        [/^(.+?) · ([\d.]+) MiB。仅画布和播放音频，不含麦克风；不是引擎原始媒体。(请下载后再开始下一段。)?$/s, (_, state, size, ready) =>
+          `${english.get(state) ?? state} · ${size} MiB. Canvas and playback audio only, no microphone; not raw engine media.${ready ? " Please download before starting the next recording." : ""}`],
+      ];
+      let language = "en";
+      try { if (localStorage.getItem("vidu-studio-language") === "zh-CN") language = "zh-CN"; } catch {}
+      document.documentElement.lang = language;
+      const originals = new WeakMap();
+      const attributes = ["alt", "aria-label", "placeholder", "title"];
+      const excluded = "script, style, #log, #recap-monitor pre, #config-json, #avatar-input-bubble";
+
+      function translate(original, node) {
+        const key = original.trim();
+        if (!key) return original;
+        let value = (language === "en" ? english : chinese).get(key);
+        if (language === "en" && value === undefined) {
+          const voice = node.parentElement?.matches("#voice-select option[data-catalog-voice]");
+          if (voice) value = key.replace(/^\p{Script=Han}+\s+(?=[A-Za-z])/u, "");
+          for (const [pattern, format] of dynamic) {
+            const match = key.match(pattern);
+            if (!match) continue;
+            value = format(...match);
+            break;
+          }
+        }
+        return value === undefined ? original : original.replace(key, () => value);
+      }
+
+      function localizeValue(node, field, current, write) {
+        if (!current) return;
+        const values = originals.get(node) || new Map();
+        const previous = values.get(field);
+        const original = previous?.shown === current ? previous.original : current;
+        const shown = translate(original, node);
+        if (shown !== current || previous) {
+          values.set(field, { original, shown });
+          originals.set(node, values);
+          if (shown !== current) write(shown);
+        }
+      }
+
+      function localize(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          if (!node.parentElement || node.parentElement.closest(excluded)) return;
+          localizeValue(node, "text", node.nodeValue, value => { node.nodeValue = value; });
+        } else if (node.nodeType === Node.ELEMENT_NODE && !node.closest(excluded)) {
+          for (const name of attributes) {
+            localizeValue(node, name, node.getAttribute(name), value => node.setAttribute(name, value));
+          }
+          for (const child of node.childNodes) localize(child);
+        }
+      }
+
+      function mount() {
+        const select = document.getElementById("page-language");
+        select.value = language;
+        select.onchange = () => {
+          language = select.value;
+          document.documentElement.lang = language;
+          try { localStorage.setItem("vidu-studio-language", language); } catch {}
+          localize(document.body);
+        };
+        localize(document.body);
+        const observer = new MutationObserver(records => {
+          for (const record of records) {
+            if (record.type === "characterData" || record.type === "attributes") localize(record.target);
+            else for (const node of record.addedNodes) localize(node);
+          }
+        });
+        observer.observe(document.body, {
+          subtree: true, childList: true, characterData: true,
+          attributes: true, attributeFilter: attributes
+        });
+      }
+
+      return { mount };
+    })();
+    document.addEventListener("DOMContentLoaded", studioLocale.mount);
+
+    const clientParams = new URLSearchParams(location.search);
+    const clientName = clientParams.get("client");
+    document.documentElement.dataset.client = clientName === "studio" ? "studio" : "cinema";
+    document.documentElement.dataset.tool = clientParams.get("tool") === "editing" ? "editing" : "avatar";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const { dataset } = document.documentElement;
+      const { tool } = dataset;
+      const styleSelect = document.getElementById("client-style");
+      styleSelect.value = dataset.client;
+      const styleUrl = (style, workspace) => {
+        const params = new URLSearchParams({ tool: workspace });
+        if (style === "studio") params.set("client", style);
+        return `/?${params}`;
+      };
+      const workspaceLinks = ["avatar", "editing"].map(name => [name, document.getElementById(`workspace-${name}`)]);
+      const updateWorkspaceLinks = () => {
+        for (const [workspace, link] of workspaceLinks) link.href = styleUrl(dataset.client, workspace);
+      };
+      document.getElementById(`workspace-${tool}`).setAttribute("aria-current", "page");
+      updateWorkspaceLinks();
+      styleSelect.onchange = () => {
+        dataset.client = styleSelect.value;
+        history.replaceState(null, "", styleUrl(dataset.client, tool));
+        updateWorkspaceLinks();
+      };
+
+      (() => {
+        const $model = id => document.getElementById(`model-${id}`);
+        const controls = $model("controls");
+        const select = $model("select");
+        const change = $model("switch");
+        const notice = $model("notice");
+        const progress = $model("progress");
+        const progressLabel = $model("progress-label");
+        const workspace = document.documentElement.dataset.tool;
+        const text = (zh, en) => document.documentElement.lang === "en" ? en : zh;
+        const nextPoll = () => setTimeout(refresh, state?.status === "switching" ? 1000 : 4000);
+        let state, requested, feedback, timer, catalog = [];
+        let revision = 0;
+
+        const modelLabel = id => catalog.find(model => model.id === id)?.label || id;
+        const allows = task => !requested && (!state || (state.status === "ready" && state.active_model?.startsWith(`${task}-`)));
+        window.viduModels = { allows };
+
+        function render() {
+          if (!state) return;
+          controls.hidden = !catalog.length;
+          const switching = requested || state.status === "switching";
+          select.disabled = switching;
+          change.disabled = select.disabled || (state.status === "ready" && select.value === state.active_model) || state.busy;
+          let message = "";
+          const active = modelLabel(state.active_model);
+          const target = modelLabel(state.target_model || select.value);
+          const expected = workspace === "editing" ? "Editing" : "Avatar";
+          if (switching) {
+            const label = text(`正在切换到 ${target}…`, `Switching to ${target}…`);
+            if (progressLabel.textContent !== label) progressLabel.textContent = label;
+            if (!progress.open) progress.showModal();
+          } else if (feedback === "model_busy" || (state.busy && select.value !== state.active_model)) {
+            message = text("当前有会话，结束会话后才能切换模型。", "End the active session before switching models.");
+          } else if (feedback) {
+            message = text("暂时无法发起模型切换。", "Could not request a model switch.");
+          } else if (state.error) {
+            const failed = modelLabel(state.error.model);
+            const restored = modelLabel(state.error.restored);
+            message = restored ? text(`${failed} 加载失败，已恢复 ${restored}。`, `${failed} failed to load. ${restored} was restored.`)
+              : text(`${failed} 加载失败，请选择模型重试。`, `${failed} failed to load. Select a model to retry.`);
+          } else if (state.status !== "ready") {
+            message = text("推理模型暂不可用。", "The inference model is unavailable.");
+          } else if (!allows(workspace)) {
+            message = text(`当前使用 ${active}。请切换到 ${expected} 模型后使用此页面。`,
+              `${active} is loaded. Switch to an ${expected} model to use this workspace.`);
+          }
+          if (state.status === "ready" && state.error && !allows(workspace)) {
+            message += text(` 请切换到 ${expected} 模型后使用此页面。`, ` Switch to an ${expected} model to use this workspace.`);
+          }
+          if (!switching && progress.open) progress.close();
+          notice.textContent = message;
+          notice.hidden = !message;
+          window.dispatchEvent(new Event("vidu-model-state"));
+        }
+
+        function update(snapshot) {
+          const previouslyActive = state?.active_model;
+          if (!catalog.length && snapshot.models?.length) {
+            catalog = snapshot.models;
+            select.replaceChildren(...catalog.map(model => new Option(model.label, model.id)));
+            select.value = snapshot.active_model?.startsWith(`${workspace}-`) ? snapshot.active_model : `${workspace}-pro`;
+          } else if (snapshot.active_model && (state?.status === "switching" || (previouslyActive && snapshot.active_model !== previouslyActive))) {
+            select.value = snapshot.active_model;
+          }
+          state = snapshot;
+          if (state.status === "switching") feedback = null;
+          render();
+        }
+
+        async function refresh() {
+          const pollRevision = revision;
+          try {
+            const response = await fetch("/api/v1/models", { cache: "no-store" });
+            if (pollRevision !== revision) return;
+            if (!state && response.status === 404) return;
+            if (response.ok) {
+              const snapshot = await response.json();
+              if (pollRevision !== revision) return;
+              update(snapshot);
+            }
+            else if (!state) update({ status: "failed" });
+          } catch {
+            if (pollRevision !== revision) return;
+            if (!state) update({ status: "failed" });
+          }
+          timer = nextPoll();
+        }
+
+        select.onchange = () => {
+          feedback = null;
+          render();
+        };
+        progress.addEventListener("cancel", event => event.preventDefault());
+        change.onclick = async () => {
+          const model = select.value;
+          clearTimeout(timer);
+          revision += 1;
+          requested = true;
+          feedback = null;
+          render();
+          try {
+            const response = await fetch("/api/v1/models/switch", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ model }),
+            });
+            const snapshot = await response.json();
+            requested = false;
+            if (snapshot.models) update(snapshot);
+            if (!response.ok) feedback = snapshot.code || "model_unavailable";
+          } catch {
+            feedback = "model_unavailable";
+          } finally {
+            requested = false;
+            render();
+            timer = nextPoll();
+          }
+        };
+        const language = new MutationObserver(render);
+        language.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+        refresh();
+      })();
+    });
+  </script>
+  <script src="/static/editing.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: #111827;
+      --panel-2: #172033;
+      --line: #29344a;
+      --text: #edf2ff;
+      --muted: #91a0ba;
+      --accent: #7c8cff;
+      --green: #42d392;
+      --red: #ff6874;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 0%, #172554 0, transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font: 14px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    header {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 13, 24, .82);
+      backdrop-filter: blur(16px);
+    }
+    h1 { margin: 0; font-size: 17px; letter-spacing: .02em; }
+    h1 span { color: var(--muted); font-weight: 400; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+    .connected .dot { background: var(--green); box-shadow: 0 0 14px var(--green); }
+    main {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+      gap: 18px;
+      max-width: 1440px;
+      height: calc(100vh - 64px);
+      margin: auto;
+      padding: 18px;
+    }
+    aside, .events {
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(17, 24, 39, .88);
+      overflow: hidden;
+    }
+    aside { padding: 18px; overflow-y: auto; }
+    .section { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .section:last-child { border: 0; margin: 0; padding: 0; }
+    h2 {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .row { display: flex; gap: 10px; }
+    button {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 650;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: white; }
+    button.danger { color: #ffb4bb; }
+    button.recording { background: #9f2633; border-color: var(--red); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: #05070c;
+    }
+    #vidu-output {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      max-height: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      background: #05070c;
+      object-fit: contain;
+    }
+    .live-stage {
+      position: relative;
+      flex: 0 0 min(68%, 720px);
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: #05070c;
+      overflow: hidden;
+    }
+    .live-stage-label {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      z-index: 1;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(9, 13, 24, .76);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .live-stage-placeholder {
+      position: absolute;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    #moderation-status { z-index: 2; color: #fca5a5; }
+    .live-stage.has-frame .live-stage-placeholder { display: none; }
+    .live-stage.disabled { display: none; }
+    .hint { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+    .preset-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 350px;
+      overflow-y: auto;
+      margin-top: 10px;
+      padding: 2px;
+    }
+    .preset-gallery:empty { display: none; }
+    .preset-card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .preset-card.is-selected { border-color: var(--accent); }
+    .section .preset-card button {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 6px;
+      border: 0;
+      border-radius: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+    .preset-card button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .preset-card img {
+      display: block;
+      width: 100%;
+      height: 104px;
+      object-fit: contain;
+      background: #05070c;
+      margin-bottom: 5px;
+    }
+    .section .preset-card .preset-enlarge { background: var(--panel); color: var(--text); border-top: 1px solid var(--line); }
+    .asset-preview-dialog {
+      width: min(92vw, 960px);
+      max-height: 94vh;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--text);
+      background: var(--panel);
+    }
+    .asset-preview-dialog::backdrop { background: rgba(0, 0, 0, .78); }
+    .asset-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .asset-preview-head h2 { margin: 0; overflow-wrap: anywhere; }
+    .asset-preview-head button { flex: 0 0 auto; }
+    #asset-preview-image { display: block; width: 100%; height: min(74vh, 820px); object-fit: contain; margin-top: 12px; }
+    .events { display: flex; flex-direction: column; }
+    .events-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .events-head h2 { margin: 0; }
+    .events-head button { flex: none; padding: 5px 10px; font-size: 12px; }
+    #log { min-height: 0; overflow-y: auto; padding: 12px 16px 22px; }
+    .entry {
+      margin-top: 9px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--line);
+      border-radius: 6px;
+      background: rgba(23, 32, 51, .72);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .entry .time { color: var(--muted); margin-right: 9px; }
+    .entry.system { border-color: var(--accent); }
+    .entry.user { border-color: var(--green); }
+    .entry.assistant { border-color: #60a5fa; }
+    .entry.recap { border-color: var(--purple); }
+    .entry.wire { border-color: #f59e0b; }
+    @media (max-width: 780px) {
+      main { grid-template-columns: 1fr; height: auto; }
+      .events { min-height: 55vh; }
+    }
+    :root {
+      --bg: #1a1a2e;
+      --surface: #16213e;
+      --surface2: #0f3460;
+      --accent: #e94560;
+      --text: #eee;
+      --text-dim: #888;
+      --success: #4ade80;
+    }
+    * { margin: 0; padding: 0; }
+    body {
+      height: 100vh;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    header {
+      height: auto;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid #333;
+      backdrop-filter: none;
+    }
+    header h1 { font-size: 16px; font-weight: 600; }
+    header .meta { margin-left: 12px; color: var(--text-dim); font-size: 12px; font-weight: 400; }
+    #status {
+      display: inline;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: #7f1d1d;
+      color: #fca5a5;
+      font-size: 13px;
+    }
+    #status.connected { background: #065f46; color: var(--success); }
+    main {
+      display: flex;
+      flex: 1;
+      width: auto;
+      max-width: none;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      gap: 0;
+      overflow: hidden;
+    }
+    aside {
+      width: 420px;
+      min-width: 420px;
+      padding: 20px;
+      overflow-y: auto;
+      border: 0;
+      border-right: 1px solid #333;
+      border-radius: 0;
+      background: var(--surface);
+    }
+    .section {
+      margin: 0 0 20px;
+      padding: 16px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: var(--surface2);
+    }
+    .section:last-child { margin-bottom: 20px; padding: 16px; border: 1px solid #333; }
+    h2 {
+      margin: 0 0 12px;
+      color: var(--text-dim);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    .section button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .section button:hover { border-color: transparent; opacity: .85; }
+    .section button.secondary { background: #444; }
+    .section button.success { background: #065f46; }
+    .section button.danger { background: #b91c1c; color: #fff; }
+    .section select, .section input {
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 8px;
+      border: 1px solid #444;
+      border-radius: 4px;
+      background: #1a1a2e;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .section textarea {
+      width: 100%;
+      min-height: 74px;
+      margin-bottom: 8px;
+      padding: 8px;
+      resize: vertical;
+      border: 1px solid #444;
+      border-radius: 4px;
+      background: #1a1a2e;
+      color: var(--text);
+      font: inherit;
+    }
+    .reference-preview {
+      position: relative;
+      display: none;
+      min-height: 180px;
+      margin: 8px 0;
+      overflow: hidden;
+      border: 1px solid #444;
+      border-radius: 6px;
+      background: #111827;
+    }
+    .reference-preview.has-image { display: block; }
+    .reference-preview img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+    }
+    .reference-remove {
+      margin-top: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+    }
+    .reference-status {
+      min-height: 18px;
+      margin-top: 8px;
+      color: var(--text-dim);
+      font-size: 11px;
+    }
+    .reference-status.active { color: var(--success); }
+    .reference-status.error { color: #fca5a5; }
+    .reference-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 8px;
+    }
+    .reference-queue {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .reference-queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border: 1px solid #3f3f57;
+      border-radius: 5px;
+      background: #17172a;
+      font-size: 11px;
+    }
+    .reference-queue-item span {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .reference-queue-item button {
+      flex-shrink: 0;
+      width: auto;
+      margin: 0;
+      padding: 4px 8px;
+    }
+    .reference-queue-item img {
+      order: -1;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #111827;
+    }
+    #r2v-prepared .reference-queue-item small { display: block; color: var(--muted); margin-top: 3px; }
+    #r2v-prepared .reference-queue-item[data-status="ready"] small { color: #86efac; }
+    #r2v-prepared .reference-queue-item[data-status="failed"] small { color: #fca5a5; }
+    .section input:disabled { opacity: .5; cursor: not-allowed; }
+    .row { gap: 8px; }
+    button.recording {
+      background: #dc2626 !important;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+    video { max-height: 160px; margin: 0; border-radius: 4px; object-fit: cover; }
+    #vidu-output { aspect-ratio: 4 / 5; border-radius: 4px; }
+    .live-stage { border-color: #333; }
+    .hint { color: var(--text-dim); font-size: 11px; text-align: center; }
+    .events {
+      flex: 1;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .events-head { padding: 8px 16px; background: var(--surface); border-bottom: 1px solid #333; }
+    .events-head button { width: auto; padding: 5px 10px; }
+    #log {
+      flex: 1;
+      padding: 16px;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .entry {
+      margin: 3px 0;
+      padding: 6px 10px;
+      border-radius: 4px;
+      background: #2a2a1a;
+      border-color: #fbbf24;
+    }
+    .entry.user { background: #1a2744; border-color: #3b82f6; }
+    .entry.assistant { background: #1a3a2a; border-color: var(--success); }
+    .entry.recap { background: #2a1a3a; border-color: #a855f7; }
+    .entry.wire { background: #3a2a10; border-color: #f59e0b; }
+    .entry.latency { background: #0f2e33; border-color: #22d3ee; }
+    .metrics { display: flex; gap: 8px; text-align: center; }
+    .metric { flex: 1; }
+    .metric-value { font-size: 22px; color: var(--success); }
+    .metric-label { color: var(--text-dim); font-size: 10px; }
+    .stats { width: 100%; margin-top: 12px; border-collapse: collapse; color: var(--text-dim); font-size: 11px; text-align: center; }
+    .stats th:first-child, .stats td:first-child { text-align: left; }
+    @media (max-width: 780px) {
+      main { display: block; overflow: auto; }
+      aside { width: 100%; min-width: 0; border-right: 0; }
+      .events { min-height: 55vh; }
+      .live-stage { min-height: 60vh; }
+    }
+    .text-console-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #5b5bd6, #9333ea) !important;
+      box-shadow: 0 10px 24px rgba(91, 91, 214, .24);
+    }
+    dialog.text-console {
+      width: min(720px, calc(100vw - 32px));
+      max-height: calc(100vh - 48px);
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, .28);
+      border-radius: 18px;
+      background: #11182d;
+      color: var(--text);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, .58);
+    }
+    dialog.text-console::backdrop {
+      background: rgba(3, 7, 18, .76);
+      backdrop-filter: blur(8px);
+    }
+    .text-console-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, .16);
+      background: linear-gradient(135deg, rgba(91, 91, 214, .18), rgba(147, 51, 234, .08));
+    }
+    .text-console-title { font-size: 18px; font-weight: 700; }
+    .text-console-subtitle { margin-top: 4px; color: #9aa7bd; font-size: 12px; }
+    .text-console-close {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .06);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .text-console-body { padding: 22px 24px; overflow-y: auto; }
+    .text-console-label {
+      display: block;
+      margin-bottom: 9px;
+      color: #a8b4c9;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .text-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .text-mode {
+      min-height: 82px;
+      padding: 12px;
+      border: 1px solid #34415a;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, .72);
+      text-align: left;
+      font-weight: 600;
+    }
+    .text-mode span { display: block; margin-top: 5px; color: #8290a8; font-size: 11px; font-weight: 400; }
+    .text-mode.active {
+      border-color: #8b83ff;
+      background: linear-gradient(145deg, rgba(91, 91, 214, .28), rgba(147, 51, 234, .14));
+      box-shadow: inset 0 0 0 1px rgba(139, 131, 255, .32);
+    }
+    .text-mode-help {
+      min-height: 42px;
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, .68);
+      color: #9aa7bd;
+      font-size: 12px;
+    }
+    .text-format-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .text-format-row[hidden] { display: none; }
+    .text-format-row select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid #3b4861;
+      border-radius: 9px;
+      background: #0d1425;
+      color: var(--text);
+    }
+    #text-input-content {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      padding: 14px 15px;
+      border: 1px solid #3b4861;
+      border-radius: 12px;
+      outline: none;
+      background: #0a1020;
+      color: #edf2ff;
+      font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    #text-input-content:focus {
+      border-color: #8b83ff;
+      box-shadow: 0 0 0 3px rgba(139, 131, 255, .13);
+    }
+    .text-console-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px 20px;
+      border-top: 1px solid rgba(148, 163, 184, .16);
+      background: rgba(8, 13, 27, .48);
+    }
+    .text-console-shortcut { color: #7f8ca4; font-size: 11px; }
+    .text-console-actions { display: flex; gap: 10px; }
+    .text-console-actions button { flex: none; min-width: 96px; }
+    #send-text-input {
+      border-color: #7568ff;
+      background: linear-gradient(135deg, #5b5bd6, #9333ea);
+    }
+    @media (max-width: 620px) {
+      .text-mode-grid { grid-template-columns: 1fr; }
+      .text-mode { min-height: auto; }
+      .text-console-head, .text-console-body, .text-console-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .text-console-shortcut { display: none; }
+      .text-console-actions { width: 100%; }
+      .text-console-actions button { flex: 1; }
+    }
+    .events { overflow-y: auto; }
+    .live-stage { flex-basis: min(45vh, 520px); min-height: 240px; }
+    .events-head { flex-shrink: 0; }
+    .events #log { flex: 1 0 180px; max-height: 320px; }
+    .recap-panel { flex: none; padding: 16px; border-bottom: 1px solid var(--line); }
+    .recap-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .recap-toolbar label { display: flex; align-items: center; gap: 6px; margin: 0; }
+    .recap-toolbar input { width: auto; }
+    .recap-toolbar select { width: auto; }
+    .recap-list { max-height: 560px; overflow: auto; overflow-anchor: auto; }
+    .recap-card { border: 1px solid var(--line); padding: 10px; margin: 8px 0; border-radius: 8px; }
+    .recap-card summary { cursor: pointer; font-size: 12px; line-height: 1.7; }
+    .recap-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .recap-columns h3 { font-size: 12px; color: var(--muted); }
+    .recap-card pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.7 ui-monospace, monospace; max-height: 420px; overflow: auto; }
+    @media (max-width: 800px) { .recap-columns { grid-template-columns: minmax(0, 1fr); } }
+
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .icon-button { flex: none; width: 40px; height: 40px; padding: 0; font-size: 20px; }
+    aside { width: 380px; min-width: 380px; padding: 16px; }
+    .section { margin-bottom: 14px; padding: 16px; border-radius: 12px; }
+    .section h2 { color: var(--text); letter-spacing: 0; text-transform: none; font-weight: 600; }
+    .step-number { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 7px; border-radius: 50%; background: #3a346a; color: #d2caff; }
+    .optional { color: var(--text-dim); font-size: 12px; font-weight: 400; margin-left: 6px; }
+    .section input[type="checkbox"] { width: auto; margin-right: 5px; }
+    .file-trigger {
+      display: inline-block; width: fit-content; color: var(--text); background: var(--surface2);
+      border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; cursor: pointer;
+    }
+    input[type="file"]:focus-visible + .file-trigger { outline: 2px solid var(--text); outline-offset: 2px; }
+    input[type="file"]:disabled + .file-trigger { opacity: .55; cursor: default; }
+    #ff-preview { max-height: 160px !important; }
+    #ff-clear, #start-default { margin-top: 10px; }
+    #ff-clear { background: #444; }
+    .more { margin-top: 12px; }
+    summary { cursor: pointer; color: var(--text-dim); font-size: 12px; padding: 8px 0; }
+    summary:hover { color: var(--text); }
+    .more[open] > summary { margin-bottom: 8px; }
+    .more button { margin-top: 8px; }
+    .talk-actions { margin-top: 8px; }
+    .reference-actions { grid-template-columns: 1fr; }
+    aside .hint { text-align: left; }
+    .talk-actions button { width: auto; }
+    #quick-send { flex: 0 0 80px; }
+    #quick-text { resize: vertical; min-height: 76px; }
+    #session-error { color: #fca5a5; overflow-wrap: anywhere; }
+    .hint:empty { display: none; }
+    .events { flex: 1; min-width: 0; }
+    .live-stage { flex: 1 0 320px; min-height: 320px; }
+    .live-stage-placeholder { text-align: center; padding: 24px; max-width: 100%; }
+    .debug-details { flex: none; border-top: 1px solid var(--line); }
+    .debug-details > summary { padding: 12px 18px; }
+    .debug-details #log { min-height: 180px; overflow-y: auto; }
+    .settings-dialog { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(520px, 100%); max-width: 100%; height: 100%; max-height: 100dvh; padding: 0; background: var(--surface); color: var(--text); border: 0; border-left: 1px solid var(--line); }
+    .settings-dialog[open] { display: flex; flex-direction: column; }
+    .settings-dialog::backdrop { background: rgb(0 0 0 / .6); }
+    .settings-head, .settings-foot { display: flex; align-items: center; justify-content: space-between; flex: none; padding: 16px 20px; background: var(--surface); }
+    .settings-head { border-bottom: 1px solid var(--line); }
+    .settings-head h2 { margin: 0; font-size: 18px; color: var(--text); }
+    .settings-body { padding: 0 20px 20px; overflow-y: auto; min-height: 0; }
+    .settings-intro { margin: 16px 0; }
+    .settings-foot { border-top: 1px solid var(--line); }
+    .settings-foot button { width: 100%; }
+    .settings-advanced > .section { margin-top: 14px; }
+    button:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 760px) {
+      body { height: auto; min-height: 100dvh; }
+      header { padding: 10px 14px; }
+      main { flex-direction: column; overflow: visible; }
+      aside { width: 100%; min-width: 0; overflow: visible; border-right: 0; }
+      .events { min-height: 360px; }
+      .live-stage { flex-basis: 360px; }
+      #status { font-size: 12px; padding: 4px 8px; }
+    }
+  </style>
+  <style>
+    .header-brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--studio-brand-color); }
+    .header-brand .studio-logo { display: block; width: 84px; height: auto; }
+    .header-nav, .workspace-nav { display: flex; align-items: center; gap: 14px; }
+    .workspace-nav { gap: 4px; }
+    .workspace-nav a, #client-style {
+      border: 1px solid transparent; border-radius: 6px; padding: 6px 10px;
+      background: transparent; color: var(--text-dim); font: inherit; text-decoration: none;
+    }
+    #client-style { background: var(--surface2); border-color: var(--line); color: var(--text); }
+    #open-settings {
+      width: auto; padding: 0 11px; background: var(--surface2); color: var(--text);
+      border-color: var(--line); font-size: 13px;
+    }
+    .workspace-nav a:hover, .workspace-nav a[aria-current="page"] {
+      background: var(--surface2); border-color: var(--line); color: var(--text);
+    }
+    .workspace-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .official-links { position: relative; }
+    .official-links summary {
+      padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px;
+      list-style: none; color: var(--text); white-space: nowrap;
+    }
+    .official-links summary::-webkit-details-marker { display: none; }
+    .official-links-menu {
+      position: absolute; top: calc(100% + 6px); right: 0; z-index: 5;
+      min-width: 148px; padding: 4px; border: 1px solid var(--line);
+      border-radius: 8px; background: var(--surface);
+    }
+    .official-links-menu a { display: block; padding: 8px 10px; color: var(--text); text-decoration: none; border-radius: 4px; }
+    .official-links-menu a:hover, .official-links-menu a:focus-visible { background: var(--surface2); }
+    [data-tool="avatar"] .editing-workspace,
+    [data-tool="editing"] .avatar-workspace,
+    [data-tool="editing"] #status,
+    [data-tool="editing"] #open-settings { display: none; }
+    .editing-preview { padding: 12px; }
+    .editing-preview .live-stage { border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    #editing-video-preview {
+      width: min(100%, calc(72vh * var(--editing-ratio, 1.7778))); height: auto;
+      max-height: 72vh; aspect-ratio: var(--editing-ratio, 1.7778); object-fit: cover;
+      margin: 0; border-radius: 8px;
+    }
+    .editing-aspect { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+    #editing-video-name { overflow-wrap: anywhere; }
+    #editing-playback-progress { width: 100%; }
+    #editing-output { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #05070c; }
+    .editing-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    #editing-status-detail { overflow-wrap: anywhere; }
+    #model-controls { display: flex; align-items: center; gap: 6px; }
+    #model-controls button { white-space: nowrap; padding: 5px 8px; }
+    #model-controls select { min-width: 105px; }
+    #model-notice { margin: 0; padding: 8px 16px; background: var(--surface); color: var(--text);
+      border-bottom: 1px solid var(--line); }
+    #model-progress {
+      width: min(360px, calc(100% - 32px)); padding: 26px 24px;
+      border: 1px solid var(--line); border-radius: 14px; margin: auto;
+      background: var(--surface); color: var(--text); text-align: center;
+      box-shadow: 0 18px 48px #0007;
+    }
+    #model-progress::backdrop { background: rgb(0 0 0 / 68%); }
+    #model-progress-label { margin: 14px 0 0; font-size: 17px; font-weight: 600; }
+    .model-spinner {
+      display: block; width: 26px; height: 26px; margin: auto;
+      border: 3px solid var(--line); border-top-color: var(--text); border-radius: 50%;
+      animation: model-spin 0.8s linear infinite;
+    }
+    @keyframes model-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .model-spinner { animation: none; } }
+    @media (max-width: 900px) {
+      .editing-preview .live-stage { min-height: 230px; }
+    }
+
+    [data-client] {
+      --bg: #0c1220; --surface: #121c30; --surface2: #152239; --client-field: #0d182b;
+      --line: #2d4261; --text: #f0f6ff; --muted: #9fbbd8; --text-dim: var(--muted); --accent: #365fc3;
+      --studio-brand-color: #a9c4ff; --client-badge: #293f70; --client-stage: radial-gradient(ellipse at 50% 40%, #1d2c49, #0b1220 68%);
+    }
+    [data-client="cinema"] {
+      --studio-brand-color: #f2c38f; --bg: #100d0b; --surface: #1b1511; --surface2: #211811; --client-field: #150f0b;
+      --line: #4c3828; --text: #fff0d8; --muted: #d3bca1; --accent: #97521d;
+      --client-badge: #553721; --client-stage: radial-gradient(ellipse at 50% 10%, #352516, #0b0907 65%);
+    }
+    header, aside, .section, .section:last-child, .events-head { border-color: var(--line); }
+    .section input, .section select, .section textarea { background: var(--client-field); border-color: var(--line); }
+    .section button.secondary, #ff-clear {
+      background: var(--client-field); color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .step-number { color: var(--text); background: var(--client-badge); }
+    .live-stage { border-color: var(--line); background: var(--client-stage); }
+    .live-stage:not(.has-frame) #vidu-output { visibility: hidden; }
+    .live-stage-label { background: var(--surface); border: 1px solid var(--line); }
+    #avatar-input-bubble {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 1;
+      box-sizing: border-box;
+      max-width: min(360px, calc(100% - 32px));
+      margin: 0;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px 14px 14px 5px;
+      background: color-mix(in srgb, var(--surface) 93%, transparent);
+      color: var(--text);
+      box-shadow: 0 4px 20px #0005;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #avatar-input-bubble.is-visible {
+      opacity: 1;
+      animation: avatar-bubble-enter 240ms cubic-bezier(.2, .8, .2, 1) both;
+    }
+    #avatar-input-bubble.is-leaving { animation: avatar-bubble-exit 280ms ease-in both; }
+    @keyframes avatar-bubble-enter {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes avatar-bubble-exit {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-8px); }
+    }
+    @media (max-width: 760px) {
+      .header-nav { flex-wrap: wrap; gap: 6px; }
+      header { flex-wrap: wrap; gap: 6px; }
+      .header-actions { flex-wrap: wrap; gap: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-nav">
+      <h1 class="header-brand" aria-label="Vidu S3 Studio">
+        <svg class="studio-logo" viewBox="0 0 288 109" width="288" height="109" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="studio-logo-alpha" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .468 1.573 .159 0 -.56"/>
+            </filter>
+            <mask id="studio-logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="288" height="109" style="mask-type: alpha">
+              <image href="data:image/webp;base64,UklGRjQKAABXRUJQVlA4ICgKAABQMgCdASogAW0APkUgjkSioiGS2dV0KAREtIHbttCr6/TxLvt6T5qL+1fav0wSR37JffvzM5ReAF63/yn5Z8HNMB6gXc//P/l1zAeIB/GP6B/nPtg6AnyD2AP5n/TP+3/j/yZ+OX/Y/x/+F9T35h/gv+v/kvgP/nH9Q/4P9v9tjqaf2mLcrzWSXKGNch+rOuq5Lz5hTXrB9DZryvPkv8OpdExRJOLcdoKF2PnTFzEqYD+sDANwglZ9gaHHY6JsbzFqMNyyDwhHsT0M0u1F6r9N+i3x7h1gy8p1CIRbKFKrfTxehZ0FS7jQFnmuVTGaMo0kDmCQxuqe4juie5XsN1beRIQ0hhnPeXbi+Ue0+A9hY+pZIbflgjKg9U3c0JZj/5BQoMifty7IW7JEqc4Pr9akKIk5iZ6Ybmw8W1NYzKFgH2iry9s/mwEdw/VpZpCnzIyV6lh674lylmmogrS4d703o4wvbapZFsxEzl3ACXs1jVy4EZA6Kwkwd8maSC6Km+a+x4ruYak9frHyhRSDyX8bl1qSd3n4sJkb7bAA/vzCK7ZW3dUxcj7z4fwHWlgfvNit3pDYkJLNpLcgtzS15Tip9d6Iw2m/4TERI2BXF0ADjGly6VSZTCcqk4R1gCPSN8xPjGPebhH3ggynt9hiGo0Lo7aOOKeXx0IycUhXkAFF/2+bUd7T3PjbmDaBlFyi59GcMb2+eNpsxVvlcWUT0a5/mPX//jthof4AXmgXLlaHoFh1tC5yiUtNGDKU1tljGSOV0o42c1LON7LEv9i0H1/h4MsEezjIp+fZryOdlyw92F9AMI/7ivDGbY3dw789kYQXuuyaCgMXQ1B4VLy+Au8vj1vvbaHu04Q02hFbfyxQ2oo2qOTGVYW9mEpFsPsd3KSnLgsC2hJtCKi7W5wXMPbZ7kdQ/eGvVeDd7JMB788SBVo9ZuGP90pTyXK48uEGCqks6/TLNGKgQ8lQSORgSDWg2gFnM7VPiTZkPdWtaSQO28JTvvFnafHhGMrxMx6gfkHuASAjPdi4Klr18162on+yCDEV0X8VTeueKeiew+DG43qJWXYLo9yh5d+rwxj+D0wKtjC5ySP89Nk4IrpH/cLFZ5vCDuIl3ZKCjEySmDrgxhJ93/Vwv6IA/l5/n96ar5q0fnHc/19NF9yuCRRoulakpiNKXCJa0pvJcy2T7jfXJX5xk/RX4dnoZYVCUX4h2hAS8WiT9677LN/ln7sNUQ/Ta2MUQoJvIkl3JRWewR2bOtyhVI/kpa2+f+/ZWP3H7ziG39eSh9iSTEOa3w44EGLFtp2IdHL6t9c9aPuYCO4vLbPJP7CNWVa1d26XY7KekHRmlPdL+KyiohnbS1LMmDph89wJ6y9OfbdR3Gxqlas+14JrqPRsjBi6F/2cB5w8eFxsmOExFRMefLKk3o+0kk2FxGoc66R0SGbLvexNtQWUnZFtV0CdssEvx7eIwmW6knlL/fXPAWc6tH951UqnCqp/ImGs82htxFhaL3L4IBwkr/izKPrOO+fE+KNXLsIW/nnvLfWbfSJaaC4gTJcz0H79Sox3fLUzUdmGeQfPlMVuLfDkfF+nxldhTZow/C0axWAkR/DpieD5pjNU/zhyFYor+FAl5UHlUlAPTsIaewtnlS/7bd9PyyyEMNUajIEhGAhJoXwM/+ZVODJKMr9omLa5xgeev3Ru5EtJeucfT1LlSEqRU70lTYRjWwwVENQN6gilRtAgV+i/9yV4Ik9+KX21Cq+wvoxF0TbLU1F+nWtdCZkQrJ0wSQAhdk+ZehJh9o9L5chU1Thkx/t/D3Xn00DQFL6VmaPTp0Q80uxYViGGkZd8dEDHJqA8BTM37PMVWW01bu9lx+7XHStdy45yyrBkq/uG0/raPJKYtKuoy8SKgTMXa4BuSLSyu7MNpSbi3AaQngfqXupHs0q5zfiZg548UlROyUf7HlWCAC+bUf5BvUPL61PPFqn4Wj1Bk95+Siu4JzhgHcXSIbz2928KAno73N2mTJC1/K+wQM5yI6DuNiXXqS6dyuXBRaQnBIUWrrsMr2EK0Rpk1yBHbulON6ma5PIM8xIZ22gQF1OActPD70+dA9F1iocbpbcIHWyQbcLraifXJR3jOC6A103GCz71fSwJMW74NfYfS2Mtt/25T8xGLTNqfAf1qpR1Ad7N9H7BkwKre1D/TdDAtJXKEu8f+HUPyTPQtajeLCQfIAW+FpKX7bzSCXxaeWSbIcmGamt9P97pfoP+2+by1HeBwgVKfi0Zk++YqqM/4KBWzvY6TjsFZ2qkPjPbIZzoirB56kEWjHjCOzHCwXDmHLvqrrKQIdieF3qUq+uvP/p9KXY41b+qTZICXZyJp5YtkHz+leX+BdaDEukohbiDgASvIrDOMrMpPJhrmdhYNH+G95h5ju8qag5z3Ios6nD4YcESzB/MXsewQ016/WmvF9Q/RvfeFNKYK8uo0cvGZcqXe4H/Hv/7b5a9OZ04faYZzxGeHl87MXF+KjeiJtQw143X3oE+KsAd0oB8/b6kl9PWCrtmQGy54sy79Hf+ovUaO84WES1YqWBY1lJyEtOOQ3VtTccGciJkBYRvorDgWlBIvWjaPVLMT2y/70bDyrMqu9Y/a9acWn6pqhGliKm8pMY4mDJYHto4ROkYjNnkG8QSnEWqkFMq5SloskG8TeUDGQK4badnN2KTW3YSJUgh+U3mY0XaEfuSi9yz1qufchJ3vGIgmP6Y5KQvv78I5w4wjsnEurjrs/MTWu/vtGF4aP0t63Q8z32E2n+/0TtP4nAM71skknToO86io/HgsxfZEg7T5rK+suh8MWir2K+mAUh5gkt2OQGRw0oyBldSEqR/yyHJJopg4lr4Y4G74lIdQnJ3wUhaJ5LHJYRR053wbk9u8RGviriJmH5i6aj6k9G/O7lGF89rCnY39lao/hGQNcl3eWiE3TJHE/N8EysnKyQBLe7ocHoGN//11v5iK3nbi8R4h4LQNvTS//3QRggQ9rZDB9DFDwEOLbgE47GFwPLvahEr0ZVFy8jTsCorddP2b0ce9+rq+j5lByim90HChjLRq91jBdeJsON6/Qfe/vatnKCB9Timvgc0x6/2bTT/GwTlxhzhyggUdKYU+WDs7UjCmSnHnrKIFBKwfZVn3bLtB1Z6MZPlDTz2cixrriv3tgWa4hF6Dbc4RXc8pMP5YTBI3j080wZUKLEzoVkBg+E/KhFDkIDL9R/NhaIImXIkYPHrFyxC7ir/8EIDzyL42xgfWCuRyHJPxgj+00aGDyt6Y3srqwlA1C/62OtPPrB6/ZgOLXf1ebBSIFfC+f5jiWQVaUtALhR6urPppc9xoUwPjl1zuQPpSnXSY9XIE45Nu3BWal3A4VjXBAWDryK1XXgJtRGm0eVmUyHH/DZjW0fR3GmHaiWyQfulGbPiq6RPtxJEEOnDWc4gqxl5fbuLlFkCiPOVKxxG3NAAAA==" width="288" height="109" filter="url(#studio-logo-alpha)"/>
+            </mask>
+          </defs>
+          <rect width="288" height="109" fill="currentColor" mask="url(#studio-logo-mask)"/>
+        </svg>
+        Studio
+      </h1>
+      <nav class="workspace-nav" aria-label="工作区">
+        <a id="workspace-avatar" href="/?tool=avatar">Avatar</a>
+        <a id="workspace-editing" href="/?tool=editing">Editing</a>
+      </nav>
+    </div>
+    <div class="header-actions">
+      <div id="model-controls" hidden>
+        <select id="model-select" aria-label="推理模型"></select>
+        <button id="model-switch" type="button">切换模型</button>
+      </div>
+      <select id="page-language" aria-label="界面语言">
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="en" lang="en" selected>English</option>
+      </select>
+      <label class="sr-only" for="client-style">配色</label>
+      <select id="client-style">
+        <option value="studio">工作台深蓝</option>
+        <option value="cinema">放映厅暖色</option>
+      </select>
+      <details class="official-links">
+        <summary>Vidu 官方服务 <span aria-hidden="true">▾</span></summary>
+        <div class="official-links-menu">
+          <a href="https://s.vidu.com/vidu-stream" target="_blank" rel="noopener noreferrer" lang="en" hreflang="en">International</a>
+          <a href="https://www.vidu.cn/vidu-stream" target="_blank" rel="noopener noreferrer">中国站</a>
+        </div>
+      </details>
+      <span id="status" role="status">正在加载…</span>
+      <button id="open-settings" class="icon-button" type="button" aria-haspopup="dialog">设置</button>
+    </div>
+  </header>
+  <p id="model-notice" role="status" hidden></p>
+  <main class="avatar-workspace">
+    <aside aria-label="开始体验">
+      <div class="section" id="step-frame">
+        <h2><span class="step-number">1</span> 上传首帧图</h2>
+        <input id="ff-upload" class="sr-only" aria-label="上传首帧图" aria-describedby="ff-status" disabled type="file" accept="image/jpeg,image/png,image/webp">
+        <label for="ff-upload" class="file-trigger">选择文件</label>
+        <img id="ff-preview" alt="上传的首帧" hidden style="width:100%;max-height:220px;object-fit:contain;margin-top:8px">
+        <p id="ff-status" class="hint" aria-live="polite">选择首帧图后自动连接。</p>
+        <button id="ff-clear" type="button" hidden>清除图片</button>
+        <button id="start-default" class="secondary" type="button" disabled>使用默认首帧开始</button>
+      </div>
+      <div class="section">
+        <h2><span class="step-number">2</span> 添加参考图 <span class="optional">可选</span></h2>
+        <input id="r2v-image" class="sr-only" aria-label="上传参考图" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        <label for="r2v-image" class="file-trigger">选择文件（可多选）</label>
+        <textarea id="r2v-description" aria-label="参考图使用要求" maxlength="4000" placeholder="想怎么使用这张图？例如：拿起这个杯子（可不填）"></textarea>
+        <div id="r2v-preview" class="reference-preview">
+          <img id="r2v-preview-image" alt="参考图预览">
+        </div>
+        <button id="r2v-remove" class="reference-remove secondary" type="button" disabled>取消未提交选择</button>
+        <div class="reference-actions">
+          <button id="r2v-append" class="secondary" type="button" disabled>添加参考图</button>
+        </div>
+        <div id="r2v-prepared-panel" hidden>
+          <h3 class="hint">待发送参考图</h3>
+          <div id="r2v-prepared" class="reference-queue" aria-live="polite"></div>
+        </div>
+        <div id="r2v-queue" class="reference-queue" aria-live="polite"></div>
+        <p id="r2v-status" class="reference-status">可上传物品、服装或场景图片。</p>
+
+        <details class="more">
+          <summary>更多参考图选项</summary>
+          <label for="r2v-preset" class="hint">预置参考图</label>
+          <select id="r2v-preset" disabled>
+            <option value="">手动上传参考图</option>
+          </select>
+          <div id="reference-gallery" class="preset-gallery" role="group" aria-label="参考图片选择"></div>
+          <select id="r2v-kind" aria-label="参考图类别">
+            <option value="auto">自动识别</option>
+            <option value="object">物品提示</option>
+            <option value="garment">服装提示</option>
+            <option value="background">场景提示</option>
+          </select>
+          <button id="r2v-replace" class="secondary" type="button" disabled>替换全部</button>
+          <button id="r2v-clear" class="danger" type="button" disabled>清空全部参考图</button>
+          <p class="hint">队列仅显示服务端已确认的参考图。撤回/清空后是否完成物体退场，请以视频画面为准；取消未提交选择只清除暂存图。</p>
+          <p class="hint">Append 追加参考图，达到上限时替换冲突位置或最早的参考图；Replace all 替换全部参考图。操作按服务端确认更新，部分失败可重试。</p>
+        </details>
+      </div>
+      <div class="section" id="step-talk">
+        <h2><span class="step-number">3</span> 说话或输入文字</h2>
+        <label class="sr-only" for="quick-text">输入想说的话</label>
+        <textarea id="quick-text" rows="3" maxlength="32000" enterkeyhint="send" placeholder="说点什么，或让角色做个动作…" aria-describedby="quick-status" disabled></textarea>
+        <div class="row talk-actions">
+          <button id="mic" type="button" disabled>开始说话</button>
+          <button id="quick-send" type="button" disabled>发送</button>
+        </div>
+        <p id="quick-status" class="hint" role="status">上传首帧图并等待解析，即可开始对话。</p>
+        <p id="session-error" class="hint" role="alert" hidden></p>
+        <p id="mic-state" class="hint" aria-live="polite">点击“开始说话”使用麦克风。</p>
+        <p id="secure-context-note" class="hint"></p>
+        <button id="close" class="secondary" type="button" style="margin-top:12px" disabled>结束会话</button>
+      </div>
+    </aside>
+    <section class="events">
+      <div id="live-stage" class="live-stage">
+        <span id="moderation-status" class="live-stage-placeholder" role="alert" hidden></span>
+        <span id="avatar-video-title" class="live-stage-label" role="status">实时画面</span>
+        <span class="live-stage-placeholder">上传首帧或使用默认首帧开始。</span>
+        <canvas id="vidu-output" width="642" height="804"></canvas>
+        <p id="avatar-input-bubble" role="status" dir="auto" translate="no"></p>
+      </div>
+      <details class="debug-details">
+        <summary>调试信息</summary>
+        <section id="recap-monitor" class="recap-panel" aria-label="实时 Recap">
+          <h2>Vidu / DiT 输入 · 全部 Recap</h2>
+        </section>
+        <div class="events-head">
+          <h2>事件日志</h2>
+          <button id="clear">清空</button>
+        </div>
+        <div id="log"></div>
+      </details>
+    </section>
+  </main>
+  <main class="editing-workspace">
+    <aside aria-label="编辑步骤">
+      <div class="section">
+        <h2><span class="step-number">1</span> 视频来源</h2>
+        <input id="editing-video-input" class="sr-only" type="file" accept="video/*" aria-describedby="editing-video-name">
+        <label for="editing-video-input" class="file-trigger">上传视频</label>
+        <button id="editing-camera" class="secondary" type="button" aria-describedby="editing-camera-status">打开摄像头</button>
+        <p id="editing-video-name" class="hint" hidden></p>
+        <div class="editing-aspect">
+          <label for="editing-aspect-ratio">画幅</label>
+          <select id="editing-aspect-ratio">
+            <option value="16:9">16:9</option>
+            <option value="9:16">9:16</option>
+            <option value="1:1">1:1</option>
+          </select>
+        </div>
+        <p id="editing-camera-status" class="hint" role="status"></p>
+      </div>
+      <div class="section">
+        <h2><span class="step-number">2</span> 添加参考图</h2>
+        <input id="editing-reference-input" class="sr-only" aria-label="添加参考图" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="editing-reference-status">
+        <label for="editing-reference-input" class="file-trigger">选择文件（可多选）</label>
+        <p id="editing-reference-status" class="hint" role="status">参考图为可选项，最多两张。</p>
+        <button id="editing-clear-references" class="secondary" type="button" hidden>移除所选参考图</button>
+      </div>
+      <div class="section">
+        <h2><span class="step-number">3</span> 输入编辑提示词</h2>
+        <label class="sr-only" for="editing-prompt">输入编辑提示词</label>
+        <textarea id="editing-prompt" rows="6" maxlength="4000" placeholder="例如：保留人物动作，把背景换成室外营地。"></textarea>
+        <p class="hint">可填写修改要求、添加参考图，或两者一起使用。</p>
+        <div class="editing-actions">
+          <button id="editing-start" class="primary" type="button" disabled>开始编辑</button>
+          <button id="editing-apply-references" class="primary" type="button" hidden>应用参考图</button>
+          <button id="editing-stop" class="secondary" type="button" hidden>结束编辑</button>
+          <button id="editing-download-timing" class="secondary" type="button" hidden>下载编辑诊断日志</button>
+        </div>
+        <p id="editing-status" class="hint" role="status"></p>
+        <progress id="editing-playback-progress" aria-label="视频编辑播放进度" hidden></progress>
+        <p id="editing-status-detail" class="hint" aria-live="polite"></p>
+      </div>
+    </aside>
+    <section class="events editing-preview" aria-labelledby="editing-preview-title">
+      <div class="live-stage">
+        <span id="editing-preview-title" class="live-stage-label">源视频预览</span>
+        <p id="editing-video-empty" class="live-stage-placeholder">上传视频或打开摄像头后在这里预览。</p>
+        <video id="editing-video-preview" controls playsinline preload="auto" hidden></video>
+        <canvas id="editing-output" hidden></canvas>
+      </div>
+    </section>
+  </main>
+  <dialog id="model-progress" aria-labelledby="model-progress-label">
+    <span class="model-spinner" aria-hidden="true"></span>
+    <p id="model-progress-label" role="status">正在切换模型…</p>
+  </dialog>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <div class="settings-head">
+      <h2 id="settings-title">设置</h2>
+      <button id="close-settings" class="icon-button" type="button" aria-label="关闭设置">×</button>
+    </div>
+    <div class="settings-body">
+      <p class="hint settings-intro">默认配置即可开始。模型与推理配置修改后，点击下方按钮重新连接。</p>
+      <div class="section">
+        <h2>会话模型</h2>
+        <select id="provider-select"></select>
+        <p class="hint" id="provider-note"></p>
+        <h2 style="margin-top:12px">人设</h2>
+        <select id="persona-select"></select>
+        <h2 style="margin-top:12px">音色</h2>
+        <select id="voice-select"></select>
+        <h2 style="margin-top:12px">对话语言</h2>
+        <select id="language-select"></select>
+        <p class="hint">Auto = 自动检测语种。选定具体语种则强制按该语种识别 + 回复。可随时切换，无需重连。</p>
+      </div>
+      <div class="section">
+        <h2>预置素材</h2>
+        <label for="realtime-preset" class="hint">首帧预置素材</label>
+        <select id="realtime-preset" disabled>
+          <option value="">使用服务默认首帧</option>
+        </select>
+        <div id="preset-gallery" class="preset-gallery" role="group" aria-label="首帧图片选择"></div>
+        <img id="preset-first-frame" alt="预置首帧" hidden style="width:100%;max-height:220px;object-fit:contain;margin-top:8px">
+        <p id="preset-status" class="hint" aria-live="polite">选择预置首帧后，点击“应用并重新连接”。更换首帧请先结束会话。</p>
+      </div>
+      <div class="section">
+        <h2>首帧描述</h2>
+        <label for="ff-provider" class="hint">描述（baseline）生成模型</label>
+        <select id="ff-provider"><option value="">服务默认</option><option value="gemini">gemini</option><option value="recap">recap（qwen）</option></select>
+        <p class="hint">服务端在每次建立视频会话时根据选中的首帧生成描述。</p>
+      </div>
+      <div class="section">
+        <h2>视频与动作</h2>
+        <h2 style="margin-top:12px">输出模式</h2>
+        <select id="live-mode">
+          <option value="vidu">视频与语音</option>
+          <option value="none">仅语音</option>
+        </select>
+        <h2 style="margin-top:12px">推理服务地址</h2>
+        <input id="vidu-url" type="url" spellcheck="false" placeholder="ws://host:port/ws">
+        <h2 style="margin-top:12px">视频提示词格式</h2>
+        <select id="vidu-prompt-format">
+          <option value="markdown">S3 Markdown</option>
+          <option value="json">Legacy JSON</option>
+        </select>
+        <h2 style="margin-top:12px">人物与镜头指令</h2>
+        <label><input id="allow-character-motion" type="checkbox"> 允许人物位移</label>
+        <label><input id="allow-camera-motion" type="checkbox"> 允许语音／文本运镜</label>
+        <p class="hint">连接前设置。测试全身、左右移动与跟拍时开启两项；运镜按本轮指令执行，不代表自动持续跟随。</p>
+        <h2 style="margin-top:12px">Debug</h2>
+        <label><input id="debug-toggle" type="checkbox"> 开启 debug（浏览器 console 输出会话事件）</label>
+        <p class="hint">连接前设置。</p>
+        <h2 style="margin-top:12px">最多手持物品数</h2>
+        <select id="r2v-max-held-objects">
+          <option value="1" selected>1（新物体替换旧物体）</option>
+          <option value="2">2（左手 + 右手）</option>
+          <option value="3">3（左手 + 右手 + 头顶）</option>
+        </select>
+      </div>
+      <details class="more settings-advanced">
+        <summary>高级工具与诊断</summary>
+        <p class="hint"><span id="model">—</span></p>
+        <div class="section">
+          <h2>文本输入控制台</h2>
+          <button id="open-text-input" class="text-console-trigger" type="button" disabled>
+            <span aria-hidden="true">✦</span>
+            打开文字输入
+          </button>
+          <p class="hint">对话文本、Recap动作指令或直接Vidu Prompt。需先建立会话。</p>
+        </div>
+        <div class="section">
+          <h2>摄像头</h2>
+          <p class="hint" style="margin-bottom:8px">使用 localhost 或 HTTPS。摄像头开启时，每次开始说话会自动发送一帧给 Omni。</p>
+          <video id="preview" playsinline muted autoplay></video>
+          <div class="row">
+            <button id="camera">打开摄像头</button>
+            <button id="snapshot" class="secondary" disabled>发送画面</button>
+          </div>
+          <p id="camera-state" class="hint">摄像头已关闭</p>
+        </div>
+        <div class="section">
+          <h2>会话产物</h2>
+          <p id="artifact-session" class="hint"></p>
+          <button id="download-session-log" class="secondary" type="button">下载会话日志 JSON</button>
+          <button id="record-preview" class="secondary" type="button" style="margin-top:8px" disabled>开始页面录像</button>
+          <button id="download-preview" class="secondary" type="button" style="margin-top:8px" disabled>下载页面录像</button>
+          <p id="preview-recording-status" class="hint">录像保存直播画布和播放音频；不含麦克风，不是引擎原始媒体。每段上限 5 分钟 / 100 MiB。</p>
+          <p id="artifact-status" class="hint">日志包含转写、Recap 草稿、最终 Wire Prompt 与 trace。刷新前请下载；Clear 只清空显示。</p>
+        </div>
+        <button id="done" class="success" style="margin-top:8px">Done Talking (mark TTFT)</button>
+
+        <div class="section">
+          <h2>TTFT (from Done Talking)</h2>
+          <div class="metrics">
+            <div class="metric"><div id="ttft-audio" class="metric-value">-- ms</div><div class="metric-label">last audio</div></div>
+            <div class="metric"><div id="ttft-text" class="metric-value" style="color:#60a5fa">-- ms</div><div class="metric-label">last text</div></div>
+          </div>
+          <table class="stats">
+            <tr><th></th><th>n</th><th>mean</th><th>med</th><th>p95</th><th>min</th><th>max</th></tr>
+            <tr><td style="color:var(--success)">audio</td><td id="a-n">0</td><td id="a-mean">–</td><td id="a-median">–</td><td id="a-p95">–</td><td id="a-min">–</td><td id="a-max">–</td></tr>
+            <tr><td style="color:#60a5fa">text</td><td id="t-n">0</td><td id="t-mean">–</td><td id="t-median">–</td><td id="t-p95">–</td><td id="t-min">–</td><td id="t-max">–</td></tr>
+          </table>
+        </div>
+        <div class="section">
+          <h2>STT latency (speech → user text)</h2>
+          <div class="metric"><div id="stt-latency" class="metric-value" style="color:#fbbf24">-- ms</div><div class="metric-label">last (VAD speech_stopped → ASR transcript)</div></div>
+          <table class="stats">
+            <tr><th></th><th>n</th><th>mean</th><th>med</th><th>p95</th><th>min</th><th>max</th></tr>
+            <tr><td style="color:#fbbf24">stt</td><td id="s-n">0</td><td id="s-mean">–</td><td id="s-median">–</td><td id="s-p95">–</td><td id="s-min">–</td><td id="s-max">–</td></tr>
+          </table>
+        </div>
+        <div class="section">
+          <h2>Omni emotion (audio)</h2>
+          <div id="omni-emotion" class="metric-value" style="color:#f472b6;text-align:center">—</div>
+        </div>
+      </details>
+    </div>
+    <div class="settings-foot">
+      <button id="apply" class="primary" type="button" disabled>应用并重新连接</button>
+    </div>
+  </dialog>
+  <dialog id="text-input-dialog" class="text-console" aria-labelledby="text-input-title">
+    <form id="text-input-form" method="dialog">
+      <div class="text-console-head">
+        <div>
+          <div id="text-input-title" class="text-console-title">文本输入控制台</div>
+          <div class="text-console-subtitle">选择 Vidu S3 Director 中接收这段文字的模块。</div>
+        </div>
+        <button id="close-text-input" class="text-console-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="text-console-body">
+        <span class="text-console-label">发送目标</span>
+        <div class="text-mode-grid" role="group" aria-label="发送目标">
+          <button class="text-mode active" type="button" data-text-mode="conversation" aria-pressed="true">
+            用户对话
+            <span>Omni reply + Recap + Vidu</span>
+          </button>
+          <button class="text-mode" type="button" data-text-mode="recap" aria-pressed="false">
+            生成 Recap
+            <span>Recap + Vidu, no Omni reply</span>
+          </button>
+          <button class="text-mode" type="button" data-text-mode="vidu" aria-pressed="false">
+            直接发送 Vidu 提示词
+            <span>Bypass Omni, Recap and VLM</span>
+          </button>
+        </div>
+        <p id="text-mode-help" class="text-mode-help"></p>
+        <div id="text-format-row" class="text-format-row" hidden>
+          <div>
+            <label class="text-console-label" for="text-prompt-format">提示词格式</label>
+            <select id="text-prompt-format">
+              <option value="markdown">S3 Markdown</option>
+              <option value="json">原始 JSON 对象</option>
+            </select>
+          </div>
+          <div>
+            <span class="text-console-label">发送方式</span>
+            <p class="text-mode-help" style="margin:0">原样发送</p>
+          </div>
+        </div>
+        <label id="text-content-label" class="text-console-label" for="text-input-content">用户文字</label>
+        <textarea id="text-input-content" maxlength="32000" spellcheck="false" placeholder="例如：请站起来，向镜头挥一次手。"></textarea>
+      </div>
+      <div class="text-console-foot">
+        <span class="text-console-shortcut">⌘/Ctrl + Enter 发送 · Esc 关闭</span>
+        <div class="text-console-actions">
+          <button id="cancel-text-input" class="secondary" type="button">取消</button>
+          <button id="send-text-input" type="submit">发送</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="asset-preview-dialog" class="asset-preview-dialog" aria-labelledby="asset-preview-title">
+    <div class="asset-preview-head">
+      <h2 id="asset-preview-title">图片预览</h2>
+      <button id="close-asset-preview" type="button">关闭 · Esc</button>
+    </div>
+    <img id="asset-preview-image" alt="放大预览">
+    <p id="asset-preview-status" class="hint" aria-live="polite">仅预览；选用图片后，首帧在设置中点击“应用并重新连接”，参考图点击“添加参考图”。</p>
+  </dialog>
+  <script src="/static/realtime_artifacts.js"></script>
+  <script src="/static/recap_history.js"></script>
+  <script src="/static/recap_monitor.js"></script>
+  <script>
+    const INPUT_RATE = 16000;
+    const OUTPUT_RATE = 24000;
+    const VIDU_OUTPUT_RATE = 48000;
+    let ws;
+    let endingSession;
+    let audioContext;
+    let micStream;
+    let micSource;
+    let micProcessor;
+    let recording = false;
+    let micTurnStarted = false;
+    let micCaptured = false;
+    let micFramePending = null;
+    let micTurnCancelled = false;
+    let cameraStream;
+    let nextStartTime = 0;
+    let playbackStartedAt = 0;
+    let activeSources = [];
+    let currentItemId = null;
+    let snapshotSentForTurn = false;
+    let playbackFinishTimer = null;
+    let assistantEntry = null;
+    let turnCompletePending = false;
+    let pendingBridgeInterruptMs = null;
+    let viduActive = false;
+    let moderationBlocked = false;
+    const MEDIA_STARTUP_SECONDS = 0.5;
+    const MEDIA_REBUFFER_SECONDS = 0.16;
+    const MEDIA_SCHEDULE_LEAD = 0.06;
+    let mediaSocket = null;
+    let mediaVideoDecoder = null;
+    let mediaAudioDecoder = null;
+    let mediaFrames = [];
+    let mediaAudioOrigin = null;
+    let mediaPendingHeader = null;
+    let mediaAudioTime = 0;
+    let mediaAudioSources = [];
+    let mediaWaitingAudio = [];
+    let mediaPreviewTimestamp = null;
+    let mediaPlaybackStarted = false;
+    let mediaBufferTimer = null;
+    let serviceConfig = null;
+    let configReady = false;
+    let activePersonaProfileId = null;
+    let textInputMode = "conversation";
+    let debugEnabled = false;
+    let pendingR2VMutation = null;
+    let partialR2VNotice = "";
+    let activeR2VReferences = [];
+    const preparedR2VReferences = new Map();
+    let referencePreparationAvailable = false;
+    const MAX_PREPARED_R2V = 6;
+    let realtimePresets = [];
+    let firstFrameCards = [];
+    let referenceCards = [];
+    let selectedPreset = null;
+    let presetLoading = false;
+    let presetError = false;
+    let presetRequest = 0;
+    let referenceRequest = 0;
+    let referenceLoading = false;
+    let stagedR2VFiles = [];
+    let stagedReferenceMetadata = null;
+    let referencePreviewUrl = null;
+    const MAX_R2V_QUEUE_PREVIEWS = 6;
+    const MAX_R2V_PREVIEW_BYTES = 5 * 1024 * 1024;
+    // One browser WebSocket message the server accepts; /config publishes the
+    // value its launcher passes to uvicorn. Older servers fall back to 8 MiB.
+    const DEFAULT_BROWSER_MESSAGE_MAX_BYTES = 8 * 1024 * 1024;
+    const R2V_ACK_NOTICE_MS = 60000;
+    let r2vAckNoticeTimer = null;
+    let sessionReferenceLimits = { maxActive: 3, maxHeld: 2 };
+    const pageSessionId = `browser_${Date.now()}_${
+      crypto.randomUUID ? crypto.randomUUID().replaceAll("-", "") : Math.random().toString(36).slice(2)
+    }`;
+
+    const $ = (id) => document.getElementById(id);
+    let avatarInputBubbleTimer;
+    let pendingAvatarTextEchoes = [];
+    const artifactTools = window.StudioRealtimeArtifacts;
+    const sessionArchive = artifactTools ? new artifactTools.Archive({ pageId: pageSessionId }) : null;
+    const recapMonitor = window.StudioRecapMonitor?.mount($("recap-monitor"), {
+      sanitize: artifactTools?.sanitize, download: downloadArtifact,
+      pageId: pageSessionId,
+      filename: `${pageSessionId}-recap.json`,
+    });
+    let lastRecordingState = "idle";
+    let previewDownloaded = false;
+    const previewRecorder = artifactTools ? new artifactTools.PreviewRecorder({
+      onChange(status) {
+        $("record-preview").textContent = status.state === "recording" ? "停止页面录像" : "开始页面录像";
+        $("record-preview").disabled = status.state === "stopping" || !viduActive
+          || !ws || ws.readyState !== WebSocket.OPEN;
+        $("download-preview").disabled = ["recording", "stopping"].includes(status.state) || !status.bytes;
+        const reason = { "time limit": "已到 5 分钟上限", "size limit": "已到 100 MiB 上限，末块未保存",
+          "session ended": "会话结束", disconnected: "连接断开", "operator stopped": "已停止",
+          "encoder error": "编码失败" }[status.stop_reason] || status.stop_reason;
+        $("preview-recording-status").textContent = status.error
+          ? `录像失败：${status.error}${status.bytes ? "；可下载已保留部分。" : ""}`
+          : `${status.state === "recording" ? "正在录制页面预览" : reason || "页面录像"} · ${(status.bytes / 1048576).toFixed(1)} MiB。仅画布和播放音频，不含麦克风；不是引擎原始媒体。${status.state === "ready" ? "请下载后再开始下一段。" : ""}`;
+        if (lastRecordingState !== status.state) {
+          sessionArchive?.record("local", { type: "preview_recording", ...status });
+          lastRecordingState = status.state;
+        }
+      },
+    }) : null;
+
+    function recordSessionEvent(direction, event) {
+      if (debugEnabled) console.debug("[director debug]", direction, event);
+      sessionArchive?.record(direction, event);
+      if (event.type === "service_configuration") recapMonitor?.receive(event);
+      if (sessionArchive && (sessionArchive.evicted || sessionArchive.oversize)) {
+        updateArtifactNotice();
+      }
+    }
+
+    function updateArtifactNotice() {
+      const messages = ["刷新前请下载 JSON；Clear 只清空显示。"];
+      if (sessionArchive && (sessionArchive.evicted || sessionArchive.oversize)) {
+        messages.push(`本地归档达到上限：移除 ${sessionArchive.evicted} 条，超大记录跳过 ${sessionArchive.oversize} 条；导出含截断标记。`);
+      }
+      $("artifact-status").textContent = messages.join(" ");
+    }
+
+    function downloadArtifact(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    $("artifact-session").textContent = `页面 ID：${pageSessionId}`;
+    $("download-session-log").disabled = !sessionArchive;
+    $("download-session-log").onclick = () => {
+      if (!sessionArchive) return;
+      recordSessionEvent("local", { type: "log_export", preview_recording: previewRecorder?.status() });
+      downloadArtifact(new Blob([JSON.stringify(sessionArchive.snapshot(), null, 2)], { type: "application/json" }), `${pageSessionId}.json`);
+    };
+    $("record-preview").onclick = () => {
+      if (!previewRecorder) return;
+      if (previewRecorder.status().state === "recording") {
+        previewRecorder.stop();
+        return;
+      }
+      if (previewRecorder.status().bytes && !previewDownloaded) {
+        log("Please download the previous page recording before starting the next one to avoid overwriting session artifacts.");
+        return;
+      }
+      try {
+        previewDownloaded = false;
+        previewRecorder.start({ canvas: $("vidu-output"), audioContext: context(), sources: activeSources });
+      } catch (error) {
+        log(`Could not start preview recording: ${error.message}`);
+      }
+    };
+    $("download-preview").onclick = () => {
+      const blob = previewRecorder?.blob();
+      if (!blob) return;
+      const extension = blob.type.includes("mp4") ? "mp4" : "webm";
+      const stamp = previewRecorder.status().started_at?.replace(/[:.]/g, "-") || Date.now();
+      downloadArtifact(blob, `${pageSessionId}-preview-${stamp}.${extension}`);
+      previewDownloaded = true;
+    };
+    if (!artifactTools) $("artifact-status").textContent = "无法加载会话产物模块；请刷新页面或查看服务日志。";
+    if (window.isSecureContext === false) {
+      $("secure-context-note").textContent = "麦克风需要 localhost 或 HTTPS。局域网 HTTP 页面请通过 SSH 端口转发后访问 localhost。";
+    }
+
+    function log(message, kind = "system") {
+      recordSessionEvent("local", { type: "browser_log", kind, message: String(message) });
+      const now = new Date();
+      const entry = document.createElement("div");
+      entry.className = `entry ${kind}`;
+      const time = document.createElement("span");
+      time.className = "time";
+      time.textContent = now.toLocaleTimeString("zh-CN", { hour12: false });
+      entry.append(time, document.createTextNode(message));
+      $("log").appendChild(entry);
+      while ($("log").childElementCount > 1000) $("log").firstElementChild.remove();
+      $("log").scrollTop = $("log").scrollHeight;
+    }
+
+    function setConnected(connected) {
+      $("status").className = connected ? "status connected" : "status";
+      $("status").textContent = connected ? "已连接" : "未连接";
+      $("close").textContent = "结束会话";
+      $("close").disabled = !connected;
+      $("mic").disabled = !connected;
+      $("open-text-input").disabled = !connected;
+      updateQuickTextControls();
+      if (selectedPreset?.id === "__upload__") {
+        $("ff-status").textContent = connected
+          ? "已连接。更换首帧请先结束会话。"
+          : "首帧已保留，点击“用当前首帧开始”继续，或上传新图片。";
+      }
+      $("allow-character-motion").disabled = connected;
+      $("allow-camera-motion").disabled = connected;
+      $("debug-toggle").disabled = connected;
+      if (!connected) {
+        endingSession = undefined;
+        $("record-preview").disabled = true;
+        pendingAvatarTextEchoes = [];
+        clearAvatarInputBubble();
+      }
+      if (!connected && $("text-input-dialog").open) $("text-input-dialog").close();
+      if (!connected) activePersonaProfileId = null;
+      updateR2VControls();
+      updatePresetControls();
+    }
+
+    function showSessionSetupRequired(reason) {
+      setConnected(false);
+      $("status").textContent = "服务未配置";
+      $("apply").disabled = true;
+      log(`Session unavailable: ${reason}`);
+    }
+
+    function openAssetPreview(url, label) {
+      $("asset-preview-title").textContent = label;
+      $("asset-preview-image").alt = label;
+      $("asset-preview-image").src = url;
+      $("asset-preview-status").textContent = "仅预览；选用图片后，首帧在设置中点击“应用并重新连接”，参考图点击“添加参考图”。";
+      if (!$("asset-preview-dialog").open) $("asset-preview-dialog").showModal();
+    }
+
+    function closeAssetPreview() {
+      $("asset-preview-dialog").close();
+      $("asset-preview-image").removeAttribute("src");
+    }
+
+    function renderPresetGallery(container, entries, selectId, choose) {
+      container.replaceChildren();
+      return entries.map((entry) => {
+        const card = document.createElement("div");
+        card.className = "preset-card";
+        const select = document.createElement("button");
+        select.type = "button";
+        select.dataset.presetChoice = entry.id;
+        select.title = `选用 ${entry.label}`;
+        const picture = document.createElement("img");
+        picture.src = entry.url;
+        picture.alt = entry.label;
+        picture.loading = "lazy";
+        picture.decoding = "async";
+        const label = document.createElement("span");
+        label.textContent = entry.label;
+        select.append(picture, label);
+        select.onclick = () => {
+          if (select.disabled) return;
+          $(selectId).value = entry.id;
+          return choose();
+        };
+        const preview = document.createElement("button");
+        preview.type = "button";
+        preview.className = "preset-enlarge";
+        preview.dataset.presetPreview = entry.id;
+        preview.textContent = "放大预览";
+        preview.title = `放大预览 ${entry.label}`;
+        preview.onclick = () => openAssetPreview(entry.url, entry.label);
+        card.append(select, preview);
+        container.appendChild(card);
+        return { id: entry.id, card, select };
+      });
+    }
+
+    function updateGalleryChoices(cards, disabled, selectedId) {
+      for (const entry of cards) {
+        entry.select.disabled = disabled;
+        const selected = entry.id === selectedId;
+        entry.select.setAttribute("aria-pressed", String(selected));
+        entry.card.classList.toggle("is-selected", selected);
+      }
+    }
+
+    function updatePresetControls() {
+      const sessionActive = Boolean(endingSession || (ws && ws.readyState < 3));
+      const modelBlocked = window.viduModels?.allows("avatar") === false;
+      const frameLocked = sessionActive || presetLoading || !configReady || modelBlocked;
+      $("realtime-preset").disabled = frameLocked || !realtimePresets.length;
+      $("ff-upload").disabled = frameLocked;
+      $("ff-clear").disabled = frameLocked;
+      $("ff-provider").disabled = frameLocked;
+      updateGalleryChoices(firstFrameCards, frameLocked, $("realtime-preset").value);
+      $("apply").disabled = !configReady || presetLoading || presetError || modelBlocked
+        || Boolean(serviceConfig && !serviceConfig.omni_available)
+        || Boolean(endingSession)
+        || Boolean(ws && [WebSocket.CONNECTING, WebSocket.CLOSING].includes(ws.readyState));
+      $("start-default").disabled = sessionActive || $("apply").disabled;
+      $("start-default").textContent = selectedPreset
+        ? "用当前首帧开始" : "使用默认首帧开始";
+    }
+
+    window.addEventListener("vidu-model-state", updatePresetControls);
+
+    async function selectPreset() {
+      if (ws && ws.readyState < 3) {
+        $("realtime-preset").value = selectedPreset?.id || "";
+        return;
+      }
+      const id = $("realtime-preset").value;
+      const version = ++presetRequest;
+      selectedPreset = null;
+      presetError = false;
+      presetLoading = Boolean(id);
+      $("preset-first-frame").hidden = true;
+      $("preset-first-frame").removeAttribute("src");
+      resetR2VSelection();
+      $("r2v-preset").replaceChildren(new Option("手动上传参考图", ""));
+      referenceCards = renderPresetGallery($("reference-gallery"), [], "r2v-preset", selectPresetReference);
+      $("preset-status").textContent = id ? "正在加载预置首帧…" : "使用服务默认首帧。";
+      updatePresetControls();
+      updateR2VControls();
+      if (!id) return;
+      try {
+        const preset = realtimePresets.find((item) => item.id === id);
+        if (!preset) throw new Error("未知预置素材");
+        const response = await fetch(`/api/v1/realtime-presets/${encodeURIComponent(id)}/selection`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const selection = await response.json();
+        if (version !== presetRequest) return;
+        if (selection.id !== id || !selection.control?.reference_image?.data_base64
+            || !selection.control?.visual_baseline
+            || selection.first_frame_sha256 !== preset.first_frame.sha256
+            || selection.baseline_sha256 !== preset.baseline_sha256) {
+          throw new Error("首帧与配对描述校验失败");
+        }
+        selectedPreset = { ...selection, references: preset.references };
+        const image = selection.control.reference_image;
+        $("preset-first-frame").src = `data:${image.content_type};base64,${image.data_base64}`;
+        $("preset-first-frame").hidden = false;
+        for (const reference of preset.references) {
+          $("r2v-preset").appendChild(new Option(reference.label, reference.id));
+        }
+        referenceCards = renderPresetGallery(
+          $("reference-gallery"), preset.references, "r2v-preset", selectPresetReference,
+        );
+        $("preset-status").textContent = `${preset.label}：首帧已加载。点击“应用并重新连接”开始。`;
+        recordSessionEvent("local", { type: "preset_selected", preset_id: id,
+          first_frame_sha256: selection.first_frame_sha256, baseline_sha256: selection.baseline_sha256 });
+      } catch (error) {
+        if (version !== presetRequest) return;
+        presetError = true;
+        $("preset-status").textContent = `素材加载失败：${error.message}。请重新选择预置素材。`;
+      } finally {
+        if (version === presetRequest) {
+          presetLoading = false;
+          updatePresetControls();
+          updateR2VControls();
+        }
+      }
+    }
+
+    function selectedR2VFiles() {
+      return stagedR2VFiles.length ? stagedR2VFiles : Array.from($("r2v-image").files || []);
+    }
+
+    function browserMessageLimit() {
+      const limit = Number(serviceConfig?.browser_message_max_bytes);
+      return Number.isSafeInteger(limit) && limit > 0 ? limit : DEFAULT_BROWSER_MESSAGE_MAX_BYTES;
+    }
+
+    function utf8Length(text) {
+      let bytes = 0;
+      for (let index = 0; index < text.length; index += 1) {
+        const code = text.charCodeAt(index);
+        if (code < 0x80) bytes += 1;
+        else if (code < 0x800) bytes += 2;
+        else if (code >= 0xd800 && code < 0xdc00) {
+          const next = text.charCodeAt(index + 1);
+          if (next >= 0xdc00 && next < 0xe000) { bytes += 4; index += 1; } else bytes += 3;
+        } else bytes += 3;
+      }
+      return bytes;
+    }
+
+    const base64Length = (byteLength) => 4 * Math.ceil(byteLength / 3);
+    const mebibytes = (bytes) => (bytes / (1024 * 1024)).toFixed(1);
+
+    function r2vReferenceShells(files, kind, description, stamp) {
+      return files.map((file, index) => {
+        const stem = file.name.replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]+/g, "-") || "reference";
+        return {
+          id: `${kind}-${stem}-${stamp + index}`,
+          kind,
+          description: files.length === 1 ? description : "",
+          image: { content_type: file.type, data_base64: "" },
+        };
+      });
+    }
+
+    function r2vReferencePayload(action, references) {
+      const type = action === "append" ? "r2v_reference.append" : "r2v_reference.set";
+      return action === "append" && references.length > 1
+        ? { type, references } : { type, reference: references[0] };
+    }
+
+    function referenceMessageBytes(action, shells, encodedLengths) {
+      return utf8Length(JSON.stringify(r2vReferencePayload(action, shells)))
+        + encodedLengths.reduce((total, length) => total + length, 0);
+    }
+
+    function oversizedR2VMessage(files, bytes, limit) {
+      const what = files.length === 1
+        ? `参考图 ${files[0].name} 编码后约 ${mebibytes(bytes)} MiB`
+        : `所选 ${files.length} 张参考图编码后共约 ${mebibytes(bytes)} MiB`;
+      return `${what}，超过单条消息上限 ${mebibytes(limit)} MiB；未发送，已确认的队列未改变。`
+        + (files.length === 1 ? "请压缩图片后重新选择。" : "请减少图片数量或压缩后重试。");
+    }
+
+    function refuseR2VLocally(message) {
+      $("r2v-status").className = "reference-status error";
+      $("r2v-status").textContent = message;
+      log(`参考图未发送：${message}`);
+      updateR2VControls();
+    }
+
+    const r2vReferenceLabel = (reference) => (
+      reference.displayName ? `${reference.displayName} (${reference.id})` : reference.id
+    );
+
+    function r2vReferenceName(referenceId) {
+      return r2vReferenceLabel(
+        activeR2VReferences.find((item) => item.id === referenceId) || { id: referenceId },
+      );
+    }
+
+    function showReferencePreview(file) {
+      if (referencePreviewUrl) URL.revokeObjectURL(referencePreviewUrl);
+      referencePreviewUrl = URL.createObjectURL(file);
+      $("r2v-preview-image").src = referencePreviewUrl;
+      $("r2v-preview").classList.add("has-image");
+    }
+
+    async function selectPresetReference() {
+      if (pendingR2VMutation) return;
+      const id = $("r2v-preset").value;
+      const preset = selectedPreset;
+      resetR2VSelection();
+      $("r2v-preset").value = id;
+      if (!id || !preset) return;
+      const version = referenceRequest;
+      referenceLoading = true;
+      updateR2VControls();
+      $("r2v-status").className = "reference-status";
+      $("r2v-status").textContent = "正在加载预置参考图…";
+      try {
+        const reference = preset.references.find((item) => item.id === id);
+        if (!reference) throw new Error("未知参考图");
+        const response = await fetch(reference.url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const blob = await response.blob();
+        if (version !== referenceRequest) return;
+        if (!blob.size || blob.type !== reference.content_type) {
+          throw new Error("参考图格式或大小校验失败");
+        }
+        const extension = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[blob.type];
+        if (!extension) throw new Error("参考图格式不支持");
+        const file = new File([blob], `${id}.${extension}`, { type: blob.type });
+        const kind = ["object", "garment", "background"].includes(reference.kind)
+          ? reference.kind : "auto";
+        const shells = r2vReferenceShells([file], kind, "", Date.now());
+        const bytes = referenceMessageBytes("append", shells, [base64Length(file.size)]);
+        if (bytes > browserMessageLimit()) {
+          throw new Error(oversizedR2VMessage([file], bytes, browserMessageLimit()));
+        }
+        stagedR2VFiles = [file];
+        $("r2v-kind").value = kind;
+        stagedReferenceMetadata = { preset_id: preset.id, reference_preset_id: id, sha256: reference.sha256, label: reference.label };
+        showReferencePreview(file);
+        $("r2v-status").textContent = referencePreparationAvailable
+          ? "已选择参考图，点击“添加参考图”开始准备。"
+          : `已暂存 ${reference.label}；点击“添加参考图”或“替换全部” 后生效。`;
+        recordSessionEvent("local", { type: "reference_preset_selected", ...stagedReferenceMetadata });
+      } catch (error) {
+        if (version !== referenceRequest) return;
+        $("r2v-status").className = "reference-status error";
+        $("r2v-status").textContent = `参考图加载失败：${error.message}`;
+      } finally {
+        if (version === referenceRequest) {
+          referenceLoading = false;
+          updateR2VControls();
+        }
+      }
+    }
+
+    function updateR2VControls() {
+      const connected = Boolean(ws && ws.readyState === WebSocket.OPEN);
+      const selected = selectedR2VFiles()[0];
+      const available = true;
+      const busy = Boolean(pendingR2VMutation) || referenceLoading;
+      $("r2v-kind").disabled = !available || busy;
+      $("r2v-image").disabled = !available || Boolean(pendingR2VMutation);
+      $("r2v-preset").disabled = !selectedPreset?.references?.length || Boolean(pendingR2VMutation);
+      updateGalleryChoices(referenceCards, Boolean(pendingR2VMutation), $("r2v-preset").value);
+      $("r2v-description").disabled = !available || busy;
+      $("r2v-append").disabled =
+        !available || !connected || !selected || busy;
+      $("r2v-replace").disabled = !available || !connected || !selected || busy;
+      $("r2v-clear").disabled =
+        !available || !connected || busy || activeR2VReferences.length === 0;
+      $("r2v-remove").disabled = !available || (!selected && !referenceLoading) || Boolean(pendingR2VMutation);
+      $("r2v-remove").hidden = !selected && !referenceLoading;
+      $("r2v-append").hidden = !selected && !pendingR2VMutation;
+      for (const button of $("r2v-queue").querySelectorAll("button")) {
+        button.disabled = !connected || busy;
+      }
+      for (const button of $("r2v-prepared").querySelectorAll("button[data-send]")) {
+        button.disabled = !connected || busy;
+      }
+    }
+
+    function renderPreparedR2V() {
+      const queue = $("r2v-prepared");
+      $("r2v-prepared-panel").hidden = preparedR2VReferences.size === 0;
+      queue.replaceChildren();
+      for (const item of preparedR2VReferences.values()) {
+        const row = document.createElement("div");
+        row.className = "reference-queue-item";
+        row.dataset.status = item.status;
+        const image = document.createElement("img");
+        image.src = item.previewUrl;
+        image.alt = item.displayName;
+        const label = document.createElement("span");
+        label.textContent = item.displayName;
+        label.title = item.error || item.displayName;
+        const status = document.createElement("small");
+        status.textContent = { preparing: "参考图准备中", ready: "准备完成", sending: "发送中", failed: "准备失败" }[item.status];
+        label.appendChild(status);
+        row.append(image, label);
+        if (item.status === "ready" || item.status === "failed") {
+          const action = document.createElement("button");
+          action.type = "button";
+          action.className = item.status === "ready" ? "primary" : "secondary";
+          action.textContent = item.status === "ready" ? "发送" : "重试准备";
+          action.dataset.send = "";
+          action.onclick = () => item.status === "ready" ? sendPreparedR2V(item) : uploadPreparedR2V(item);
+          row.appendChild(action);
+        }
+        if (item.status !== "sending") {
+          const discard = document.createElement("button");
+          discard.type = "button";
+          discard.className = "secondary";
+          discard.textContent = "移除";
+          discard.setAttribute("aria-label", "移除此照片");
+          discard.onclick = () => {
+            send({ type: "r2v_reference.discard", reference_id: item.id });
+            preparedR2VReferences.delete(item.id);
+            URL.revokeObjectURL(item.previewUrl);
+            renderPreparedR2V();
+          };
+          row.appendChild(discard);
+        }
+        queue.appendChild(row);
+      }
+      updateR2VControls();
+    }
+
+    async function uploadPreparedR2V(item) {
+      const connection = ws;
+      item.status = "preparing";
+      item.error = "";
+      renderPreparedR2V();
+      try {
+        const data = await readFileBase64(item.file);
+        if (ws !== connection || !preparedR2VReferences.has(item.id)) return;
+        const payload = { type: "r2v_reference.prepare",
+          reference: { ...item.shell, image: { content_type: item.file.type, data_base64: data } } };
+        const bytes = utf8Length(JSON.stringify(payload));
+        const limit = browserMessageLimit();
+        if (bytes > limit) throw new Error(oversizedR2VMessage([item.file], bytes, limit));
+        if (!send(payload)) throw new Error("Session is disconnected");
+      } catch (error) {
+        if (ws !== connection || !preparedR2VReferences.has(item.id)) return;
+        item.status = "failed";
+        item.error = error.message;
+        renderPreparedR2V();
+      }
+    }
+
+    function prepareR2VSelection() {
+      const files = selectedR2VFiles();
+      if (!files.length || !ws || ws.readyState !== WebSocket.OPEN) return;
+      if (preparedR2VReferences.size + files.length > MAX_PREPARED_R2V) {
+        refuseR2VLocally("待发送列表最多保留六张参考图。");
+        return;
+      }
+      const kind = $("r2v-kind").value;
+      const shells = r2vReferenceShells(files, kind, $("r2v-description").value.trim(), Date.now());
+      const label = stagedReferenceMetadata?.label;
+      resetR2VSelection();
+      for (const [index, file] of files.entries()) {
+        const shell = shells[index];
+        shell.id = `${kind}-prepared-${crypto.randomUUID()}`;
+        const item = { id: shell.id, file, shell, kind, description: shell.description,
+          displayName: label || file.name, previewUrl: URL.createObjectURL(file) };
+        preparedR2VReferences.set(item.id, item);
+        uploadPreparedR2V(item);
+      }
+    }
+
+    function sendPreparedR2V(item) {
+      if (pendingR2VMutation || item.status !== "ready") return;
+      if (!send({ type: "r2v_reference.send", reference_id: item.id })) return;
+      item.status = "sending";
+      pendingR2VMutation = { action: "append", preparedId: item.id,
+        references: [{ ...item }] };
+      armR2VAckNotice(pendingR2VMutation);
+      renderPreparedR2V();
+    }
+
+    function resetR2VSelection() {
+      referenceRequest += 1;
+      referenceLoading = false;
+      stagedR2VFiles = [];
+      stagedReferenceMetadata = null;
+      $("r2v-preset").value = "";
+      if (referencePreviewUrl) URL.revokeObjectURL(referencePreviewUrl);
+      referencePreviewUrl = null;
+      $("r2v-image").value = "";
+      $("r2v-description").value = "";
+      $("r2v-preview-image").removeAttribute("src");
+      $("r2v-preview").classList.remove("has-image");
+      updateR2VControls();
+    }
+
+    function renderR2VQueue() {
+      const queue = $("r2v-queue");
+      queue.replaceChildren();
+      for (const reference of activeR2VReferences) {
+        const item = document.createElement("div");
+        item.className = "reference-queue-item";
+        const label = document.createElement("span");
+        const details = [reference.kind, reference.semantic_slot].filter(Boolean).join(" / ");
+        const name = reference.displayName || reference.description || reference.id;
+        label.textContent = details ? `${name} · ${details}` : name;
+        label.title = [name, reference.description, reference.id].filter(Boolean).join("\n");
+        const pop = document.createElement("button");
+        pop.className = "secondary";
+        pop.type = "button";
+        pop.textContent = "撤回此图";
+        pop.setAttribute("aria-label", `撤回此图：${name}`);
+        pop.onclick = () => popR2VReference(reference.id);
+        item.append(label, pop);
+        if (reference.previewUrl) {
+          const image = document.createElement("img");
+          image.src = reference.previewUrl;
+          image.alt = name;
+          item.appendChild(image);
+        }
+        queue.appendChild(item);
+      }
+      updateR2VControls();
+    }
+
+    function selectR2VImage() {
+      referenceRequest += 1;
+      referenceLoading = false;
+      stagedR2VFiles = [];
+      stagedReferenceMetadata = null;
+      $("r2v-preset").value = "";
+      const files = Array.from($("r2v-image").files || []);
+      const file = files[0];
+      if (!file) {
+        resetR2VSelection();
+        return;
+      }
+      if (files.some((item) => !["image/jpeg", "image/png", "image/webp"].includes(item.type))) {
+        $("r2v-status").className = "reference-status error";
+        $("r2v-status").textContent = "请上传 JPEG、PNG 或 WebP 图片。";
+        resetR2VSelection();
+        return;
+      }
+      const limit = browserMessageLimit();
+      const stamp = Date.now();
+      const kind = $("r2v-kind").value;
+      for (const item of files) {
+        const bytes = referenceMessageBytes(
+          "append", r2vReferenceShells([item], kind, "", stamp), [base64Length(item.size)],
+        );
+        if (bytes > limit) {
+          const message = oversizedR2VMessage([item], bytes, limit);
+          resetR2VSelection();
+          refuseR2VLocally(message);
+          return;
+        }
+      }
+      showReferencePreview(file);
+      $("r2v-status").className = "reference-status";
+      $("r2v-status").textContent = referencePreparationAvailable
+        ? "已选择参考图，点击“添加参考图”开始准备。"
+        : "已选择参考图，点击“添加参考图”后生效。";
+      updateR2VControls();
+    }
+
+    function readFileBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",", 2)[1]);
+        reader.onerror = () => reject(reader.error || new Error("Could not read reference image"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function applyR2VReference(action) {
+      if (pendingR2VMutation || referenceLoading || !ws || ws.readyState !== WebSocket.OPEN) return;
+      const files = selectedR2VFiles();
+      const description = $("r2v-description").value.trim();
+      if (!files.length) {
+        updateR2VControls();
+        return;
+      }
+      const selected = action === "append" ? files : files.slice(0, 1);
+      const kind = $("r2v-kind").value;
+      const shells = r2vReferenceShells(selected, kind, description, Date.now());
+      const limit = browserMessageLimit();
+      // An oversized message would make the server close the whole session
+      // (1009) before any reference error could reach the page.
+      const predicted = referenceMessageBytes(action, shells, selected.map((file) => base64Length(file.size)));
+      if (predicted > limit) {
+        refuseR2VLocally(oversizedR2VMessage(selected, predicted, limit));
+        return;
+      }
+      const connection = ws;
+      const metadata = stagedReferenceMetadata;
+      const mutation = { action, references: [] };
+      pendingR2VMutation = mutation;
+      partialR2VNotice = "";
+      updateR2VControls();
+      try {
+        const references = [];
+        for (const [index, file] of selected.entries()) {
+          const dataBase64 = await readFileBase64(file);
+          if (ws !== connection || connection.readyState !== WebSocket.OPEN || pendingR2VMutation !== mutation) return;
+          references.push({ ...shells[index], image: { content_type: file.type, data_base64: dataBase64 } });
+        }
+        const bytes = referenceMessageBytes(
+          action, shells, references.map((reference) => reference.image.data_base64.length),
+        );
+        if (bytes > limit) {
+          retireR2VMutation();
+          refuseR2VLocally(oversizedR2VMessage(selected, bytes, limit));
+          return;
+        }
+        const batched = action === "append" && references.length > 1;
+        recordSessionEvent("local", { type: "reference_upload", action,
+          files: selected.map((file, index) => ({ reference_id: references[index].id,
+            name: file.name, bytes: file.size, content_type: file.type, last_modified: file.lastModified,
+            ...(metadata || {}) })) });
+        let previewsAvailable = Math.max(0, MAX_R2V_QUEUE_PREVIEWS
+          - activeR2VReferences.filter((reference) => reference.previewUrl).length);
+        for (const [index, { id, kind, description }] of references.entries()) {
+          const file = selected[index];
+          const preview = index < 3
+            && file.size <= MAX_R2V_PREVIEW_BYTES && previewsAvailable > 0;
+          if (preview) previewsAvailable -= 1;
+          mutation.references.push({ id, kind, description, displayName: metadata?.label || file.name,
+            previewUrl: preview ? URL.createObjectURL(file) : null });
+        }
+        updateR2VControls();
+        const payload = r2vReferencePayload(action, references);
+        if (!send(payload)) {
+          throw new Error("Session is disconnected");
+        }
+        armR2VAckNotice(mutation);
+        $("r2v-status").className = "reference-status";
+        $("r2v-status").textContent =
+          action === "append"
+            ? batched
+              ? `VLM is inspecting ${references.length} appended references…`
+              : "VLM is inspecting the appended reference…"
+            : "VLM is inspecting the replacement queue…";
+      } catch (error) {
+        if (ws !== connection || pendingR2VMutation !== mutation) return;
+        failR2VMutation(error.message);
+      }
+    }
+
+    function popR2VReference(referenceId) {
+      removeR2VReferences("pop", referenceId);
+    }
+
+    function clearR2VReferences() {
+      removeR2VReferences("clear");
+    }
+
+    function removeR2VReferences(action, referenceId) {
+      if (pendingR2VMutation || referenceLoading || !ws || ws.readyState !== WebSocket.OPEN) return;
+      const reference = activeR2VReferences.find((item) => item.id === referenceId);
+      if (!activeR2VReferences.length || (action === "pop" && !reference)) return;
+      const mutation = { action, referenceId };
+      pendingR2VMutation = mutation;
+      partialR2VNotice = "";
+      updateR2VControls();
+      try {
+        const payload = action === "pop"
+          ? { type: "r2v_reference.pop", reference_id: referenceId }
+          : { type: "r2v_reference.clear" };
+        if (!send(payload)) throw new Error("Session is disconnected");
+        armR2VAckNotice(mutation);
+        $("r2v-status").className = "reference-status";
+        $("r2v-status").textContent = action === "pop"
+          ? `正在撤回 ${reference.displayName || reference.description || reference.id}；等待服务端确认…`
+          : "正在清空全部参考图；等待服务端确认…";
+      } catch (error) {
+        failR2VMutation(error.message);
+      }
+    }
+
+    function releaseR2VPreviews(references, retained = []) {
+      const retainedUrls = new Set(retained.map((reference) => reference.previewUrl).filter(Boolean));
+      for (const reference of references) {
+        if (reference.previewUrl && !retainedUrls.has(reference.previewUrl)) {
+          URL.revokeObjectURL(reference.previewUrl);
+        }
+      }
+    }
+
+    function armR2VAckNotice(mutation) {
+      disarmR2VAckNotice();
+      r2vAckNoticeTimer = setTimeout(() => {
+        r2vAckNoticeTimer = null;
+        if (pendingR2VMutation !== mutation) return;
+        // A notice, not a failure: the engine may still commit, so the
+        // controls stay locked until the server reports the outcome. The
+        // wait may be image analysis or several boundaries, not one ACK.
+        const bound = Number(serviceConfig?.vidu_reference_ack_timeout_s);
+        const limit = Number.isFinite(bound) && bound * 1000 > R2V_ACK_NOTICE_MS
+          ? `服务端对每次推理确认最多等待 ${bound} 秒，超时会结束会话；` : "";
+        const message = `服务端 ${R2V_ACK_NOTICE_MS / 1000} 秒仍未返回参考图操作结果；`
+          + `已确认的队列保持不变。${limit}可继续等待，或在设置中点击“应用并重新连接”。`;
+        $("r2v-status").className = "reference-status error";
+        $("r2v-status").textContent = message;
+        log(message, "recap");
+      }, R2V_ACK_NOTICE_MS);
+    }
+
+    function disarmR2VAckNotice() {
+      if (r2vAckNoticeTimer === null) return;
+      clearTimeout(r2vAckNoticeTimer);
+      r2vAckNoticeTimer = null;
+    }
+
+    function retireR2VMutation() {
+      const pending = pendingR2VMutation;
+      pendingR2VMutation = null;
+      disarmR2VAckNotice();
+      const prepared = preparedR2VReferences.get(pending?.preparedId);
+      if (prepared?.status === "sending") prepared.status = "ready";
+      releaseR2VPreviews(pending?.references || [], [...activeR2VReferences, ...preparedR2VReferences.values()]);
+      if (prepared) renderPreparedR2V();
+      return pending;
+    }
+
+    function resetR2VQueue() {
+      releaseR2VPreviews(activeR2VReferences);
+      activeR2VReferences = [];
+      retireR2VMutation();
+      releaseR2VPreviews([...preparedR2VReferences.values()]);
+      preparedR2VReferences.clear();
+      referencePreparationAvailable = false;
+      renderPreparedR2V();
+      partialR2VNotice = "";
+      renderR2VQueue();
+    }
+
+    const R2V_REFUSAL_HINTS = {
+      physical_transition_blocked: "双手都拿着参考物，请先撤回一个手持的参考物。",
+      reference_busy: "上一条参考图操作尚未完成，请等待其结果。",
+      reference_inactive: "该参考图已不在已确认的队列中。",
+      invalid_reference_request: "参考图请求无效。",
+      reference_too_large: "参考图超过单条消息上限，请压缩或减少图片。",
+      live_mode_required: "No Live 会话不支持参考图，请选择 Live 模式后在设置中重新连接。",
+      reference_batch_unsupported: "推理端未声明参考图批量协议（append-pop-batch-v1）。",
+    };
+    const R2V_ACTION_NAMES = { pop: "撤回", clear: "清空", append: "追加", set: "替换" };
+
+    function failR2VMutation(message, refused = false, reason = null) {
+      const failed = retireR2VMutation();
+      const hint = refused ? R2V_REFUSAL_HINTS[reason] || "" : "";
+      if (partialR2VNotice) message = `${partialR2VNotice}\n${hint}${message}`;
+      else if (refused && R2V_ACTION_NAMES[failed?.action]) {
+        message = `${R2V_ACTION_NAMES[failed.action]}未发送，队列未改变。${hint}${message}`;
+      } else if (refused) {
+        message = `${hint}${message}`;
+      } else if (["pop", "clear"].includes(failed?.action)) {
+        message = `${R2V_ACTION_NAMES[failed.action]}未确认，保留已确认的队列；可重试。${message}`;
+      }
+      $("r2v-status").className = "reference-status error";
+      $("r2v-status").textContent = message;
+      updateR2VControls();
+      return message;
+    }
+
+    function reconcileR2VQueue(event) {
+      const previous = activeR2VReferences;
+      const byId = new Map(activeR2VReferences.map((reference) => [reference.id, reference]));
+      const pending = pendingR2VMutation;
+      const submittedById = new Map((pending?.references || []).map((reference) => [reference.id, reference]));
+      const stillActive = new Set(Array.isArray(event.active_reference_ids) ? event.active_reference_ids : []);
+      const evicted = (event.evicted_reference_ids || []).filter((referenceId) => !stillActive.has(referenceId));
+      const departed = evicted.map((referenceId) => byId.get(referenceId) || { id: referenceId });
+      if (event.action === "set" || event.action === "clear") byId.clear();
+      for (const referenceId of evicted) byId.delete(referenceId);
+      if (event.action === "pop" && event.reference_id) byId.delete(event.reference_id);
+      if (event.action === "move" && event.reference_id) {
+        const seated = byId.get(event.reference_id) || { id: event.reference_id };
+        byId.set(event.reference_id, {
+          ...seated,
+          kind: event.kind || seated.kind,
+          semantic_slot: event.semantic_slot || seated.semantic_slot,
+          description: event.description || seated.description,
+        });
+      }
+      if (event.reference_id && ["append", "set"].includes(event.action)) {
+        const submitted = submittedById.get(event.reference_id)
+          || byId.get(event.reference_id) || { id: event.reference_id };
+        byId.set(event.reference_id, {
+          ...submitted,
+          kind: event.kind || submitted.kind,
+          semantic_slot: event.semantic_slot || submitted.semantic_slot,
+          description: event.description || submitted.description,
+        });
+      }
+      for (const entry of Array.isArray(event.active_references) ? event.active_references : []) {
+        const known = byId.get(entry.id) || submittedById.get(entry.id) || { id: entry.id };
+        byId.set(entry.id, {
+          ...known,
+          kind: entry.kind || known.kind,
+          application_kind: entry.application_kind || known.application_kind,
+          semantic_slot: entry.semantic_slot || known.semantic_slot,
+        });
+      }
+      const activeIds = Array.isArray(event.active_reference_ids)
+        ? event.active_reference_ids
+        : [...byId.keys()];
+      activeR2VReferences = activeIds.map(
+        (referenceId) => byId.get(referenceId) || submittedById.get(referenceId) || { id: referenceId },
+      );
+      for (const id of activeIds) preparedR2VReferences.delete(id);
+      const returnedIds = new Set(event.returned_reference_ids || []);
+      for (const reference of departed) {
+        if (returnedIds.has(reference.id) && reference.file) {
+          preparedR2VReferences.set(reference.id, { ...reference, status: "ready", error: "" });
+        }
+      }
+      // Speech reaches the queue without a browser command, so it must not retire
+      // an upload the operator is still staging.
+      if (!["move", "speak"].includes(event.action)) retireR2VMutation();
+      releaseR2VPreviews(previous, [
+        ...activeR2VReferences, ...preparedR2VReferences.values(), ...(pendingR2VMutation?.references || []),
+      ]);
+      if (["append", "set"].includes(event.action) && !pending?.preparedId) resetR2VSelection();
+      renderPreparedR2V();
+      renderR2VQueue();
+      return departed;
+    }
+
+    function liveEnabled() {
+      return $("live-mode").value === "vidu";
+    }
+
+    function updateLiveMode() {
+      const enabled = liveEnabled();
+      $("vidu-url").disabled = !enabled;
+      $("vidu-prompt-format").disabled = !enabled;
+      $("live-stage").classList.toggle("disabled", !enabled);
+      if (!enabled) {
+        previewRecorder?.stop("live mode changed");
+        viduActive = false;
+        $("record-preview").disabled = true;
+        closeViduMedia();
+      }
+      if (enabled) {
+        $("r2v-status").className = "reference-status";
+        $("r2v-status").textContent =
+          "可上传物品、服装或场景图片，连接后点击“添加参考图”。";
+      } else if (!activeR2VReferences.length) {
+        $("r2v-status").className = "reference-status";
+        $("r2v-status").textContent = "仅语音模式不支持参考图；可在设置中启用视频。";
+      }
+      updateR2VControls();
+    }
+
+    function context() {
+      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    }
+
+    function connect() {
+      if (endingSession) return;
+      if (!configReady || presetLoading || presetError || window.viduModels?.allows("avatar") === false) return;
+      if (serviceConfig && !serviceConfig.omni_available) {
+        showSessionSetupRequired(
+          serviceConfig.omni_unavailable_reason || "Realtime Omni is not configured on the server.",
+        );
+        return;
+      }
+      if (ws && ws.readyState <= WebSocket.OPEN) return;
+      const scheme = location.protocol === "https:" ? "wss" : "ws";
+      const sessionPreset = selectedPreset;
+      const referenceImage = sessionPreset?.control.reference_image;
+      $("session-error").hidden = true;
+      $("session-error").textContent = "";
+      closeViduMedia();
+      stopPlayback();
+      ws = new WebSocket(`${scheme}://${location.host}/ws`);
+      $("status").textContent = "正在连接…";
+      $("quick-status").textContent = "正在建立会话，请稍候…";
+      const connection = ws;
+      resetR2VQueue();
+      $("r2v-status").className = "reference-status";
+      $("r2v-status").textContent = "新会话尚无已确认的参考图。";
+      updatePresetControls();
+      ws.binaryType = "arraybuffer";
+      ws.onopen = () => {
+        if (ws !== connection || connection.readyState !== WebSocket.OPEN) return;
+        sessionArchive?.openConnection();
+        recapMonitor?.beginSession();
+        viduActive = false;
+        moderationBlocked = false;
+        $("moderation-status").hidden = true;
+        const mediaPlaceholder = document.querySelector(".live-stage-placeholder:not(#moderation-status)");
+        mediaPlaceholder.hidden = false;
+        mediaPlaceholder.textContent = liveEnabled() ? "正在根据首帧生成描述…" : "等待直播视频…";
+        $("live-stage").classList.remove("has-frame");
+        activePersonaProfileId = $("persona-select").value;
+        const referenceQueue = {
+          max_active_references: 3,
+          max_held_objects: Number($("r2v-max-held-objects").value || 1),
+        };
+        sessionReferenceLimits = {
+          maxActive: referenceQueue.max_active_references,
+          maxHeld: referenceQueue.max_held_objects,
+        };
+        const handshake = {
+          persona: activePersonaProfileId,
+          voice: $("voice-select").value,
+          language: $("language-select").value || "auto",
+          vidu_enabled: liveEnabled(),
+          vidu_realtime_url: $("vidu-url").value.trim(),
+          vidu_prompt_format: $("vidu-prompt-format").value || "markdown",
+          control: {
+            ...(referenceImage ? { reference_image: referenceImage } : {}),
+            models: {
+              omni_provider: $("provider-select").value || "qwen",
+              ...($("ff-provider").value ? { baseline_provider: $("ff-provider").value } : {}),
+            },
+            reference_queue: referenceQueue,
+            motion: {
+              character_motion: Boolean($("allow-character-motion").checked),
+              camera_motion: Boolean($("allow-camera-motion").checked),
+            },
+          },
+        };
+        recordSessionEvent("sent", { type: "handshake", persona: handshake.persona,
+          voice: handshake.voice, language: handshake.language, vidu_enabled: handshake.vidu_enabled,
+          vidu_prompt_format: handshake.vidu_prompt_format,
+          omni_provider: handshake.control.models.omni_provider,
+          reference_queue: handshake.control.reference_queue,
+          motion: handshake.control.motion,
+          preset: sessionPreset ? { id: sessionPreset.id,
+            first_frame_sha256: sessionPreset.first_frame_sha256,
+            baseline_sha256: sessionPreset.baseline_sha256 } : null });
+        ws.send(JSON.stringify(handshake));
+        setConnected(true);
+        const liveMode = liveEnabled() ? `vidu=${$("vidu-url").value.trim()}` : "no-live";
+        log(`Connected. persona=${$("persona-select").value} voice=${$("voice-select").value} language=${$("language-select").value} ${liveMode}`);
+      };
+      ws.onclose = (event) => {
+        if (ws !== connection) return;
+        const end = endingSession;
+        if (end?.socket === connection && end.mediaState !== "played" && (end.mediaState || (event.code === 1000 && mediaSocket))) {
+          end.controlClose = event;
+          return;
+        }
+        finishAvatarConnection(event);
+      };
+      ws.onerror = () => {
+        if (ws !== connection) return;
+        $("session-error").textContent = "连接失败，请检查服务是否可用后重新开始。";
+        $("session-error").hidden = false;
+        log("WebSocket error");
+      };
+      ws.onmessage = async ({ data }) => {
+        if (ws !== connection || connection.readyState !== WebSocket.OPEN) return;
+        if (typeof data !== "string") return;
+        try { handleEvent(JSON.parse(data)); }
+        catch (error) { log(`Could not parse server event: ${error.message}`); }
+      };
+    }
+
+    function finishAvatarConnection(event) {
+      const ended = endingSession && (event.code === 1000 || endingSession.mediaState === "played");
+      closeViduMedia();
+      previewRecorder?.stop(ended ? "session ended" : "disconnected");
+      recordSessionEvent("local", { type: "connection_closed", code: event.code, reason: event.reason || "" });
+      setConnected(false);
+      if (ended) $("status").textContent = "会话已结束";
+      const referenceError = String($("r2v-status").className || "").includes("error") && event.code !== 1000
+        ? $("r2v-status").textContent : "";
+      resetR2VQueue();
+      if (referenceLoading || event.code === 1009) resetR2VSelection();
+      $("r2v-status").className = event.code === 1009 || referenceError
+        ? "reference-status error" : "reference-status";
+      $("r2v-status").textContent = event.code === 1009
+        ? "服务端拒收超过传输上限的消息（1009），会话已断开；暂存的参考图已取消，请压缩或减少图片后在设置中重新连接。"
+        : referenceError
+          ? `会话已断开（code=${event.code}），已确认的参考图队列已清空。最近的参考图错误：${referenceError}`
+          : "会话已结束，可重新开始后添加参考图。";
+      updateR2VControls();
+      if (recording) stopMic(false);
+      micCaptured = false;
+      stopPlayback();
+      log(`Disconnected (code=${event.code})`);
+    }
+
+    function reconnect() {
+      if (liveEnabled()) context();
+      if (!ws || ws.readyState >= WebSocket.CLOSING) {
+        connect();
+        return;
+      }
+      $("apply").disabled = true;
+      ws.addEventListener("close", () => {
+        $("apply").disabled = false;
+        connect();
+      }, { once: true });
+      if (ws.readyState === WebSocket.CONNECTING) {
+        ws.addEventListener("open", () => send({ type: "close" }), { once: true });
+      } else {
+        send({ type: "close" });
+      }
+    }
+
+    function send(payload) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return false;
+      ws.send(JSON.stringify(payload));
+      recordSessionEvent("sent", payload);
+      return true;
+    }
+
+    const TEXT_MODE_COPY = {
+      conversation: {
+        help: "作为用户消息进入Omni，对话回复、Recap动作生成和Vidu视频都会执行。",
+        label: "User text",
+        placeholder: "例如：请站起来，向镜头挥一次手。",
+      },
+      recap: {
+        help: "跳过Omni语音回复，文本直接交给Recap生成新的动作、表情和物品描述。",
+        label: "Recap instruction",
+        placeholder: "例如：角色缓慢站起，面向镜头挥手一次，然后自然放下手臂。",
+      },
+      vidu: {
+        help: "绕过Omni、Recap和VLM，内容按所选格式原样更新到当前Vidu会话。",
+        label: "Direct Vidu prompt",
+        placeholder: "# Multimodal Input Description\nNone\n\n# Visual Style\n...\n\n# Static Description\n<Subject1>: ...\n<Scene1>: ...\n\n# Retention Analysis\nNone\n\n# Shot Overview\n...\n\n# Dynamic Description\nAt 0.0-3.0 seconds, ...\n\n# Frame Overlays\n...",
+      },
+    };
+
+    function setTextInputMode(mode) {
+      if (!TEXT_MODE_COPY[mode]) return;
+      textInputMode = mode;
+      for (const button of document.querySelectorAll("[data-text-mode]")) {
+        const active = button.dataset.textMode === mode;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      }
+      const copy = TEXT_MODE_COPY[mode];
+      $("text-mode-help").textContent = copy.help;
+      $("text-content-label").textContent = copy.label;
+      $("text-input-content").placeholder = copy.placeholder;
+      $("text-format-row").hidden = mode !== "vidu";
+    }
+
+    function openTextInput() {
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        log("Text Input Console requires an active session");
+        return;
+      }
+      setTextInputMode(textInputMode);
+      $("text-input-dialog").showModal();
+      requestAnimationFrame(() => $("text-input-content").focus());
+    }
+
+    function closeTextInput() {
+      $("text-input-dialog").close();
+    }
+
+    function submitTextInput() {
+      const input = $("text-input-content");
+      const text = input.value.trim();
+      if (!text) {
+        log("Text input cannot be empty");
+        input.focus();
+        return;
+      }
+      if (sendTextInput(text, textInputMode)) {
+        input.value = "";
+        closeTextInput();
+      }
+    }
+
+    function clearAvatarInputBubble() {
+      clearTimeout(avatarInputBubbleTimer);
+      const bubble = $("avatar-input-bubble");
+      bubble.classList.remove("is-visible", "is-leaving");
+      bubble.textContent = "";
+    }
+
+    function showAvatarInputBubble(text) {
+      if (!text || moderationBlocked) return;
+      const bubble = $("avatar-input-bubble");
+      clearTimeout(avatarInputBubbleTimer);
+      bubble.textContent = text;
+      bubble.classList.remove("is-leaving");
+      bubble.classList.add("is-visible");
+      for (const animation of bubble.getAnimations?.() ?? []) animation.currentTime = 0;
+      avatarInputBubbleTimer = setTimeout(() => {
+        bubble.classList.remove("is-visible");
+        bubble.classList.add("is-leaving");
+        avatarInputBubbleTimer = setTimeout(clearAvatarInputBubble, 280);
+      }, 4200);
+    }
+
+    function sendTextInput(text, mode) {
+      if (recording) {
+        log("Stop the microphone before sending typed text");
+        return false;
+      }
+      if (mode === "conversation" && currentProvider()?.supports_text_input === false) {
+        log("当前 Omni 后端不支持文字对话。");
+        return false;
+      }
+      if (mode === "vidu" && !liveEnabled()) {
+        log("Direct Vidu Prompt requires Live Mode");
+        return false;
+      }
+      const payload = { type: "text_input", mode, text };
+      if (mode === "vidu") {
+        payload.prompt_format = $("text-prompt-format").value;
+        if (payload.prompt_format === "json") {
+          try {
+            const parsed = JSON.parse(text);
+            if (!parsed || Array.isArray(parsed) || typeof parsed !== "object") {
+              throw new Error("JSON prompt must be an object");
+            }
+          } catch (error) {
+            log(`Direct Vidu JSON is invalid: ${error.message}`);
+            return false;
+          }
+        }
+      }
+      if (mode === "conversation") {
+        const playedMs = stopPlayback();
+        if (playedMs || currentItemId) {
+          send({ type: "interrupt", audio_ms: playedMs, vidu: true });
+        }
+      }
+      if (!send(payload)) {
+        log("Text input could not be sent because the session is disconnected");
+        return false;
+      }
+      if (mode !== "vidu") {
+        const now = Date.now();
+        pendingAvatarTextEchoes = pendingAvatarTextEchoes.filter(item => item.expiresAt > now);
+        pendingAvatarTextEchoes.push({ text, expiresAt: now + 15000 });
+      }
+      if (payload.prompt_format !== "json") showAvatarInputBubble(text);
+      const label = {
+        conversation: "User conversation",
+        recap: "Recap",
+        vidu: `Direct Vidu (${payload.prompt_format})`,
+      }[mode];
+      log(`${label} submitted: ${text.length > 180 ? `${text.slice(0, 180)}…` : text}`,
+        mode === "conversation" ? "user" : "recap");
+      return true;
+    }
+
+    function updateQuickTextControls() {
+      let hint;
+      if (!ws || ws.readyState !== WebSocket.OPEN || $("close").disabled) {
+        hint = "请先开始会话。";
+      } else if (currentProvider()?.supports_text_input === false) {
+        hint = "当前 Omni 后端不支持文字对话。";
+      } else if (recording) {
+        hint = "停止麦克风后可以发送文字。";
+      }
+      $("quick-text").disabled = Boolean(hint);
+      $("quick-send").disabled = Boolean(hint) || !$("quick-text").value.trim();
+      $("quick-status").textContent = hint || "Enter 发送 · Shift + Enter 换行";
+    }
+
+    function submitQuickText() {
+      const input = $("quick-text");
+      const text = input.value.trim();
+      updateQuickTextControls();
+      if ($("quick-send").disabled) return;
+      context();
+      if (sendTextInput(text, "conversation")) {
+        input.value = "";
+        updateQuickTextControls();
+        input.focus();
+      }
+    }
+
+    function currentProvider() {
+      const id = $("provider-select").value || "qwen";
+      return (serviceConfig?.omni_providers || []).find((item) => item.id === id) || null;
+    }
+
+    function personaDefaultVoice(profileId = $("persona-select").value) {
+      const provider = currentProvider();
+      const voices = provider?.voices || serviceConfig?.voices || [];
+      const profile = Array.from($("persona-select").options).find(
+        (option) => option.value === profileId,
+      );
+      const voice = provider?.persona_voices?.[profileId] || profile?.dataset.voice;
+      return voices.includes(voice) ? voice : voices[0] || "";
+    }
+
+    function populateVoices() {
+      const provider = currentProvider();
+      const voices = provider?.voices || serviceConfig?.voices || [];
+      const labels = provider?.voice_labels || serviceConfig?.voice_labels || {};
+      const select = $("voice-select");
+      select.innerHTML = "";
+      for (const voice of voices) {
+        const option = new Option(labels[voice] || voice, voice);
+        option.dataset.catalogVoice = "";
+        select.appendChild(option);
+      }
+      select.value = personaDefaultVoice();
+      for (const option of $("persona-select").options) {
+        option.textContent = `${option.dataset.label} — ${personaDefaultVoice(option.value)}`;
+      }
+      $("provider-note").textContent = provider?.note || "";
+      updateQuickTextControls();
+      $("model").textContent = provider
+        ? `${provider.model} · ${provider.id === "qwen" ? serviceConfig.region : "openai"}`
+        : `${serviceConfig.model} · ${serviceConfig.region}`;
+    }
+
+    function ensureVoiceOption(voice) {
+      const existing = Array.from($("voice-select").options).find(
+        (option) => option.value === voice,
+      );
+      if (existing) return existing;
+      const option = new Option(`Cloned — ${voice}`, voice);
+      option.dataset.cloned = "true";
+      $("voice-select").appendChild(option);
+      return option;
+    }
+
+    function voiceStorageKey() {
+      if (!serviceConfig) return "";
+      const region = encodeURIComponent(serviceConfig.region);
+      const model = encodeURIComponent(serviceConfig.model);
+      return `vidu-s3.director.custom-voice.${region}.${model}`;
+    }
+
+    function storeCustomVoice(voice) {
+      const key = voiceStorageKey();
+      if (key) localStorage.setItem(key, voice);
+    }
+
+    function clearStoredCustomVoice(voice = "") {
+      const key = voiceStorageKey();
+      if (key && (!voice || localStorage.getItem(key) === voice)) {
+        localStorage.removeItem(key);
+      }
+    }
+
+    async function startMic() {
+      try {
+        if (!navigator.mediaDevices?.getUserMedia) {
+          throw new Error("麦克风不可用：请通过 localhost 或 HTTPS 打开，并允许浏览器使用麦克风。");
+        }
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true }
+        });
+        const ctx = context();
+        micSource = ctx.createMediaStreamSource(micStream);
+        micProcessor = ctx.createScriptProcessor(4096, 1, 1);
+        micProcessor.onaudioprocess = ({ inputBuffer }) => {
+          if (!recording) return;
+          const input = inputBuffer.getChannelData(0);
+          const ratio = ctx.sampleRate / INPUT_RATE;
+          const output = new Int16Array(Math.round(input.length / ratio));
+          for (let i = 0; i < output.length; i++) {
+            const position = i * ratio;
+            const low = Math.floor(position);
+            const high = Math.min(low + 1, input.length - 1);
+            const sample = input[low] + (input[high] - input[low]) * (position - low);
+            const clamped = Math.max(-1, Math.min(1, sample));
+            output[i] = clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff;
+          }
+          const bytes = new Uint8Array(output.buffer);
+          let binary = "";
+          for (const byte of bytes) binary += String.fromCharCode(byte);
+          if (send({ type: "audio", data: btoa(binary) }) && !micTurnStarted) {
+            micTurnStarted = true;
+            if (cameraStream) micFramePending = sendSnapshot(true);
+          }
+        };
+        if (micCaptured) send({ type: "mic_started" });
+        micSource.connect(micProcessor);
+        micProcessor.connect(ctx.destination);
+        recording = true;
+        updateQuickTextControls();
+        micTurnStarted = false;
+        micFramePending = null;
+        micTurnCancelled = false;
+        snapshotSentForTurn = false;
+        $("mic").textContent = "停止说话";
+        $("mic").classList.add("recording");
+        $("mic-state").textContent = "正在聆听，再点一次结束说话。";
+        log("Microphone started");
+      } catch (error) {
+        $("mic-state").textContent = error.message;
+        log(`Mic error: ${error.message}`);
+      }
+    }
+
+    function stopMic(commitTurn = true) {
+      const hadAudio = micTurnStarted;
+      if (hadAudio) micCaptured = true;
+      if (!commitTurn) micTurnCancelled = true;
+      recording = false;
+      updateQuickTextControls();
+      if (micProcessor) micProcessor.disconnect();
+      if (micSource) micSource.disconnect();
+      if (micStream) micStream.getTracks().forEach((track) => track.stop());
+      micProcessor = micSource = micStream = null;
+      if (commitTurn && hadAudio) {
+        const notifyStop = () => {
+          if (send({ type: "done_speaking", timestamp: Date.now() })) {
+            log("Mic stopped — waiting for VAD and final STT");
+          }
+        };
+        if (micFramePending) micFramePending.finally(notifyStop);
+        else notifyStop();
+      }
+      micTurnStarted = false;
+      micFramePending = null;
+      $("mic").textContent = "开始说话";
+      $("mic").classList.remove("recording");
+      $("mic-state").textContent = "麦克风已关闭，可以继续说话或输入文字。";
+      log("Microphone stopped");
+    }
+
+    function playedAudioMs() {
+      if (audioContext && playbackStartedAt) {
+        return Math.round(Math.max(0, (audioContext.currentTime - playbackStartedAt) * 1000));
+      }
+      return 0;
+    }
+
+    function stopPlayback() {
+      const playedMs = playedAudioMs();
+      for (const source of activeSources) {
+        if (mediaAudioSources.includes(source)) continue;
+        try { source.stop(); } catch (_) {}
+      }
+      activeSources = activeSources.filter((source) => mediaAudioSources.includes(source));
+      nextStartTime = 0;
+      if (!mediaAudioSources.length) playbackStartedAt = 0;
+      if (playbackFinishTimer !== null) {
+        clearTimeout(playbackFinishTimer);
+        playbackFinishTimer = null;
+      }
+      return playedMs;
+    }
+
+    function schedulePlaybackFinished(graceMs = 80) {
+      if (playbackFinishTimer !== null) clearTimeout(playbackFinishTimer);
+      const remainingMs = audioContext
+        ? Math.max(0, (nextStartTime - audioContext.currentTime) * 1000)
+        : 0;
+      playbackFinishTimer = setTimeout(() => {
+        playbackFinishTimer = null;
+        turnCompletePending = false;
+        send({ type: "playback_finished" });
+      }, remainingMs + graceMs);
+    }
+
+    function playAudio(encoded) {
+      if (moderationBlocked) return;
+      const ctx = context();
+      const binary = atob(encoded);
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+      if (bytes.byteLength < 2) return;
+      const view = new DataView(bytes.buffer);
+      const buffer = ctx.createBuffer(1, Math.floor(bytes.byteLength / 2), OUTPUT_RATE);
+      const channel = buffer.getChannelData(0);
+      for (let i = 0; i < channel.length; i++) channel[i] = view.getInt16(i * 2, true) / 32768;
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      previewRecorder?.attachSource(source);
+      const startsAt = Math.max(ctx.currentTime + .02, nextStartTime);
+      if (!nextStartTime) playbackStartedAt = startsAt;
+      source.start(startsAt);
+      nextStartTime = startsAt + buffer.duration;
+      activeSources.push(source);
+      source.onended = () => {
+        previewRecorder?.releaseSource(source);
+        activeSources = activeSources.filter((item) => item !== source);
+      };
+    }
+
+    async function startCamera() {
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 1280 } },
+          audio: false
+        });
+        $("preview").srcObject = cameraStream;
+        await $("preview").play();
+        $("snapshot").disabled = false;
+        $("camera").textContent = "Stop camera";
+        $("camera-state").textContent = "Camera on";
+        log("Camera started");
+      } catch (error) {
+        log(`Camera error: ${error.message}`);
+      }
+    }
+
+    function stopCamera() {
+      if (cameraStream) cameraStream.getTracks().forEach((track) => track.stop());
+      cameraStream = null;
+      $("preview").srcObject = null;
+      $("snapshot").disabled = true;
+      $("camera").textContent = "Start camera";
+      $("camera-state").textContent = "Camera off";
+      log("Camera stopped");
+    }
+
+    function sendSnapshot(forMicTurn = false) {
+      const video = $("preview");
+      if (!cameraStream || !video.videoWidth) return Promise.resolve();
+      return new Promise((resolve) => {
+        const scale = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(video.videoWidth * scale);
+        canvas.height = Math.round(video.videoHeight * scale);
+        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            resolve();
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            if ((!forMicTurn || !micTurnCancelled)
+                && send({ type: "image", data: reader.result.split(",")[1] })) {
+              snapshotSentForTurn = true;
+              log(`Sent frame for current turn (${Math.round(blob.size / 1024)} KiB)`);
+            }
+            resolve();
+          };
+          reader.onerror = resolve;
+          reader.readAsDataURL(blob);
+        }, "image/jpeg", .82);
+      });
+    }
+
+    function compact(event) {
+      const copy = { ...event };
+      if (copy.data) copy.data = `<PCM ${Math.round(copy.data.length * .75)} bytes>`;
+      if (copy.prompt && copy.prompt.length > 500) copy.prompt = `${copy.prompt.slice(0, 500)}…`;
+      return JSON.stringify(copy, null, 2);
+    }
+
+    function appendAssistantText(text) {
+      if (!assistantEntry || !assistantEntry.isConnected) {
+        assistantEntry = document.createElement("div");
+        assistantEntry.className = "entry assistant";
+        const time = document.createElement("span");
+        time.className = "time";
+        time.textContent = new Date().toLocaleTimeString("en-GB", { hour12: false });
+        assistantEntry.append(time, document.createTextNode("AI: "));
+        const content = document.createElement("span");
+        content.className = "stream-text";
+        assistantEntry.appendChild(content);
+        $("log").appendChild(assistantEntry);
+      }
+      assistantEntry.querySelector(".stream-text").textContent += text;
+      $("log").scrollTop = $("log").scrollHeight;
+    }
+
+    function fillStats(prefix, stats) {
+      $(`${prefix}-n`).textContent = stats.n;
+      if (!stats.n) return;
+      for (const key of ["mean", "median", "p95", "min", "max"]) {
+        $(`${prefix}-${key}`).textContent = stats[key];
+      }
+    }
+
+    function handleEvent(event) {
+      recordSessionEvent("received", event);
+      if (moderationBlocked) return;
+      recapMonitor?.receive(event);
+      if (event.type === "media_ready") {
+        referencePreparationAvailable = event.reference_preparation === true;
+        openViduMedia(event);
+        return;
+      }
+      if (event.type === "audio_chunk") {
+        playAudio(event.data);
+        return;
+      }
+      if (event.type === "text_delta") {
+        appendAssistantText(event.text || event.delta || "");
+        if (event.item_id) currentItemId = event.item_id;
+        return;
+      }
+      if (event.type === "transcript_done") {
+        assistantEntry = null;
+        log(`Assistant transcript complete (${event.response_id || "n/a"})`);
+        return;
+      }
+      if (event.item_id) {
+        currentItemId = event.item_id;
+      }
+      if (event.type === "turn_complete") {
+        currentItemId = null;
+        assistantEntry = null;
+        turnCompletePending = true;
+        // Vidu media can start well after Qwen's turn_complete. Its audio chunks
+        // continually tighten this fallback to the actual end of the media queue.
+        schedulePlaybackFinished(viduActive ? 10000 : 80);
+      }
+      if (event.type === "user_speech_started") {
+        pendingAvatarTextEchoes = [];
+        const playedMs = Math.max(stopPlayback(), pendingBridgeInterruptMs || 0);
+        pendingBridgeInterruptMs = null;
+        send({ type: "interrupt", audio_ms: playedMs, vidu: true });
+        if (cameraStream && !snapshotSentForTurn && !micFramePending) sendSnapshot();
+        log(`User speech started — interrupted playback at ${playedMs} ms`);
+        return;
+      }
+      if (event.type === "user_speech_stopped") {
+        log("User speech stopped");
+        return;
+      }
+      if (event.type === "ttft_audio") {
+        $("ttft-audio").textContent = `${event.ms.toFixed(0)} ms`;
+        log(`TTFT audio: ${event.ms.toFixed(0)} ms`);
+        return;
+      }
+      if (event.type === "ttft_text") {
+        $("ttft-text").textContent = `${event.ms.toFixed(0)} ms`;
+        log(`TTFT text: ${event.ms.toFixed(0)} ms`);
+        return;
+      }
+      if (event.type === "stt_latency") {
+        $("stt-latency").textContent = `${event.ms.toFixed(0)} ms`;
+        log(`STT latency (speech → text): ${event.ms.toFixed(0)} ms`);
+        return;
+      }
+      if (event.type === "ttft_stats") {
+        fillStats("a", event.audio);
+        fillStats("t", event.text);
+        if (event.stt) fillStats("s", event.stt);
+        return;
+      }
+      if (event.type === "omni_emotion") {
+        $("omni-emotion").textContent = event.emotion + (event.language ? ` (${event.language})` : "");
+        log(`Omni emotion: ${event.emotion}${event.language ? ` / ${event.language}` : ""}`);
+        return;
+      }
+      if (event.type === "language_set") {
+        $("language-select").value = event.language;
+        log(`Language set: ${event.language}`);
+        return;
+      }
+      if (event.type === "session_created") {
+        $("artifact-session").textContent = `页面 ID：${pageSessionId}\n会话 ID：${event.session_id}`;
+        if (event.language) $("language-select").value = event.language;
+        if (event.persona) {
+          activePersonaProfileId = event.persona;
+          $("persona-select").value = event.persona;
+        }
+        log(`Session created: ${event.session_id} (${event.model} / ${event.voice}${event.language ? ` / ${event.language}` : ""})`);
+        return;
+      }
+      if (event.type === "stage_latencies") {
+        const value = (item) => item == null ? "n/a" : `${item} ms`;
+        log([
+          "Stage latencies (this turn):",
+          `  • VAD tail-silence: ${value(event.vad_silence_ms)}`,
+          `  • Speech window: ${value(event.speech_window_ms)}`,
+          `  • ASR speech → text: ${value(event.stt_ms)}`,
+          `  • Vidu S3 Director audio first-frame: ${value(event.omni_audio_ttff_ms)}`,
+          `  • Vidu S3 Director text first-frame: ${value(event.omni_text_ttff_ms)}`,
+          `  • Vidu S3 Director remaining output: ${value(event.omni_audio_remaining_ms)}`,
+        ].join("\n"), "latency");
+        return;
+      }
+      if (event.type === "video_prompt") {
+        if (!event.idle) {
+          const stages = [];
+          if (event.item) stages.push(`\n[ITEM]\n${event.item}`);
+          if (event.emotion) stages.push(`\n[EMOTION]\n${event.emotion}`);
+          if (event.performance) stages.push(`\n[PERFORMANCE]\n${event.performance}`);
+          const subjectFallback = event.performance
+            ? "，已通过 Performance fallback 下发动作"
+            : "，本轮动作未下发";
+          const degraded = (event.degraded_stages || []).length
+            ? `\n[DEGRADED] ${event.degraded_stages.join(", ")} 超时或失败${event.degraded_stages.includes("subject") ? subjectFallback : ""}`
+            : "";
+          const route = event.turn_route;
+          const routeLine = route
+            ? `\n[ROUTE ${route.source || "rules"}] ${(route.tasks || []).map((task) => `${task.label || task.kind}: ${task.text}`).join(" → ") || "无动作"}${route.refused && route.refused.length ? `\n[REFUSED] ${route.refused.join(" / ")}` : ""}`
+            : "";
+          log(`Video prompt (${Math.round((event.elapsed_seconds || 0) * 1000)} ms, changed ${JSON.stringify(event.changed_segments || [])}):${routeLine}${degraded}\n${event.prompt || ""}${stages.join("")}`, "recap");
+        }
+        return;
+      }
+      if (event.type === "wire_prompt") {
+        if (event.revision === 0 && liveEnabled()) {
+          document.querySelector(".live-stage-placeholder:not(#moderation-status)").textContent = "等待直播视频…";
+        }
+        // The Recap entry above is a draft: the queue rewrites Subject and
+        // Item from its slots and scrubs Performance, and a reference
+        // boundary replaces Performance outright. This is the text the
+        // engine read, so a defect can be traced from the page log alone.
+        const encoded = event.encoded || {};
+        const body = typeof encoded.text === "string"
+          ? encoded.text
+          : Object.keys(encoded)
+              .sort()
+              .map((key) => `[${key.toUpperCase()}]\n${encoded[key]}`)
+              .join("\n");
+        const refs = (event.references || []).length
+          ? (event.references || []).join(", ")
+          : "none";
+        log(
+          `Wire prompt (rev ${event.revision}, queue ${event.queue_revision}, `
+            + `${event.source}, refs ${refs}):\n${body}`,
+          "wire",
+        );
+        return;
+      }
+      if (event.type === "caption_rejected") {
+        const conflict = (event.conflicts || [])[0];
+        const evidence = conflict
+          ? `\n${conflict.target_field}: ${conflict.target_sentence}\n${conflict.detail_field}: ${conflict.detail_sentence}`
+          : "";
+        log(
+          `Recap 未发送：${event.reason || "unknown"} (turn ${event.turn_id ?? "n/a"}, `
+            + `${event.source || "n/a"}, last sent rev ${event.last_sent_revision ?? "n/a"})${evidence}`,
+          "recap",
+        );
+        return;
+      }
+      if (event.type === "prompt_outcome") {
+        return;
+      }
+      if (event.type === "r2v_reference.departure") {
+        const detail = [
+          event.boundary_pts_ms != null ? `boundary ${event.boundary_pts_ms} ms` : "",
+          event.budget_seconds != null ? `budget ${event.budget_seconds} s` : "",
+          event.reason || "",
+        ].filter(Boolean).join(", ");
+        log(
+          `参考物退出 ${event.stage}: ${(event.reference_ids || []).map(r2vReferenceName).join(", ") || "n/a"}`
+            + (detail ? ` (${detail})` : ""),
+          "recap",
+        );
+        return;
+      }
+      if (event.type === "user_transcript") {
+        log(`You: ${event.text}`, "user");
+        const text = event.text?.trim();
+        const now = Date.now();
+        const echo = pendingAvatarTextEchoes.findIndex(item => item.text === text && item.expiresAt > now);
+        if (echo >= 0) pendingAvatarTextEchoes.splice(echo, 1);
+        else showAvatarInputBubble(text);
+        return;
+      }
+      if (event.type === "text_input_accepted") {
+        const detail = event.revision != null
+          ? `revision ${event.revision}`
+          : `turn ${event.turn_id ?? "n/a"}`;
+        log(`Text input accepted: ${event.mode} · ${detail}`);
+        return;
+      }
+      if (event.type === "r2v_reference.preparation") {
+        const item = preparedR2VReferences.get(event.reference_id);
+        if (!item) return;
+        if (pendingR2VMutation?.preparedId === item.id) retireR2VMutation();
+        item.status = event.status;
+        item.error = event.message || "";
+        renderPreparedR2V();
+        return;
+      }
+      if (["r2v_reference.changed", "r2v_reference.queue_changed"].includes(event.type)) {
+        const departed = reconcileR2VQueue(event);
+        partialR2VNotice = "";
+        if (event.intent_status === "partial") {
+          const committed = activeR2VReferences.map((reference) => reference.id).join(", ") || "空（I2V）";
+          partialR2VNotice = `参考图更新部分完成。已提交队列：${committed}；剩余步骤未执行，可重试。`;
+          $("r2v-status").className = "reference-status error";
+          $("r2v-status").textContent = partialR2VNotice;
+          log(partialR2VNotice, "recap");
+          return;
+        }
+        if (event.action === "speak") {
+          $("r2v-status").className = "reference-status";
+          $("r2v-status").textContent = event.notice || "语音指令没有改变参考图队列";
+          log(`R2V 语音指令未生效：${event.notice || event.intent_status}`, "recap");
+          return;
+        }
+        const queueRevision = event.queue_revision ?? event.revision;
+        const objects = activeR2VReferences.filter(
+          (reference) => (reference.application_kind || reference.kind) === "object",
+        ).length;
+        const counts = `物体 ${objects}/${sessionReferenceLimits.maxHeld} · `
+          + `参考图 ${activeR2VReferences.length}/${sessionReferenceLimits.maxActive}`;
+        const returned = departed.filter((reference) => preparedR2VReferences.has(reference.id))
+          .map((reference) => reference.displayName || reference.id);
+        const removed = departed.filter((reference) => !preparedR2VReferences.has(reference.id))
+          .map((reference) => reference.displayName || reference.id);
+        const unchanged = event.delivery === "none";
+        $("r2v-status").className =
+          activeR2VReferences.length ? "reference-status active" : "reference-status";
+        const confirmation = unchanged ? "参考图队列未改变，已是请求的状态，未发送 · "
+          : event.action === "pop" ? "参考图撤回已确认 · "
+          : event.action === "clear" ? "参考图清空已确认 · " : "";
+        const removal = (removed.length ? ` · 已移出：${removed.join("、")}` : "")
+          + (returned.length ? ` · 已退回待发送：${returned.join("、")}` : "");
+        $("r2v-status").textContent = confirmation + (activeR2VReferences.length
+          ? `R2V · ${counts} · ${event.delivery} · queue revision ${queueRevision}`
+          : `I2V · queue empty · ${event.delivery} · queue revision ${queueRevision}`) + removal;
+        const movedTo = event.action === "move" && event.reference_id
+          ? ` ${event.reference_id} → ${event.semantic_slot || "?"}`
+          : "";
+        const left = departed.length
+          ? `; 已移出 ${departed.map((reference) => r2vReferenceLabel(reference)).join(", ")}`
+          : "";
+        log(
+          `R2V queue ${event.action}${movedTo}${unchanged ? " unchanged" : ""}: `
+            + `[${activeR2VReferences.map((reference) => reference.id).join(", ")}] (${event.delivery})${left}`,
+          "recap",
+        );
+        return;
+      }
+      if (event.type === "error") {
+        let message = event.message || "未知错误";
+        const refused = Boolean(event.reason);
+        if (event.source === "r2v_reference") {
+          message = failR2VMutation(message, refused, event.reason);
+        }
+        const prefix = event.source === "vidu"
+          ? "直播连接失败："
+          : event.source === "r2v_reference"
+            ? (refused ? "参考图未发送：" : "参考图更新失败：")
+          : event.source === "text_input"
+            ? "文本输入失败："
+          : event.source === "recap"
+            ? (refused ? "Recap 未发送：" : "Recap 失败：")
+            : "错误：";
+        log(`${prefix}${message}`);
+        if (event.source !== "r2v_reference") {
+          $("session-error").textContent = `${prefix}${message}`;
+          $("session-error").hidden = false;
+        }
+        return;
+      }
+      let kind = "system";
+      if (event.type === "user_transcript") kind = "user";
+      else if (["text_delta", "transcript_done", "turn_complete"].includes(event.type)) {
+        kind = "assistant";
+      } else if (event.type === "video_prompt") kind = "recap";
+      log(compact(event), kind);
+    }
+
+    function mediaUrl(raw) {
+      if (/^wss?:\/\//i.test(raw)) return raw;
+      const scheme = location.protocol === "https:" ? "wss" : "ws";
+      return `${scheme}://${location.host}${raw.startsWith("/") ? raw : `/${raw}`}`;
+    }
+
+    function resetViduMedia() {
+      if (mediaVideoDecoder) { try { mediaVideoDecoder.close(); } catch (_) {} mediaVideoDecoder = null; }
+      if (mediaAudioDecoder) { try { mediaAudioDecoder.close(); } catch (_) {} mediaAudioDecoder = null; }
+      mediaFrames.forEach((frame) => { try { frame.close(); } catch (_) {} });
+      mediaFrames = [];
+      mediaAudioOrigin = null;
+      mediaPendingHeader = null;
+      mediaAudioTime = 0;
+      mediaAudioSources = [];
+      mediaWaitingAudio = [];
+      mediaPreviewTimestamp = null;
+      mediaPlaybackStarted = false;
+      clearTimeout(mediaBufferTimer);
+      mediaBufferTimer = null;
+      $("avatar-video-title").textContent = "实时画面";
+    }
+
+    function stopMediaAudio() {
+      const sources = new Set(mediaAudioSources);
+      for (const source of mediaAudioSources) {
+        try { source.stop(); } catch (_) {}
+      }
+      activeSources = activeSources.filter((source) => !sources.has(source));
+      mediaAudioSources = [];
+      mediaAudioTime = 0;
+    }
+
+    function closeViduMedia() {
+      const socket = mediaSocket;
+      mediaSocket = null;
+      if (socket) { try { socket.close(); } catch (_) {} }
+      stopMediaAudio();
+      resetViduMedia();
+      playbackStartedAt = 0;
+      viduActive = false;
+    }
+
+    function openViduMedia(info) {
+      if (moderationBlocked) return;
+      if (typeof VideoDecoder === "undefined" || typeof AudioDecoder === "undefined") {
+        log("WebCodecs is not available in this browser");
+        return;
+      }
+      closeViduMedia();
+      viduActive = true;
+      const url = new URL(mediaUrl(info.url));
+      const socket = new WebSocket(url.toString());
+      mediaSocket = socket;
+      socket.binaryType = "arraybuffer";
+      socket.onmessage = (event) => {
+        if (mediaSocket !== socket) return;
+        if (typeof event.data === "string") {
+          return handleViduMediaEvent(JSON.parse(event.data));
+        }
+        const header = mediaPendingHeader;
+        mediaPendingHeader = null;
+        if (!header) return;
+        if (header.type === "media.video") decodeViduVideo(header, event.data);
+        else if (header.type === "media.audio") decodeViduAudio(header, event.data);
+      };
+      socket.onopen = () => log("media connected");
+      socket.onclose = () => {
+        if (mediaSocket !== socket) return;
+        log("media closed");
+        if (endingSession && endingSession.socket === ws) {
+          mediaSocket = null;
+          void playViduTail(endingSession);
+        } else {
+          closeViduMedia();
+        }
+      };
+      socket.onerror = () => log("media WebSocket error");
+    }
+
+    function handleViduMediaEvent(event) {
+      if (event.type === "media.blocked") {
+        haltForModeration(event);
+        return;
+      }
+      if (moderationBlocked) return;
+      if (event.type === "media.config") {
+        if (event.kind === "video") configureViduVideo(event);
+        else configureViduAudio(event);
+        return;
+      }
+      if (event.type === "media.video" || event.type === "media.audio") {
+        mediaPendingHeader = event;
+        return;
+      }
+      if (event.type === "media.reset") {
+        stopMediaAudio();
+        resetViduMedia();
+        log("media reset");
+        return;
+      }
+      if (event.type === "media.accepted") {
+        viduActive = true;
+        log("media accepted");
+        return;
+      }
+      if (event.type === "media.done") {
+        log("media done");
+        if (endingSession && endingSession.socket === ws) {
+          return playViduTail(endingSession);
+        }
+        closeViduMedia();
+      }
+    }
+
+    async function playViduTail(end) {
+      if (end.mediaState) return;
+      end.mediaState = "flushing";
+      const decoders = [mediaVideoDecoder, mediaAudioDecoder].filter(decoder => decoder && decoder.state !== "closed");
+      await Promise.allSettled(decoders.map(decoder => decoder.flush()));
+      if (end !== endingSession) return;
+
+      end.mediaState = "playing";
+      flushViduAudio({ atEnd: true });
+      if (mediaAudioOrigin === null && mediaFrames.length) {
+        mediaAudioOrigin = context().currentTime - mediaFrames[0].timestamp / 1e6;
+      }
+      presentViduFrames();
+    }
+
+    function finishViduTail(end) {
+      end.mediaState = "played";
+      if (end.controlClose) {
+        finishAvatarConnection(end.controlClose);
+      } else {
+        closeViduMedia();
+        $("status").className = "status";
+        $("status").textContent = "会话已结束";
+        $("close").textContent = "结束会话";
+        end.socket.close(1000);
+      }
+    }
+
+    function configureViduVideo(event) {
+      if (mediaVideoDecoder) { try { mediaVideoDecoder.close(); } catch (_) {} }
+      mediaVideoDecoder = new VideoDecoder({
+        output: (frame) => enqueueViduFrame(frame),
+        error: (error) => log(`video decode error: ${error.message}`),
+      });
+      const config = { codec: event.codec_string, optimizeForLatency: true };
+      if (event.description) config.description = bytesFromBase64(event.description);
+      mediaVideoDecoder.configure(config);
+      log(`video config ${event.codec_string} ${event.width}x${event.height}`);
+    }
+
+    function configureViduAudio(event) {
+      if (mediaAudioDecoder) { try { mediaAudioDecoder.close(); } catch (_) {} }
+      const ctx = context();
+      ctx.resume();
+      mediaAudioDecoder = new AudioDecoder({
+        output: (data) => playViduAudio(data),
+        error: (error) => log(`audio decode error: ${error.message}`),
+      });
+      mediaAudioDecoder.configure({
+        codec: "opus",
+        sampleRate: event.sample_rate,
+        numberOfChannels: event.channels,
+        description: bytesFromBase64(event.description),
+      });
+      mediaAudioTime = 0;
+      log("audio config opus");
+    }
+
+    function bytesFromBase64(value) {
+      return Uint8Array.from(atob(value), (character) => character.charCodeAt(0));
+    }
+
+    function decodeViduVideo(header, data) {
+      if (!mediaVideoDecoder) return;
+      mediaVideoDecoder.decode(new EncodedVideoChunk({
+        type: header.keyframe ? "key" : "delta",
+        timestamp: header.pts_ms * 1000,
+        duration: Math.round(1e6 / 24),
+        data: new Uint8Array(data),
+      }));
+    }
+
+    function decodeViduAudio(header, data) {
+      if (!mediaAudioDecoder) return;
+      mediaAudioDecoder.decode(new EncodedAudioChunk({
+        type: "key",
+        timestamp: header.pts_ms * 1000,
+        data: new Uint8Array(data),
+      }));
+    }
+
+    function enqueueViduFrame(frame) {
+      if (moderationBlocked || !viduActive) { frame.close(); return; }
+      if (mediaPreviewTimestamp === null) {
+        drawViduFrame(frame);
+        mediaPreviewTimestamp = frame.timestamp;
+        if (!mediaPlaybackStarted) $("avatar-video-title").textContent = "正在缓冲音画…";
+      }
+      mediaFrames.push(frame);
+      while (mediaFrames.length > 48) mediaFrames.shift().close();
+      if (mediaWaitingAudio.length) flushViduAudio();
+    }
+
+    function drawViduFrame(frame) {
+      if (moderationBlocked) return;
+      const canvas = $("vidu-output");
+      if (canvas.width !== frame.displayWidth || canvas.height !== frame.displayHeight) {
+        canvas.width = frame.displayWidth;
+        canvas.height = frame.displayHeight;
+      }
+      canvas.getContext("2d").drawImage(frame, 0, 0);
+      $("live-stage").classList.add("has-frame");
+      if (previewRecorder && previewRecorder.status().state !== "stopping") {
+        $("record-preview").disabled = false;
+      }
+    }
+
+    function pumpViduFrames() {
+      requestAnimationFrame(pumpViduFrames);
+      presentViduFrames();
+    }
+
+    function presentViduFrames() {
+      const playingTail = endingSession?.mediaState === "playing";
+      if (!playingTail && (mediaAudioOrigin === null || !mediaFrames.length)) return;
+      const currentTime = audioContext ? context().currentTime : 0;
+      const now = playingTail ? currentTime : Math.min(currentTime, mediaAudioTime);
+      let picked = null;
+      while (
+        mediaAudioOrigin !== null && mediaFrames.length
+        && mediaAudioOrigin + mediaFrames[0].timestamp / 1e6 <= now
+      ) {
+        if (picked) picked.close();
+        picked = mediaFrames.shift();
+      }
+      if (picked) {
+        if (picked.timestamp !== mediaPreviewTimestamp) drawViduFrame(picked);
+        picked.close();
+      }
+      if (playingTail && !mediaFrames.length && currentTime >= mediaAudioTime) finishViduTail(endingSession);
+    }
+
+    requestAnimationFrame(pumpViduFrames);
+
+    function playViduAudio(data) {
+      if (moderationBlocked || !viduActive) { data.close(); return; }
+      const ctx = context();
+      const channels = data.numberOfChannels;
+      const frames = data.numberOfFrames;
+      const timestamp = data.timestamp;
+      const buffer = ctx.createBuffer(channels, frames, data.sampleRate);
+      for (let channel = 0; channel < channels; channel++) {
+        const samples = new Float32Array(frames);
+        try {
+          data.copyTo(samples, { planeIndex: channel, format: "f32-planar" });
+        } catch (_) {
+          data.copyTo(samples, { planeIndex: channel });
+        }
+        buffer.copyToChannel(samples, channel);
+      }
+      data.close();
+      mediaWaitingAudio.push({ buffer, timestamp });
+      flushViduAudio();
+    }
+
+    function flushViduAudio({ force = false, atEnd = false } = {}) {
+      const first = mediaWaitingAudio[0];
+      if (!first) return;
+      const ctx = context();
+      const now = ctx.currentTime;
+      if (mediaAudioOrigin === null || mediaAudioTime < now) {
+        const last = mediaWaitingAudio.at(-1);
+        const audioReady = (last.timestamp - first.timestamp) / 1e6 + last.buffer.duration;
+        const videoReady = (mediaFrames.at(-1)?.timestamp - first.timestamp) / 1e6 + 1 / 24;
+        const reserve = mediaPlaybackStarted ? MEDIA_REBUFFER_SECONDS : MEDIA_STARTUP_SECONDS;
+        if (!atEnd && (audioReady < reserve || !(videoReady >= reserve)) && !(force && videoReady > 0)) {
+          if (mediaWaitingAudio.length > 100) mediaWaitingAudio.shift();
+          if (!force && mediaBufferTimer === null) {
+            mediaBufferTimer = setTimeout(() => {
+              mediaBufferTimer = null;
+              flushViduAudio({ force: true });
+            }, mediaPlaybackStarted ? 350 : 1400);
+          }
+          return;
+        }
+        clearTimeout(mediaBufferTimer);
+        mediaBufferTimer = null;
+        mediaAudioOrigin = now + MEDIA_SCHEDULE_LEAD - first.timestamp / 1e6;
+        mediaPlaybackStarted = true;
+        $("avatar-video-title").textContent = "实时画面";
+      }
+      for (const { buffer, timestamp } of mediaWaitingAudio.splice(0)) {
+        scheduleViduAudio(ctx, buffer, timestamp);
+      }
+    }
+
+    function scheduleViduAudio(ctx, buffer, timestamp) {
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      previewRecorder?.attachSource(source);
+      const now = ctx.currentTime;
+      const startsAt = Math.max(
+        now + 0.02,
+        mediaAudioTime,
+        mediaAudioOrigin + timestamp / 1e6,
+      );
+      if (!playbackStartedAt) playbackStartedAt = startsAt;
+      source.start(startsAt);
+      mediaAudioTime = startsAt + buffer.duration;
+      nextStartTime = mediaAudioTime;
+      activeSources.push(source);
+      mediaAudioSources.push(source);
+      source.onended = () => {
+        previewRecorder?.releaseSource(source);
+        activeSources = activeSources.filter((item) => item !== source);
+        mediaAudioSources = mediaAudioSources.filter((item) => item !== source);
+      };
+    }
+
+    function haltForModeration(event) {
+      if (moderationBlocked) return;
+      moderationBlocked = true;
+      const playedMs = playedAudioMs();
+      closeViduMedia();
+      stopPlayback();
+      if (recording) stopMic(false);
+      previewRecorder?.stop("content moderation");
+      const canvas = $("vidu-output");
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+      $("live-stage").classList.remove("has-frame");
+      document.querySelector(".live-stage-placeholder:not(#moderation-status)").hidden = true;
+      $("moderation-status").textContent = event.reason === "moderation_failed"
+        ? "内容审核异常，直播已中断。" : "内容审核未通过，直播已中断。";
+      $("moderation-status").hidden = false;
+      $("record-preview").disabled = true;
+      send({ type: "end_session", audio_ms: playedMs });
+      if (ws) { try { ws.close(); } catch (_) {} }
+      setConnected(false);
+      $("status").textContent = "直播已中断";
+      log($("moderation-status").textContent);
+    }
+
+    function endSession() {
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        log("Not connected — nothing to end");
+        return;
+      }
+      if (endingSession) return;
+      endingSession = { socket: ws };
+      $("close").disabled = true;
+      $("mic").disabled = true;
+      $("open-text-input").disabled = true;
+      updateQuickTextControls();
+      updatePresetControls();
+      $("close").textContent = "正在结束…";
+      if (recording) stopMic(false);
+      const playedMs = stopPlayback();
+      send({ type: "end_session", audio_ms: playedMs });
+      log(`End session requested — interrupted playback at ${playedMs} ms`);
+    }
+
+    $("debug-toggle").onchange = () => {
+      debugEnabled = $("debug-toggle").checked;
+      log(`Debug ${debugEnabled ? "on" : "off"}`);
+    };
+    $("open-settings").onclick = () => $("settings-dialog").showModal();
+    $("close-settings").onclick = () => $("settings-dialog").close();
+    $("apply").onclick = () => {
+      reconnect();
+      if ($("settings-dialog").open) $("settings-dialog").close();
+    };
+    $("start-default").onclick = () => { context(); connect(); };
+    $("quick-send").onclick = submitQuickText;
+    $("quick-text").oninput = updateQuickTextControls;
+    $("quick-text").onkeydown = (event) => {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        submitQuickText();
+      }
+    };
+    $("close").onclick = endSession;
+    $("done").onclick = () => {
+      if (send({ type: "done_speaking" })) log("Marked done talking — TTFT clock stamped");
+    };
+    $("mic").onclick = () => recording ? stopMic() : startMic();
+    $("camera").onclick = () => cameraStream ? stopCamera() : startCamera();
+    $("snapshot").onclick = sendSnapshot;
+    $("r2v-image").onchange = selectR2VImage;
+    $("realtime-preset").onchange = async () => {
+      if ($("ff-upload").value) clearUploadedFrame();
+      await selectPreset();
+    };
+    function clearUploadedFrame() {
+      selectedPreset = selectedPreset?.id === "__upload__" ? null : selectedPreset;
+      $("ff-upload").value = ""; $("ff-preview").hidden = true; $("ff-preview").removeAttribute("src");
+      $("ff-clear").hidden = true;
+      $("ff-status").textContent = "选择首帧图后自动连接。";
+      presetError = false; presetLoading = false; updatePresetControls();
+    }
+    async function uploadFirstFrame() {
+      if (presetLoading || !configReady) return;
+      if (ws && ws.readyState < 3) { $("ff-status").textContent = "请先结束会话再更换首帧。"; $("ff-upload").value = ""; return; }
+      const file = $("ff-upload").files[0];
+      if (!file) return;
+      if (file.size > 12 * 1024 * 1024) { $("ff-status").textContent = "图片超过 12 MB。"; return; }
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        $("ff-status").textContent = "请上传 JPEG、PNG 或 WebP 图片。";
+        return;
+      }
+      // Unlock playback during the file-picker gesture, before reading the image.
+      context();
+      $("ff-preview").hidden = true; $("ff-preview").removeAttribute("src");
+      $("ff-clear").hidden = false;
+      $("realtime-preset").value = ""; selectedPreset = null; resetR2VSelection();
+      $("preset-first-frame").hidden = true;
+      presetLoading = true; presetError = false; updatePresetControls();
+      $("ff-status").textContent = "正在读取首帧…";
+      try {
+        const buf = new Uint8Array(await file.arrayBuffer());
+        let bin = ""; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+        const image = { content_type: file.type, data_base64: btoa(bin) };
+        const digest = await crypto.subtle.digest("SHA-256", buf);
+        const sha256 = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+        selectedPreset = {
+          id: "__upload__", references: [],
+          control: { reference_image: image },
+          first_frame_sha256: sha256,
+        };
+        $("ff-preview").src = `data:${image.content_type};base64,${image.data_base64}`; $("ff-preview").hidden = false;
+        $("ff-status").textContent = "首帧已读取，正在建立会话…";
+        recordSessionEvent("local", { type: "uploaded_first_frame", first_frame_sha256: sha256 });
+      } catch (error) {
+        presetError = true;
+        $("ff-status").textContent = `首帧上传失败：${error.message}`;
+      } finally {
+        presetLoading = false; updatePresetControls();
+      }
+      if (!presetError) connect();
+    }
+    $("ff-upload").onchange = uploadFirstFrame;
+    $("ff-clear").onclick = clearUploadedFrame;
+
+    $("r2v-preset").onchange = selectPresetReference;
+    $("close-asset-preview").onclick = closeAssetPreview;
+    $("asset-preview-dialog").oncancel = (event) => { event.preventDefault(); closeAssetPreview(); };
+    $("asset-preview-dialog").onclose = () => $("asset-preview-image").removeAttribute("src");
+    $("asset-preview-image").onerror = () => {
+      $("asset-preview-status").textContent = "图片暂不可用；若服务素材已更新，请刷新页面后重试。";
+    };
+    $("r2v-description").oninput = updateR2VControls;
+    $("r2v-append").onclick = () => referencePreparationAvailable ? prepareR2VSelection() : applyR2VReference("append");
+    $("r2v-replace").onclick = () => applyR2VReference("set");
+    $("r2v-clear").onclick = clearR2VReferences;
+    $("r2v-remove").onclick = resetR2VSelection;
+    $("clear").onclick = () => { $("log").textContent = ""; };
+    $("open-text-input").onclick = openTextInput;
+    $("close-text-input").onclick = closeTextInput;
+    $("cancel-text-input").onclick = closeTextInput;
+    for (const button of document.querySelectorAll("[data-text-mode]")) {
+      button.onclick = () => setTextInputMode(button.dataset.textMode);
+    }
+    $("text-input-form").onsubmit = (event) => {
+      event.preventDefault();
+      submitTextInput();
+    };
+    $("text-input-content").onkeydown = (event) => {
+      if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        submitTextInput();
+      }
+    };
+    window.addEventListener("beforeunload", () => previewRecorder?.stop("page unloaded"));
+
+    fetch("/api/v1/realtime-presets").then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }).then((catalog) => {
+      realtimePresets = Array.isArray(catalog.presets) ? catalog.presets.slice(0, 64).map((preset) => ({
+        ...preset, references: (preset.references || []).slice(0, 32),
+      })) : [];
+      for (const preset of realtimePresets) {
+        $("realtime-preset").appendChild(new Option(preset.label, preset.id));
+      }
+      firstFrameCards = renderPresetGallery($("preset-gallery"), realtimePresets.map((preset) => ({
+        id: preset.id, label: preset.label, url: preset.first_frame.url,
+      })), "realtime-preset", selectPreset);
+      if (!realtimePresets.length) $("preset-status").textContent = "未配置预置素材；使用服务默认首帧，也可手动上传 R2V 参考图。";
+      updatePresetControls();
+    }).catch((error) => {
+      $("preset-status").textContent = `预置素材暂不可用：${error.message}。可使用服务默认首帧。`;
+      updatePresetControls();
+    });
+
+    fetch("/config").then((response) => response.json()).then((config) => {
+      serviceConfig = config;
+      updatePresetControls();
+      recordSessionEvent("local", { type: "service_configuration", model: config.model,
+        region: config.region, recap_model: config.recap_model,
+        caption_window_seconds: config.caption_window_seconds,
+        omni_available: config.omni_available, omni_unavailable_reason: config.omni_unavailable_reason,
+        vidu_enabled: config.vidu_enabled, vidu_prompt_format: config.vidu_prompt_format });
+      $("model").textContent = `${config.model} · ${config.region}`;
+      for (const profile of config.persona_profiles || []) {
+        const option = new Option(
+          `${profile.label} — ${profile.default_voice}`,
+          profile.id,
+        );
+        option.dataset.voice = profile.default_voice;
+        option.dataset.label = profile.label;
+        $("persona-select").appendChild(option);
+      }
+      $("persona-select").value = config.default_persona_profile || "default";
+      for (const provider of config.omni_providers || []) {
+        const option = new Option(
+          provider.available ? provider.label : `${provider.label}（${provider.reason}）`,
+          provider.id,
+        );
+        option.disabled = !provider.available;
+        $("provider-select").appendChild(option);
+      }
+      const providers = config.omni_providers || [];
+      const preferred = providers.find(
+        (item) => item.available && item.id === config.default_omni_provider,
+      );
+      const firstAvailable = preferred || providers.find((item) => item.available);
+      $("provider-select").value = firstAvailable?.id || "qwen";
+      populateVoices();
+      const storedCustomVoice = localStorage.getItem(voiceStorageKey())?.trim();
+      if (storedCustomVoice && currentProvider()?.id === "qwen") {
+        ensureVoiceOption(storedCustomVoice);
+        $("voice-select").value = storedCustomVoice;
+      }
+      for (const language of config.languages || []) {
+        $("language-select").appendChild(new Option(language.label, language.code));
+      }
+      $("language-select").value = config.default_language || "auto";
+      $("live-mode").value = config.vidu_enabled ? "vidu" : "none";
+      $("vidu-url").value = config.vidu_realtime_url || "";
+      $("vidu-prompt-format").value = config.vidu_prompt_format || "markdown";
+      updateLiveMode();
+      $("persona-select").onchange = () => {
+        const option = $("persona-select").selectedOptions[0];
+        if (!option) return;
+        clearStoredCustomVoice();
+        $("voice-select").value = personaDefaultVoice(option.value);
+        if (send({ type: "set_persona", persona: option.value })) {
+          activePersonaProfileId = option.value;
+          log(`Persona Profile → ${option.value}`);
+        }
+      };
+      $("voice-select").onchange = () => {
+        if ($("voice-select").selectedOptions[0]?.dataset.cloned) {
+          storeCustomVoice($("voice-select").value);
+        } else clearStoredCustomVoice();
+        if (send({ type: "set_voice", voice: $("voice-select").value })) {
+          log(`Voice → ${$("voice-select").value}`);
+        }
+      };
+      $("live-mode").onchange = updateLiveMode;
+      $("provider-select").onchange = () => {
+        populateVoices();
+        if (ws && ws.readyState <= WebSocket.OPEN) {
+          log(`Provider → ${$("provider-select").value}；正在重连以应用。`);
+          ws.close();
+          setTimeout(connect, 400);
+        } else {
+          log(`Provider → ${$("provider-select").value}`);
+        }
+      };
+      $("language-select").onchange = () => {
+        if (send({ type: "set_language", language: $("language-select").value })) {
+          log(`Language → ${$("language-select").value}`);
+        }
+      };
+      $("status").textContent = config.omni_available
+        ? "待开始"
+        : "语音服务未配置";
+      configReady = true;
+      updatePresetControls();
+      log(config.omni_available
+        ? "配置已加载；在设置中点击“应用并重新连接” 建立实时会话。"
+        : `语音服务不可用：${config.omni_unavailable_reason || "服务端缺少 Omni 凭据"}`);
+    }).catch((error) => {
+      $("status").textContent = "配置加载失败";
+      $("ff-status").textContent = "无法连接服务，请刷新页面重试。";
+      log(`Could not load /config: ${error.message}`);
+    });
+  </script>
+</body>
+</html>

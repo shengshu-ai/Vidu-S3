@@ -1,0 +1,46 @@
+# groups lists physical GPU IDs; cuda:N in a component is relative to its group.
+
+groups:
+  backbone: [4, 5, 6, 7]
+  refiner: [0, 1, 2, 3]
+
+task: editing
+resolution:
+  backbone: 512
+timesteps: [0.0, 0.75, 1.0]
+warmup_graph: true
+
+text_encoder:
+  path: google/t5gemma-9b-9b-prefixlm-it
+  dtype: bf16
+  device: cuda
+  pipeline_parallel: true
+  max_length: 4096
+  attn_implementation: sdpa
+
+video_vae:
+  path: Wan-AI/Wan2.2-TI2V-5B
+  filename: Wan2.2_VAE.pth
+  dtype: bf16
+
+lightvae:
+  path: GensPI/Vidu-S3
+  subfolder: lightvae
+  filename: decoder.safetensors
+  pruning_rate: 0.75
+  use_ema: true
+  dtype: bf16
+
+transformer:
+  role: backbone
+  variant: mini
+  gemm_backend: int8
+  path: GensPI/Vidu-S3
+  subfolder: editing-mini/backbone/quantized
+  dtype: bf16
+
+refiner:
+  path: GensPI/Vidu-S3
+  subfolder: refiner/editing/quantized
+  gemm_backend: int8
+  dtype: bf16

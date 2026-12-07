@@ -1,0 +1,36 @@
+# Set secret_id, secret_key and optional RTMP signing keys in yidun.local.yaml.
+# Point ENGINE_MODERATION_CONFIG at that private file.
+enabled: false
+
+# Optional public address, e.g. rtmp://avatar.example.com:1935/live or https://avatar.example.com.
+# Leave empty for local output or when using a pair of CDN endpoints.
+public_base_url: ""
+public_video_prefix: /video
+
+rtmp_push_url: ""
+rtmp_pull_url: ""
+rtmp_app: live
+
+rtmp_auth_scheme: ""       # none | custom
+rtmp_auth_template: ""     # custom MD5 input; fields: {key}, {path}, {time}, {stream_id}, {app}
+rtmp_auth_time_basis: expires # expires | current
+rtmp_auth_time_format: hex    # hex | hex_upper | decimal
+rtmp_auth_time_param: ""
+rtmp_auth_sign_param: ""
+rtmp_auth_ttl_s: 86400
+
+# With an RTMP public address, an empty callback_url uses polling.
+callback_path: /moderation/yidun/callback
+callback_url: ""
+
+# YiDun APIs: submit v3.1 and stop v1. Use HTTPS for signed requests.
+api_base_url: https://as.dun.163.com
+signature_method: MD5
+detect_type: 0             # Avatar: 0 video and audio, 1 video, 2 audio. Editing always uses 1.
+sc_frequency: 1.0
+request_timeout_s: 3.0
+
+# Suspected/rejected results or a human cutoff immediately stop playback and the session.
+stop_on_reject: true
+stop_on_suspect: true
+state_path: outputs/yidun/state.sqlite3

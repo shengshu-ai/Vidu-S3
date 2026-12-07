@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vidu-s3"
+version = "1.0.0"
+description = "Vidu S3 inference and real-time direction for Avatar and Editing"
+readme = "README.md"
+license = "LicenseRef-Vidu-S3-Community"
+license-files = [
+  "LICENSE",
+  "THIRD_PARTY_NOTICES.md",
+  "NOTICE",
+  "engine/audio_vae/LICENSE",
+  "engine/audio_vae/LICENSE.DAC-MIT",
+  "engine/audio_vae/NOTICE",
+  "engine/video_vae/LICENSE.Apache-2.0",
+  "engine/video_vae/NOTICE",
+]
+requires-python = ">=3.14,<3.15"
+authors = [{ name = "Shengshu Vidu S team" }]
+dependencies = [
+  "torch==2.11.0+cu130",
+  "sageattention @ https://github.com/shengshu-ai/Vidu-S3/releases/download/attention-wheels-cu130-cp314-v1/sageattention-2.2.0-cp314-cp314-linux_x86_64.whl#sha256=5c788eabb75c23bf5017a5246723780a677160664aa73d44ddaa641f5cc2ead2",
+  "flash-attn @ https://github.com/shengshu-ai/Vidu-S3/releases/download/attention-wheels-cu130-cp314-v1/flash_attn-2.8.3.post2-cp314-cp314-linux_x86_64.whl#sha256=d18c9a9f7fe9a5f29484e683e8c7f9848c8c053bc63bd42c6310ab0e1a24cb8a",
+  "numpy>=2.2.1",
+  "transformers>=4.57.1,<5.0",
+  "einops>=0.8",
+  "safetensors>=0.4.3",
+  "huggingface-hub>=0.34,<1.0",
+  "pyyaml>=6,<7",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "imageio[ffmpeg]>=2.31",
+  "av>=16.1,<19",
+  "pillow>=10,<13",
+  "soundfile>=0.12",
+  "websockets>=14,<16",
+  "httpx>=0.27,<1",
+  "requests>=2.31,<3",
+]
+
+[project.scripts]
+director-service = "director.__main__:main"
+
+[tool.setuptools.packages.find]
+include = [
+  "engine*",
+  "director",
+  "director.service*",
+  "director.qwen_omni*",
+  "director.recap*",
+]
+namespaces = true
+
+[tool.setuptools.package-data]
+"director.qwen_omni" = ["prompt_assets/*.md"]
+"director.recap.prompts" = ["prompt_assets/*.md", "prompt_assets/*.toml", "persona_profiles/*.md"]

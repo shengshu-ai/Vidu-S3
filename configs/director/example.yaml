@@ -1,0 +1,38 @@
+# "${NAME}" expands an environment variable; existing environment variables override this file.
+mode: omni
+
+keys:
+  dashscope: ${DASHSCOPE_API_KEY}   # Shared DashScope API key; inherited by blank api_key fields
+
+recap:
+  endpoint: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions
+  model: qwen3.8-flash
+  api_key: ${DASHSCOPE_API_KEY}
+  stage_timeout_s: 8
+
+vlm:
+  endpoint: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions
+  model: qwen3.8-flash
+  api_key: ${DASHSCOPE_API_KEY}
+
+baseline:
+  provider: qwen
+
+omni:
+  provider: qwen
+  # Set the workspace-bound endpoint required for your Omni model.
+  endpoint: ${DIRECTOR_QWEN_ENDPOINT}
+
+# Vidu S3 engine connection for avatar video. Set enabled: true once the engine is running.
+video:
+  enabled: false
+  url: ws://127.0.0.1:10802/control
+  reference_controls: append-pop-batch-v1
+
+server:
+  host: 127.0.0.1
+  port: 8000
+
+# Additional environment variables. Configure model slots via <SLOT>_ENDPOINT, <SLOT>_MODEL,
+# <SLOT>_API_KEY, and <SLOT>_EXTRA_BODY; see director/service/model_clients.py.
+env: {}

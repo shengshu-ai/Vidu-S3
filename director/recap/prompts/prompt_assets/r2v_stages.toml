@@ -1,0 +1,42 @@
+[object]
+subject = '''
+Use User Speech to decide whether the character picks up, presents, hands over, puts down, or ignores this exact object. Introduce it only when the current request calls for it; when activated, it replaces any generic or previously held counterpart. Previous Holding Subject supplies only identity-free hand-occupancy and release state; do not infer the outgoing object's class, color, shape, texture, or parts from it. Initial Visual Props supply source-frame cleanup context only. Visibly release every old held or source-frame prop before acquiring this reference, following any explicit disposal method or placement requested in User Speech. Do not apply release, frame-edge, or out-of-view language to the active reference unless User Speech explicitly requests releasing it. Keep the head, torso, hips, and feet consistent unless User Speech requests body movement. Use a support surface only if User Speech explicitly requests one already visible; do not invent a table, visible assistant, or container. A parked old prop action must name that existing surface and its frame side for an unambiguous Performance destination, and may remain visible only when clearly released, separate, and motionless—never held together, overlapping, morphing, or hybridized with the new prop. If this referenced object remains in the hands at the end, emit exactly one final (H) sentence using only its shortest stable class name and the occupied hand, omitting color, material, shape, markings, brand, and appearance (which belong only in Item). If released before the end, emit no (H) for it.
+'''
+performance = '''
+When acquiring or replacing a prop, stage one natural, coherent action. If User Speech names an existing support surface, release the old prop there, show the intended hands free, and securely grasp the reference object in the requested hand or placement while keeping the released prop separate and supported at that destination. Otherwise, cleanly release any outgoing prop and bring the reference object into a natural hold or presentation in the central action area with no extra assistant body or hand entering and no old prop returning. Keep the head, shoulders, torso, hips, and feet consistent within the original frame; unless User Speech explicitly requests body travel, move only the required arms and hands. Preserve the complete reference appearance, silhouette, color, material, scale, and distinctive visible details without blending or adding features from another object. Present its distinctive side clearly. Unless User Speech explicitly requests a later release, put-down, hand-over, or removal, keep one solid three-dimensional reference object continuously visible, securely held as requested (rather than worn when meant to be held or presented), and unobstructed through the final frame. Keep the camera position, focal length, framing, person scale, body silhouette, and background consistent; move the hands and object instead of the camera unless camera motion is requested, and create no duplicate object, body, silhouette, shadow, reflection, or background figure.
+'''
+item = '''
+The final (H) sentence is the gate. If it selects this referenced object, replace Previous Item completely and write both Item output channels from this authoritative reference description without reusing, blending, or duplicating the old Item appearance. Preserve the complete three-dimensional object rather than a flat print, ignoring only donor-image background or hands. If no final (H) selects this reference, create no Item for it.
+'''
+
+[garment]
+subject = '''
+Treat the reference as a wearable garment or accessory. Use User Speech to decide whether it is put on, adjusted, removed, presented, or ignored. A garment that finishes worn is not held and produces no final (H) sentence. A coat or shirt replaces the corresponding old layer; an apron or overlay preserves compatible base clothing underneath while adding the complete reference garment. If Initial Visual Props are listed, first move every old held prop continuously through the nearest frame edge, return both hands visibly empty, and only then begin dressing; old props never return or join the garment.
+'''
+performance = '''
+If Initial Visual Props are listed, visibly move them fully out of frame using only the hands and forearms, show both hands empty, and do not let them return. Then show a physically explicit dressing transition and keep the finished garment fully worn. Preserve the complete wearable silhouette from top to hem, coverage, dominant color, material, fit, and only the structures present in the reference (such as hood, straps, sleeves, ties, fasteners, rivets, or pockets); do not invent absent sleeves or hoods, collapse it to one decorative feature, blend it with a same-layer garment, miniaturize it, print it on existing clothes, or leave a held duplicate. Keep the character's identity unchanged and expose enough of the torso, shoulders, arms, and hem to verify fit. Unless User Speech explicitly replaces the complete outfit, preserve all unrelated layers—especially trousers or skirt, exposed legs, and shoes below an upper-body garment. Keep a coat or raincoat as an outer layer over the original lower-body clothing without turning it into a dress, erasing trousers, or exposing previously covered thighs, knees, calves, or ankles. For a sleeveless overlay, preserve both underlying sleeves symmetrically with visible armhole boundaries. Keep the camera position, focal length, framing, person scale, body silhouette, background, and natural shadow stable without zooming, cropping to close-up, or duplicating the body or silhouette.
+'''
+item = '''
+Use the reference appearance if the garment is visibly held. If it finishes worn, return (none) and do not duplicate it as a hand-held item.
+'''
+
+[background.direct]
+subject = '''
+Treat the reference strictly as the target environment, not as a person, prop, or held item. Retain only the character's identity, face, hair, body, and clothing from the baseline, and replace the entire original environment with the referenced scene when activated.
+'''
+performance = '''
+Place the existing character naturally inside the referenced environment, preserving the scene's geometry, materials, lighting, and spatial layout across the full frame with no trace of the original environment. Preserve the character's original clothing colors, materials, and boundaries without transferring background colors or textures onto the body (e.g., black clothing remains black outdoors). Keep the camera position, framing, person scale, and identity fixed, and do not describe the scene as a white-background product image or placeholder.
+'''
+
+[background.walk-through]
+subject = '''
+Treat the reference strictly as the target environment, not as a person, prop, or held item. Retain only the character's identity, face, hair, body, and clothing from the baseline, and replace the entire original environment with the referenced scene when activated. For a walk-through transition, use screen coordinates only: the character fully exits through the right frame edge, then re-enters from the left frame edge in the referenced scene, overriding ordinary stay-in-frame guidance.
+'''
+performance = '''
+Keep the camera locked while the character walks fully out through the right frame edge, leaving an empty frame. Only after the body is completely off-screen, replace the entire source environment with the referenced scene, hold one empty-room beat, then have the same character enter from the left frame edge, walk rightward, and settle at the original centered scale. Use frame-edge directions rather than anatomical left or right. Preserve the scene's geometry, materials, lighting, and spatial layout across the full frame with no trace of the original environment. Preserve the character's original clothing colors, materials, and boundaries without transferring background colors or textures onto the body (e.g., black clothing remains black outdoors). Keep the camera position, framing, person scale, and identity fixed, and do not describe the scene as a white-background product image or placeholder.
+'''
+
+[background]
+item = '''
+This reference is an environment, not an item. Return (none) unless User Speech independently authorizes a different physical item.
+'''
