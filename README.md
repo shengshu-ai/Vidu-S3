@@ -98,7 +98,7 @@ conda create -n vidu-s3 python=3.14 pip -y
 conda activate vidu-s3
 ```
 
-Clone the repository and install S3-Engine, S3-Director, and the prebuilt [SageAttention and FlashAttention wheels](https://github.com/shengshu-ai/Vidu-S3/releases/tag/attention-wheels-cu130-cp314-v1):
+Clone the repository and install S3-Engine, S3-Director, and the prebuilt [SageAttention and FlashAttention wheels](https://github.com/shengshu-ai/Vidu-S3/releases/tag/attention-wheels-cu130-cp314-v2):
 
 ```bash
 git clone https://github.com/shengshu-ai/Vidu-S3.git

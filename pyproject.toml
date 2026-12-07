@@ -22,8 +22,8 @@ requires-python = ">=3.14,<3.15"
 authors = [{ name = "Shengshu Vidu S team" }]
 dependencies = [
   "torch==2.11.0+cu130",
-  "sageattention @ https://github.com/shengshu-ai/Vidu-S3/releases/download/attention-wheels-cu130-cp314-v1/sageattention-2.2.0-cp314-cp314-linux_x86_64.whl#sha256=5c788eabb75c23bf5017a5246723780a677160664aa73d44ddaa641f5cc2ead2",
-  "flash-attn @ https://github.com/shengshu-ai/Vidu-S3/releases/download/attention-wheels-cu130-cp314-v1/flash_attn-2.8.3.post2-cp314-cp314-linux_x86_64.whl#sha256=d18c9a9f7fe9a5f29484e683e8c7f9848c8c053bc63bd42c6310ab0e1a24cb8a",
+  "sageattention @ https://github.com/shengshu-ai/Vidu-S3/releases/download/attention-wheels-cu130-cp314-v2/sageattention-2.2.0-cp314-cp314-linux_x86_64.whl#sha256=5c788eabb75c23bf5017a5246723780a677160664aa73d44ddaa641f5cc2ead2",
+  "flash-attn @ https://github.com/shengshu-ai/Vidu-S3/releases/download/attention-wheels-cu130-cp314-v2/flash_attn-2.8.3.post2-cp314-cp314-linux_x86_64.whl#sha256=d18c9a9f7fe9a5f29484e683e8c7f9848c8c053bc63bd42c6310ab0e1a24cb8a",
   "numpy>=2.2.1",
   "transformers>=4.57.1,<5.0",
   "einops>=0.8",
