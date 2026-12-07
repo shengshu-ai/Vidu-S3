@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2612.05429"><img src="https://img.shields.io/badge/Technical%20Report-arXiv-c34545?style=flat" height="20" alt="Vidu S3 technical report on arXiv"></a>
   <a href="https://huggingface.co/GensPI/Vidu-S3"><img src="https://img.shields.io/badge/Model-Hugging%20Face-d6a900?style=flat&amp;logo=huggingface" height="20" alt="Vidu S3 models on Hugging Face"></a>
+  <a href="https://modelscope.cn/models/GensPI/Vidu-S3"><img src="https://img.shields.io/badge/Model-ModelScope-87249a?style=flat&amp;logo=modelscope" height="20" alt="Vidu S3 models on ModelScope"></a>
   <br>
   <a href="https://www.vidu.com/vidu-stream/avatar"><img src="https://img.shields.io/badge/Avatar-Website-087db7?style=flat" height="20" alt="Vidu Avatar official website"></a>
   <a href="https://www.vidu.com/vidu-stream/editing"><img src="https://img.shields.io/badge/Editing-Website-087db7?style=flat" height="20" alt="Vidu Editing official website"></a>
