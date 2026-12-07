@@ -255,8 +255,6 @@ Vidu S3 is released under the [Vidu S3 Community Model License Agreement](LICENS
 
 ## Community
 
-| [Discord](https://discord.gg/JaW3SXgCdZ) | WeChat |
-| :---: | :---: |
-| <img src="assets/discord-invite.png" width="180" alt="Scan to join the Vidu S Discord community"> | <img src="assets/wechat-group.jpg" width="180" alt="Scan to join the Vidu S WeChat group"> |
-
-[Join the Vidu S community on Reddit](https://www.reddit.com/r/ViduS_Official/)
+| [Discord](https://discord.gg/JaW3SXgCdZ) | [Reddit](https://www.reddit.com/r/ViduS_Official/) | WeChat |
+| :---: | :---: | :---: |
+| <img src="assets/discord-invite.png" width="180" alt="Scan to join the Vidu S Discord community"> | <img src="assets/reddit-community.png" width="180" alt="Scan to join the Vidu S community on Reddit"> | <img src="assets/wechat-group.jpg" width="180" alt="Scan to join the Vidu S WeChat group"> |
