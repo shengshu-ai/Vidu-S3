@@ -10,8 +10,8 @@
   <br>
   <a href="https://www.vidu.com/vidu-stream/avatar"><img src="https://img.shields.io/badge/Avatar-Website-087db7?style=flat" height="20" alt="Vidu Avatar official website"></a>
   <a href="https://www.vidu.com/vidu-stream/editing"><img src="https://img.shields.io/badge/Editing-Website-087db7?style=flat" height="20" alt="Vidu Editing official website"></a>
-  <a href="https://platform.vidu.com/vidu-stream/doc/s3-avatar/realtime/overview/quick-start"><img src="https://img.shields.io/badge/Avatar-API-237a73?style=flat" height="20" alt="Vidu Avatar API documentation"></a>
-  <a href="https://platform.vidu.com/vidu-stream/doc/s3-editing/realtime/overview/quick-start"><img src="https://img.shields.io/badge/Editing-API-237a73?style=flat" height="20" alt="Vidu Editing API documentation"></a>
+  <a href="https://platform.vidu.com/vidu-stream/doc/s3-avatar/realtime/quick-start"><img src="https://img.shields.io/badge/Avatar-API-237a73?style=flat" height="20" alt="Vidu Avatar API documentation"></a>
+  <a href="https://platform.vidu.com/vidu-stream/doc/s3-editing/quick-start"><img src="https://img.shields.io/badge/Editing-API-237a73?style=flat" height="20" alt="Vidu Editing API documentation"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Vidu%20S3-72a728?style=flat" height="20" alt="Vidu S3 Community Model License Agreement"></a>
 </p>
 
@@ -31,8 +31,8 @@ The repository includes inference code, a direction service, a browser client, e
 
 | Model | Official website | Open source models | Hosted API documentation |
 | --- | --- | --- | --- |
-| **Avatar** | [Vidu Stream](https://www.vidu.com/vidu-stream/avatar) | [Hugging Face](https://huggingface.co/GensPI/Vidu-S3) | [Live avatar quickstart](https://platform.vidu.com/vidu-stream/doc/s3-avatar/realtime/overview/quick-start) · [Offline avatar quickstart](https://platform.vidu.com/vidu-stream/doc/s3-avatar/offline/overview/quick-start) |
-| **Editing** | [Vidu Stream](https://www.vidu.com/vidu-stream/editing) | [Hugging Face](https://huggingface.co/GensPI/Vidu-S3) | [Video editing quickstart](https://platform.vidu.com/vidu-stream/doc/s3-editing/realtime/overview/quick-start) · [Offline editing quickstart](https://platform.vidu.com/vidu-stream/doc/s3-editing/offline/overview/quick-start) |
+| **Avatar** | [Vidu Stream](https://www.vidu.com/vidu-stream/avatar) | [Hugging Face](https://huggingface.co/GensPI/Vidu-S3) | [Live avatar quickstart](https://platform.vidu.com/vidu-stream/doc/s3-avatar/realtime/quick-start) · [Avatar component](https://platform.vidu.com/vidu-stream/doc/s3-avatar/component/introduction) · [Offline avatar quickstart](https://platform.vidu.com/vidu-stream/doc/s3-avatar/async/introduction) |
+| **Editing** | [Vidu Stream](https://www.vidu.com/vidu-stream/editing) | [Hugging Face](https://huggingface.co/GensPI/Vidu-S3) | [Video editing quickstart](https://platform.vidu.com/vidu-stream/doc/s3-editing/quick-start) · [Offline editing quickstart](https://platform.vidu.com/vidu-stream/doc/s3-editing/async/introduction) |
 
 ## Model components
 
