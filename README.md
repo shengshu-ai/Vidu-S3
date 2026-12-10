@@ -259,3 +259,30 @@ Vidu S3 is released under the [Vidu S3 Community Model License Agreement](LICENS
 | [Discord](https://discord.gg/JaW3SXgCdZ) | [Reddit](https://www.reddit.com/r/ViduS_Official/) | WeChat |
 | :---: | :---: | :---: |
 | <img src="assets/discord-invite.png" width="180" alt="Scan to join the Vidu S Discord community"> | <img src="assets/reddit-community.png" width="180" alt="Scan to join the Vidu S community on Reddit"> | <img src="assets/wechat-group.jpg" width="180" alt="Scan to join the Vidu S WeChat group"> |
+
+## Citation
+If you find our work helpful, please cite:
+```bib
+
+@article{zhang2026vidus3,
+  title={Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming},
+  author={Zhang, Jintao and Jiang, Kai and Chen, Jintao and Liu, Deyuan and Wang, Yaole and Wang, Xu and Li, Jungang and Guo, Zinan and Jia, Qi and Dai, Kunyan and others},
+  journal={arXiv preprint arXiv:2612.05429},
+  year={2026}
+}
+
+@article{zhang2026vidus2,
+  title={Vidu s2: Real-time interactive, editable, and spatial video generation},
+  author={Zhang, Jintao and Jiang, Kai and Chen, Jintao and Wang, Xu and Liu, Deyuan and Li, Jungang and Chen, Dechuang and Lin, Ming and Zhou, Jingjiang and Jin, Haopeng and others},
+  journal={arXiv preprint arXiv:2609.11638},
+  year={2026}
+}
+
+@article{zhang2026vidus1,
+  title={Vidu S1: A Real-Time Interactive Video Generation Model},
+  author={Zhang, Jintao and Jiang, Kai and Chen, Jintao and Wang, Xu and Luo, Yang and Wang, Yuji and Chen, Dechuang and Li, Jungang and Ye, Chengyang and Chen, Marco and others},
+  journal={arXiv preprint arXiv:2607.03118},
+  year={2026}
+}
+
+```
