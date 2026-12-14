@@ -18,8 +18,10 @@ from huggingface_hub import hf_hub_download
 from ..text_encoder import T5GemmaTextEncoder
 from ..transformer import ViduS3AvatarRefinerRequest, build_vidu_s3_model
 from ..video_vae.wvae import WVAEProcessor
+from .compile_cache import CompileArtifactCache
 from .contracts import AVATAR_AUDIO_RATE, AVATAR_CONTROL_IDLE_SECONDS, AVATAR_FPS, model_resolution
 from .ipc import broadcast_tensors, connect, recv_msg, send_frame, send_msg
+from .nccl_compat import configure_nccl_graph_registration
 from .package_encoder import PackageEncoder
 from .shm_queue import SharedChunkQueue
 from .worker_lifecycle import wait_for_gpu_load
@@ -70,24 +72,45 @@ def _waveform_bytes(waveform: torch.Tensor) -> bytes:
     return pcm.tobytes()
 
 
+def _build_video_vae(config: dict) -> WVAEProcessor:
+    video = config["video_vae"]
+    decoder = video.get("decoder", "light")
+    if decoder == "light":
+        options = config["lightvae"]
+        filename = video.get("filename")
+        student = {
+            "studentPath": _resolve(options["path"], options.get("filename"), options.get("subfolder")),
+            "pruning_rate": options["pruning_rate"],
+            "use_ema": options["use_ema"],
+        }
+    elif decoder == "wan22":
+        options = video
+        filename = video.get("filename") or "Wan2.2_VAE.pth"
+        student = {}
+    else:
+        raise ValueError(f"Unsupported video VAE decoder: {decoder!r}")
+
+    return WVAEProcessor(
+        _resolve(video["path"], filename),
+        use_light_decoder=decoder == "light",
+        decoder_only=False,
+        dtype=options["dtype"],
+        parallel=True,
+        optimization=options.get("optimization", "baseline"),
+        single_frame_conv2d=options.get("single_frame_conv2d", False),
+        single_image_encode_max_pixels=options.get("single_image_encode_max_pixels"),
+        **student,
+    )
+
+
 def _run(args, cfg: dict, device: torch.device) -> None:
+    compile_cache = CompileArtifactCache("front", cfg)
     rank_zero = dist.get_rank() == 0
     pipeline_text = args.text_socket is not None and cfg["text_encoder"].get("pipeline_parallel", False)
     command_group = dist.new_group(backend="gloo")
     preset = int(cfg.get("resolution", {}).get("backbone", 512))
     seed = int(cfg.get("seed", 0))
-    video = cfg["video_vae"]
-    light = cfg["lightvae"]
-    vae = WVAEProcessor(
-        _resolve(video["path"], video.get("filename")),
-        use_light_decoder=True,
-        studentPath=_resolve(light["path"], light.get("filename"), light.get("subfolder")),
-        pruning_rate=light["pruning_rate"],
-        use_ema=light["use_ema"],
-        decoder_only=False,
-        dtype=light["dtype"],
-        parallel=True,
-    )
+    vae = _build_video_vae(cfg)
     vae.initialize()
     options = dict(cfg["refiner"], role="refiner", device=device, cp_group=dist.group.WORLD)
     refiner = build_vidu_s3_model(options, task="avatar")
@@ -95,7 +118,7 @@ def _run(args, cfg: dict, device: torch.device) -> None:
         text = T5GemmaTextEncoder.from_config(dict(cfg["text_encoder"], device=str(device)))
         text.encode("A person faces the camera.")
         text.encode("A person faces the camera. " * 64)
-        for gpu in range(4) if pipeline_text else (device,):
+        for gpu in range(dist.get_world_size()) if pipeline_text else (device,):
             torch.cuda.synchronize(gpu)
 
     dist.barrier(group=command_group)
@@ -108,7 +131,7 @@ def _run(args, cfg: dict, device: torch.device) -> None:
             text_server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             text_server.bind(args.text_socket)
             text_server.listen(1)
-            mode = "PP4" if pipeline_text else "TP4"
+            mode = f"{'PP' if pipeline_text else 'TP'}{dist.get_world_size()}"
             print(f"Avatar T5Gemma {mode} ready on the refiner GPUs", flush=True)
         media = connect(args.media_socket)
         send_frame(media, {"kind": "front_ready"})
@@ -135,6 +158,7 @@ def _run(args, cfg: dict, device: torch.device) -> None:
             pipeline = None
         vae.streaming_decode_finish()
         refiner.reset()
+        compile_cache.save()
         reference_latent = None
         frame_index = latent_start = 0
         last_frame_tap = 0.0
@@ -325,6 +349,7 @@ def _run(args, cfg: dict, device: torch.device) -> None:
                 reset_session()
                 break
     finally:
+        compile_cache.save()
         for hook in text_hooks:
             hook.remove()
         if rank_zero:
@@ -354,6 +379,7 @@ def main() -> None:
     local_rank = int(os.environ["LOCAL_RANK"])
     torch.cuda.set_device(local_rank)
     device = torch.device("cuda", local_rank)
+    configure_nccl_graph_registration()
     dist.init_process_group("nccl", device_id=device)
     try:
         cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))

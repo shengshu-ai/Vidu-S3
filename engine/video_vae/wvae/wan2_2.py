@@ -4,6 +4,7 @@
 # Modified by Shengshu Vidu S team for safetensors loading, distributed/tiled
 # processing, streaming VAE processing and inference optimizations.
 import logging
+import os
 import zipfile
 from dataclasses import dataclass
 from contextlib import nullcontext
@@ -19,8 +20,28 @@ from safetensors.torch import load_file
 from .base import BaseVaeModule
 
 CACHE_T = 2
+DEFAULT_WAN22_DECODE_HALO = 3
+WAN22_DECODE_HALO_ENV = "VIDU_WAN22_DECODE_HALO"
 # Maximum per-rank area including the halo before switching to tiled encoding.
 _IMAGE_CHUNK_MAX_PIXELS = 1376 * 224
+
+
+def resolve_wan22_decode_halo(explicit_halo: int | None = None) -> int:
+    """Resolve the non-negative latent overlap from arguments or the environment."""
+    if explicit_halo is None:
+        value = os.environ.get(WAN22_DECODE_HALO_ENV, "").strip()
+        if not value:
+            return DEFAULT_WAN22_DECODE_HALO
+        if value.removeprefix("+").isdecimal():
+            try:
+                return int(value)
+            except ValueError:
+                pass
+        raise ValueError(f"{WAN22_DECODE_HALO_ENV} requires a non-negative integer, got {value!r}")
+
+    if type(explicit_halo) is not int or explicit_halo < 0:
+        raise ValueError(f"decode_halo (or {WAN22_DECODE_HALO_ENV}) requires a non-negative integer")
+    return explicit_halo
 
 
 @dataclass
@@ -46,21 +67,36 @@ class CausalConv3d(nn.Conv3d):
         )
         self.padding = (0, 0, 0)
 
+    def enable_native_spatial_padding_and_channels_last(self) -> None:
+        """Use Conv3d's padding for the symmetric spatial axes."""
+        left, right, top, bottom, front, back = self._padding
+        if left == right and top == bottom and (left or top):
+            self.padding = (0, top, left)
+            self._padding = (0, 0, 0, 0, front, back)
+        self.weight.data = self.weight.data.contiguous(memory_format=torch.channels_last_3d)
+        self._channels_last_3d_activation = True
+
     def forward(self, x, cache_x=None):
         if (getattr(self, '_single_image_conv2d', False) and cache_x is None
                 and x.shape[2] == 1 and self.stride[0] == self.dilation[0] == 1
                 and self._padding[4] == self.kernel_size[0] - 1):
             # The earlier temporal kernel planes multiply only causal zero padding.
-            return F.conv2d(x[:, :, 0], self.weight[:, :, -1], self.bias,
-                            self.stride[1:], (self._padding[2], self._padding[0]),
-                            self.dilation[1:], self.groups).unsqueeze(2)
+            spatial_padding = (
+                self.padding[1] + self._padding[2], self.padding[2] + self._padding[0],
+            )
+            return F.conv2d(
+                x[:, :, 0], self.weight[:, :, -1], self.bias, self.stride[1:],
+                spatial_padding, self.dilation[1:], self.groups,
+            ).unsqueeze(2)
         padding = list(self._padding)
         if cache_x is not None and self._padding[4] > 0:
             cache_x = cache_x.to(x.device)
             x = torch.cat([cache_x, x], dim=2)
             padding[4] -= cache_x.shape[2]
-        x = F.pad(x, padding)
-
+        if any(padding):
+            x = F.pad(x, padding)
+        if getattr(self, "_channels_last_3d_activation", False):
+            x = x.contiguous(memory_format=torch.channels_last_3d)
         return super().forward(x)
 
 
@@ -81,12 +117,21 @@ class RMS_norm(nn.Module):
 
 
 class Upsample(nn.Upsample):
+    _native_bf16 = False
 
     def forward(self, x):
-        """
-        Fix bfloat16 support for nearest neighbor interpolation.
-        """
+        if self._native_bf16:
+            return super().forward(x)
+        # Retain the FP32 interpolation path for other decoders.
         return super().forward(x.float()).type_as(x)
+
+
+def _cache_tail(x: torch.Tensor) -> torch.Tensor:
+    # A preserve-format clone may be elided by Inductor, leaving two frames
+    # backed by the entire chunk. Request compact strides in the input layout.
+    channels_last = x.is_contiguous(memory_format=torch.channels_last_3d)
+    layout = torch.channels_last_3d if channels_last else torch.contiguous_format
+    return x[:, :, -CACHE_T:].clone(memory_format=layout)
 
 
 class Resample(nn.Module):
@@ -131,8 +176,9 @@ class Resample(nn.Module):
                     feat_cache[idx] = "Rep"
                     feat_idx[0] += 1
                 else:
-                    cache_x = x[:, :, -CACHE_T:, :, :].clone()
-                    if cache_x.shape[2] < 2 and feat_cache[idx] is not None and feat_cache[idx] != "Rep":
+                    is_rep = isinstance(feat_cache[idx], str) and feat_cache[idx] == "Rep"
+                    cache_x = _cache_tail(x)
+                    if cache_x.shape[2] < 2 and not is_rep:
                         cache_x = torch.cat(
                             [
                                 feat_cache[idx][:, :, -1, :, :].unsqueeze(2).to(cache_x.device),
@@ -140,12 +186,12 @@ class Resample(nn.Module):
                             ],
                             dim=2,
                         )
-                    if cache_x.shape[2] < 2 and feat_cache[idx] is not None and feat_cache[idx] == "Rep":
+                    if cache_x.shape[2] < 2 and is_rep:
                         cache_x = torch.cat(
                             [torch.zeros_like(cache_x).to(cache_x.device), cache_x],
                             dim=2,
                         )
-                    if feat_cache[idx] == "Rep":
+                    if is_rep:
                         x = self.time_conv(x)
                     else:
                         x = self.time_conv(x, feat_cache[idx])
@@ -217,7 +263,7 @@ class ResidualBlock(nn.Module):
         for layer in self.residual:
             if isinstance(layer, CausalConv3d) and feat_cache is not None:
                 idx = feat_idx[0]
-                cache_x = x[:, :, -CACHE_T:, :, :].clone()
+                cache_x = _cache_tail(x)
                 if cache_x.shape[2] < 2 and feat_cache[idx] is not None:
                     cache_x = torch.cat(
                         [
@@ -526,7 +572,7 @@ class Encoder3d(nn.Module):
 
         if feat_cache is not None:
             idx = feat_idx[0]
-            cache_x = x[:, :, -CACHE_T:, :, :].clone()
+            cache_x = _cache_tail(x)
             if cache_x.shape[2] < 2 and feat_cache[idx] is not None:
                 cache_x = torch.cat(
                     [
@@ -556,7 +602,7 @@ class Encoder3d(nn.Module):
         for layer in self.head:
             if isinstance(layer, CausalConv3d) and feat_cache is not None:
                 idx = feat_idx[0]
-                cache_x = x[:, :, -CACHE_T:, :, :].clone()
+                cache_x = _cache_tail(x)
                 if cache_x.shape[2] < 2 and feat_cache[idx] is not None:
                     cache_x = torch.cat(
                         [
@@ -627,7 +673,7 @@ class Decoder3d(nn.Module):
     def forward(self, x, feat_cache=None, feat_idx=[0], first_chunk=False):
         if feat_cache is not None:
             idx = feat_idx[0]
-            cache_x = x[:, :, -CACHE_T:, :, :].clone()
+            cache_x = _cache_tail(x)
             if cache_x.shape[2] < 2 and feat_cache[idx] is not None:
                 cache_x = torch.cat(
                     [
@@ -657,7 +703,7 @@ class Decoder3d(nn.Module):
         for layer in self.head:
             if isinstance(layer, CausalConv3d) and feat_cache is not None:
                 idx = feat_idx[0]
-                cache_x = x[:, :, -CACHE_T:, :, :].clone()
+                cache_x = _cache_tail(x)
                 if cache_x.shape[2] < 2 and feat_cache[idx] is not None:
                     cache_x = torch.cat(
                         [
@@ -859,6 +905,14 @@ class WanVAE_(nn.Module):
         else:
             z_chunk = z_chunk / scale[1] + scale[0]
         x = self.conv2(z_chunk)
+        if getattr(self, "stream_temporal_batch", False) and not self._stream_first_frame:
+            self._conv_idx = [0]
+            decoder = self.decoder
+            steady_decoder = getattr(self, "_stream_steady_decoder", None)
+            if steady_decoder is not None and x.shape[2] == 3:
+                decoder = steady_decoder
+            output = decoder(x, feat_cache=self._feat_map, feat_idx=self._conv_idx, first_chunk=False)
+            return unpatchify(output, patch_size=2)
         chunk_outs = []
         for i in range(x.shape[2]):
             self._conv_idx = [0]
@@ -1024,6 +1078,7 @@ class Wan2_2_VAE(BaseVaeModule):
         tile_sample_stride_width: int = 192,
         encoder_only: bool = False,
         single_frame_conv2d: bool = False,
+        single_image_encode_max_pixels: int | None = None,
         **kwargs,
     ):
         super().__init__()
@@ -1035,7 +1090,13 @@ class Wan2_2_VAE(BaseVaeModule):
         self.use_2d_split = use_2d_split
         self.use_tiling = use_tiling
         self.single_frame_conv2d = bool(single_frame_conv2d)
-        self.decode_halo = int(kwargs.get("decode_halo", 4))
+        if single_image_encode_max_pixels is None:
+            single_image_encode_max_pixels = _IMAGE_CHUNK_MAX_PIXELS
+        if type(single_image_encode_max_pixels) is not int or single_image_encode_max_pixels <= 0:
+            raise ValueError("single_image_encode_max_pixels must be a positive integer")
+        self.single_image_encode_max_pixels = single_image_encode_max_pixels
+        self._single_image_direct_oom_shapes = set()
+        self.decode_halo = resolve_wan22_decode_halo(kwargs.get("decode_halo"))
         self.encode_halo = int(kwargs.get("encode_halo", 4))
 
         self.tile_sample_min_height = tile_sample_min_height
@@ -1519,6 +1580,28 @@ class Wan2_2_VAE(BaseVaeModule):
     def latent_strides(self) -> tuple[int, int, int]:
         return (4, 16, 16)
 
+    def _encode_spatial_chunk(self, video_chunk, *, single_image: bool):
+        shape = tuple(video_chunk.shape[-2:])
+        direct = (
+            single_image
+            and shape[0] * shape[1] <= self.single_image_encode_max_pixels
+            and shape not in self._single_image_direct_oom_shapes
+        )
+        if direct:
+            try:
+                return self.model.encode(video_chunk, self.scale)
+            except torch.OutOfMemoryError:
+                if not self.use_tiling:
+                    raise
+                self._single_image_direct_oom_shapes.add(shape)
+                logging.warning("Single-image direct encode OOM for %s; falling back to tiled encode", shape)
+            self.model.clear_encoder_cache()
+            if video_chunk.is_cuda:
+                torch.cuda.empty_cache()
+        if self.use_tiling:
+            return self._tiled_encode(video_chunk)
+        return self.model.encode(video_chunk, self.scale)
+
     def encode_dist(self, video, world_size, cur_rank, split_dim):
         """
         1D split encode for v2.2 VAE.
@@ -1557,13 +1640,10 @@ class Wan2_2_VAE(BaseVaeModule):
             else:
                 video_chunk = video[:, :, :, :, start_idx:end_idx].contiguous()
 
-        if (getattr(self.model, '_single_image_encode', False) and video.shape[2] == 1
-                and video_chunk.shape[-2] * video_chunk.shape[-1] <= _IMAGE_CHUNK_MAX_PIXELS):
-            encoded_chunk = self.model.encode(video_chunk, self.scale)
-        elif self.use_tiling:
-            encoded_chunk = self._tiled_encode(video_chunk)
-        else:
-            encoded_chunk = self.model.encode(video_chunk, self.scale)
+        encoded_chunk = self._encode_spatial_chunk(
+            video_chunk,
+            single_image=getattr(self.model, "_single_image_encode", False) and video.shape[2] == 1,
+        )
 
         if cur_rank == 0:
             if split_dim == 3:
@@ -1622,13 +1702,10 @@ class Wan2_2_VAE(BaseVaeModule):
             w_end = (cur_rank_w + 1) * video_chunk_w + video_padding_w
 
         video_chunk = video[:, :, :, h_start:h_end, w_start:w_end].contiguous()
-        if (getattr(self.model, '_single_image_encode', False) and video.shape[2] == 1
-                and video_chunk.shape[-2] * video_chunk.shape[-1] <= _IMAGE_CHUNK_MAX_PIXELS):
-            encoded_chunk = self.model.encode(video_chunk, self.scale)
-        elif self.use_tiling:
-            encoded_chunk = self._tiled_encode(video_chunk)
-        else:
-            encoded_chunk = self.model.encode(video_chunk, self.scale)
+        encoded_chunk = self._encode_spatial_chunk(
+            video_chunk,
+            single_image=getattr(self.model, "_single_image_encode", False) and video.shape[2] == 1,
+        )
 
         if cur_rank_h == 0:
             encoded_h_start = 0
@@ -1692,7 +1769,8 @@ class Wan2_2_VAE(BaseVaeModule):
         The encoder and decoder use different receptive fields. With
         balance=True, shard sizes account for the halo on each rank."""
         if halo is None:
-            halo = int(getattr(self, "decode_halo", 4))
+            halo = getattr(self, "decode_halo", None)
+        halo = resolve_wan22_decode_halo(halo)
         sizes = self._split_sizes(total_len, world_size, halo if balance else None)
         start = sum(sizes[:cur_rank])
         chunk = sizes[cur_rank]
