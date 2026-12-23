@@ -11,7 +11,17 @@ import torch.distributed as dist
 import torch.nn.functional as F
 
 from .light_wan2_2 import LightWan2_2_VAE
-from .wan2_2 import Wan2_2_VAE
+from .wan2_2 import CausalConv3d, Upsample, Wan2_2_VAE
+
+
+_LIGHT_VAE_OPTIMIZATIONS = (
+    "baseline",
+    "temporal_channels_last",
+    "compile_temporal_channels_last",
+)
+
+
+_WAN22_STEADY_OPTIMIZATION = "compile_steady_temporal_channels_last"
 
 
 def resolve_wvae_torch_dtype(dtype) -> torch.dtype:
@@ -47,6 +57,8 @@ class WVAEProcessor:
         decoder_only: bool | None = None,
         dtype=None,
         single_frame_conv2d: bool = False,
+        single_image_encode_max_pixels: int | None = None,
+        optimization: str = "baseline",
     ) -> None:
         self.modelPath = Path(modelPath)
         self.encoder_only = encoder_only
@@ -57,6 +69,15 @@ class WVAEProcessor:
         self.decoder_only = (not encoder_only) if decoder_only is None else decoder_only
         self.dtype = resolve_wvae_torch_dtype(dtype if dtype is not None else "fp16")
         self.single_frame_conv2d = bool(single_frame_conv2d)
+        self.single_image_encode_max_pixels = single_image_encode_max_pixels
+        if use_light_decoder:
+            if optimization not in _LIGHT_VAE_OPTIMIZATIONS:
+                raise ValueError(f"Unsupported LightVAE optimization: {optimization!r}")
+        elif optimization not in ("baseline", _WAN22_STEADY_OPTIMIZATION):
+            raise ValueError(f"Unsupported Wan2.2 VAE optimization: {optimization!r}")
+        elif encoder_only and optimization == _WAN22_STEADY_OPTIMIZATION:
+            raise ValueError("Wan2.2 VAE decoder optimization requires encoder_only=False")
+        self.optimization = optimization
         if self.use_light_decoder:
             if encoder_only:
                 raise ValueError("use_light_decoder needs encoder_only=False")
@@ -81,6 +102,7 @@ class WVAEProcessor:
                 use_2d_split=False,
                 use_tiling=True,
                 single_frame_conv2d=self.single_frame_conv2d,
+                single_image_encode_max_pixels=self.single_image_encode_max_pixels,
             ).to(dev)
         return Wan2_2_VAE(
             vae_path=str(self.modelPath),
@@ -91,6 +113,7 @@ class WVAEProcessor:
             use_2d_split=False,
             use_tiling=True,
             single_frame_conv2d=self.single_frame_conv2d,
+            single_image_encode_max_pixels=self.single_image_encode_max_pixels,
         ).to(dev)
 
     def initialize(self, dtype=None) -> None:
@@ -102,6 +125,28 @@ class WVAEProcessor:
             dist.init_process_group(backend="nccl", device_id=torch.device(local_rank))
         self.device = f"cuda:{int(os.environ.get('LOCAL_RANK', dist.get_rank()))}"
         self.model = self._build_model(self.dtype, torch.device(self.device), self.parallel)
+        if not self.use_light_decoder and not self.encoder_only and dist.get_rank() == 0:
+            print(f"Wan2.2 VAE decode_halo={self.model.decode_halo}", flush=True)
+        if self.optimization != "baseline":
+            model = self.model.model
+            decoder = model.decoder
+            torch.backends.cudnn.benchmark = True
+            torch.backends.cudnn.benchmark_limit = 10
+            compiled = self.optimization in (
+                _WAN22_STEADY_OPTIMIZATION,
+                "compile_temporal_channels_last",
+            )
+            for module in decoder.modules():
+                if compiled and isinstance(module, CausalConv3d):
+                    module.enable_native_spatial_padding_and_channels_last()
+                elif isinstance(module, torch.nn.Conv3d):
+                    module.weight.data = module.weight.data.contiguous(memory_format=torch.channels_last_3d)
+                elif compiled and isinstance(module, Upsample):
+                    module._native_bf16 = True
+            model.stream_temporal_batch = True
+            # Keep post-reset single-frame decode eager across all world sizes; compile steady T=3 only.
+            if compiled:
+                model._stream_steady_decoder = torch.compile(decoder.forward, mode="default")
 
     def sleep(self) -> None:
         start = time.time()
